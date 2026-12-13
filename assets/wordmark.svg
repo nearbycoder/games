@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 22" fill-rule="evenodd" role="img" aria-label="Nearby Arcade">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fffde2"/><stop offset=".11" stop-color="#ffef96"/>
+      <stop offset=".5" stop-color="#ffda57"/><stop offset=".501" stop-color="#ffb32d"/>
+      <stop offset=".85" stop-color="#ff952e"/><stop offset="1" stop-color="#ffca4d"/>
+    </linearGradient>
+    <linearGradient id="pink" x2="0" y2="1">
+      <stop stop-color="#fff0ed"/><stop offset=".09" stop-color="#ffb6cf"/>
+      <stop offset=".5" stop-color="#ff739b"/><stop offset=".501" stop-color="#ff3577"/>
+      <stop offset=".85" stop-color="#fa206d"/><stop offset="1" stop-color="#ff6493"/>
+    </linearGradient>
+    <path id="n" d="M0 13V0H4V2H5V4H6V6H7V0H11V13H7V11H6V9H5V7H4V13Z"/>
+    <path id="e" d="M0 0H10V3H4V5H9V8H4V10H10V13H0Z"/>
+    <path id="a" d="M0 13V3H1V2H2V1H3V0H8V1H9V2H10V3H11V13H7V9H4V13ZM4 6H7V3H4Z"/>
+    <path id="r" d="M0 13V0H9V1H10V2H11V7H10V8H9V9H10V10H11V13H7V11H6V9H4V13ZM4 6H7V3H4Z"/>
+    <path id="b" d="M0 13V0H9V1H10V2H11V5H10V6H9V7H10V8H11V11H10V12H9V13ZM4 5H7V3H4ZM4 10H7V8H4Z"/>
+    <path id="y" d="M0 0H4V4H5V6H7V4H8V0H12V5H11V7H10V8H9V9H8V13H4V9H3V8H2V7H1V5H0Z"/>
+    <path id="c" d="M2 0H9V1H10V2H11V5H7V3H4V10H7V8H11V11H10V12H9V13H2V12H1V11H0V2H1V1H2Z"/>
+    <path id="d" d="M0 0H8V1H9V2H10V3H11V10H10V11H9V12H8V13H0ZM4 3V10H6V9H7V4H6V3Z"/>
+    <g id="nearby">
+      <use xlink:href="#n"/><use xlink:href="#e" x="12.5"/><use xlink:href="#a" x="24"/>
+      <use xlink:href="#r" x="36.5"/><use xlink:href="#b" x="49"/><use xlink:href="#y" x="61"/>
+    </g>
+    <g id="arcade" transform="translate(80)">
+      <use xlink:href="#a"/><use xlink:href="#r" x="12.5"/><use xlink:href="#c" x="25"/>
+      <use xlink:href="#a" x="37.5"/><use xlink:href="#d" x="50"/><use xlink:href="#e" x="62.5"/>
+    </g>
+    <g id="letters"><use xlink:href="#nearby"/><use xlink:href="#arcade"/></g>
+    <path id="glint" d="M-.35-2.6H.35V-1H1V-.35H2.6V.35H1V1H.35V2.6H-.35V1H-1V.35H-2.6V-.35H-1V-1H-.35Z"/>
+  </defs>
+  <g transform="translate(5 2.6) skewX(-9)" shape-rendering="crispEdges">
+    <use xlink:href="#letters" fill="#0b0629" stroke="#0b0629" stroke-width="2.6" x=".6" y="3.6"/>
+    <use xlink:href="#letters" fill="#602083" stroke="#441463" stroke-width="1.7" x=".6" y="2.6"/>
+    <use xlink:href="#letters" fill="#2b0946" stroke="#18072f" stroke-width="1.9"/>
+    <use xlink:href="#nearby" fill="#af371d" y="2.3"/>
+    <use xlink:href="#nearby" fill="#ef5628" y="1.3"/>
+    <use xlink:href="#arcade" fill="#94125f" y="2.3"/>
+    <use xlink:href="#arcade" fill="#c60968" y="1.3"/>
+    <use xlink:href="#letters" fill="#fffacd" y="-.45"/>
+    <use xlink:href="#nearby" fill="url(#gold)"/>
+    <use xlink:href="#arcade" fill="url(#pink)"/>
+    <path d="M13 1h3M25.5 4h2M37.25 1h3M49.8 1h2M81 4h1.5M93.2 1h3M108 1h2M131 1h3M143.4 1h2" stroke="#fff" stroke-width=".5" opacity=".8"/>
+  </g>
+  <g fill="#fff" shape-rendering="crispEdges">
+    <use xlink:href="#glint" x="17.5" y="2.6"/><use xlink:href="#glint" x="151" y="2.6"/>
+  </g>
+</svg>

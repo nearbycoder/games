@@ -1,0 +1,436 @@
+"use strict";
+
+(() => {
+  const games = globalThis.arcadeGames;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const panel = $("#filter-panel");
+  const filters = [...panel.querySelectorAll("select")];
+  const search = $("#search");
+  const library = $("#library");
+  const grid = $("#games");
+  const viewer = $("#viewer");
+  const template = $("#game-template");
+  const sortTitle = new Intl.Collator("en", { numeric: true });
+  const savedKey = "nearby-arcade.favorites";
+  const audioKey = "nearby-arcade.sounds";
+  const art = game => "assets/covers/" + game.id + ".webp";
+  const fullTitle = game => game.subtitle ? game.title + ": " + game.subtitle : game.title;
+  const videoLabel = game => game.trailer ? "Trailer" : "Preview";
+
+  // Browsers can block storage. The current visit still works in memory.
+  function stored(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Persistence is optional.
+    }
+  }
+
+  function readFavorites() {
+    const list = stored(savedKey, []);
+    const ids = new Set(games.map(game => game.id));
+    return new Set(Array.isArray(list) ? list.filter(id => ids.has(id)) : []);
+  }
+
+  let favorites = readFavorites();
+  let onlyFavorites = false;
+  let matching = [];
+  let sounds = stored(audioKey, false) === true;
+  let context;
+  const soundButton = $(".audio-toggle");
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) soundButton.hidden = true;
+
+  function updateSound() {
+    soundButton.setAttribute("aria-pressed", sounds);
+    $("use", soundButton).setAttribute("href", sounds ? "#i-sound" : "#i-muted");
+    $("span", soundButton).textContent = sounds ? "Sound on" : "Sound off";
+    soundButton.title = sounds ? "Turn off sound effects" : "Turn on sound effects";
+  }
+
+  function chime(notes) {
+    if (!Audio || !sounds) return;
+    try {
+      context ??= new Audio();
+      if (context.state === "suspended") context.resume().catch(() => {});
+      notes.forEach((hz, i) => {
+        const start = context.currentTime + .055 * i;
+        const wave = context.createOscillator();
+        const gain = context.createGain();
+        wave.type = "square";
+        wave.frequency.value = hz;
+        gain.gain.setValueAtTime(.026, start);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + .1);
+        wave.connect(gain).connect(context.destination);
+        wave.start(start);
+        wave.stop(start + .11);
+      });
+    } catch {
+      sounds = false;
+      updateSound();
+    }
+  }
+
+  soundButton.addEventListener("click", () => {
+    sounds = !sounds;
+    chime([523, 659, 784, 1047]);
+    save(audioKey, sounds);
+    updateSound();
+  });
+
+  function label(element, text) {
+    element.setAttribute("aria-label", text);
+    element.title = text;
+  }
+
+  function updateHeart(heart, game) {
+    const pressed = favorites.has(game.id);
+    heart.setAttribute("aria-pressed", pressed);
+    label(heart, pressed ? "Remove " + game.title + " from favorites" : "Add " + game.title + " to favorites");
+    $("use", heart).setAttribute("href", pressed ? "#i-loved" : "#i-heart");
+  }
+
+  function updateCount() {
+    $("#fav-count").textContent = favorites.size;
+    $("#fav-count").hidden = favorites.size === 0;
+    $("#favorites use").setAttribute("href", onlyFavorites ? "#i-loved" : "#i-heart");
+  }
+
+  function toggleFavorite(game, heart) {
+    const remove = favorites.has(game.id);
+    if (remove) favorites.delete(game.id);
+    else favorites.add(game.id);
+    save(savedKey, [...favorites]);
+    chime(remove ? [523, 392] : [659, 988, 1319]);
+    updateHeart(heart, game);
+    updateCount();
+    if (onlyFavorites) {
+      const position = matching.indexOf(game);
+      render();
+      const next = grid.children[Math.min(position, matching.length - 1)];
+      (next ? $(".heart", next) : $("#favorites")).focus({ preventScroll: Boolean(next) });
+    }
+    $("#status").textContent = game.title + (remove ? " removed from favorites." : " saved to favorites.");
+  }
+
+  function buildCard(game, index) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.dataset.genre = game.genre;
+    card.id = "game-" + game.id;
+    const image = $("img", card);
+    if (index < 3) image.loading = "eager";
+    image.src = art(game);
+    $("h2 a", card).textContent = game.title;
+    $("h2 a", card).href = game.play;
+    $(".box-art", card).href = game.play;
+    $(".genre", card).textContent = game.genre;
+    $(".synopsis", card).textContent = game.description;
+
+    const play = $(".play", card);
+    play.href = game.play;
+    play.setAttribute("aria-label", "Play " + game.title);
+    const watch = $(".watch", card);
+    if (game.trailer || game.preview) {
+      $("span", watch).textContent = videoLabel(game);
+      watch.setAttribute("aria-label", "Watch " + game.title + " " + videoLabel(game).toLowerCase());
+      watch.addEventListener("click", () => openViewer(game, true));
+    } else {
+      watch.remove();
+    }
+    const info = $(".info", card);
+    label(info, "About " + game.title);
+    info.addEventListener("click", () => openViewer(game, false));
+    const heart = $(".heart", card);
+    updateHeart(heart, game);
+    heart.addEventListener("click", () => toggleFavorite(game, heart));
+    return card;
+  }
+
+  const normalize = text => text.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+  const searchText = new Map(games.map(game => [game, normalize([
+    fullTitle(game), game.genre, game.tags, game.description, game.repo, game.id
+  ].join(" "))]));
+  const cards = new Map(games.map((game, index) => [game, buildCard(game, index)]));
+  const pages = game => game.play.startsWith("https://nearbycoder.github.io/");
+  const collections = {
+    pages, toybox: game => game.repo === "toybox-games",
+    ferravex: game => game.repo === "ferravex",
+    other: game => !pages(game) && game.repo !== "ferravex"
+  };
+
+  function matches(game, words, genre, collection, media) {
+    if (onlyFavorites && !favorites.has(game.id)) return false;
+    if (genre && game.genre !== genre) return false;
+    if (collection && !collections[collection](game)) return false;
+    if (media === "video" && !(game.trailer || game.preview)) return false;
+    if (media === "trailer" && !game.trailer) return false;
+    if (media === "preview" && !game.preview) return false;
+    return words.every(word => searchText.get(game).includes(word));
+  }
+
+  function syncLocation() {
+    const url = new URL(location.href);
+    if (url.protocol === "file:") return;
+    for (const [key, value] of [
+      ["q", search.value.trim()], ["favorites", onlyFavorites ? "1" : ""],
+      ...filters.map(select => [select.id, select.value])
+    ]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) history.replaceState(null, "", url);
+  }
+
+  function refinements(countText) {
+    const selected = filters.filter(select => select.value);
+    const count = $("#filter-count");
+    count.textContent = selected.length;
+    count.hidden = !selected.length;
+    $("#filters").classList.toggle("active", selected.length > 0);
+    const row = $("#refinements");
+    row.hidden = !(selected.length || search.value.trim());
+    const caption = document.createElement("span");
+    caption.textContent = countText;
+    row.replaceChildren(caption);
+    for (const select of selected) {
+      const clear = document.createElement("button");
+      const choice = select.selectedOptions[0].text;
+      clear.type = "button";
+      clear.append(choice, $(".close .icon", viewer).cloneNode(true));
+      clear.setAttribute("aria-label", "Remove " + choice);
+      clear.addEventListener("click", () => {
+        select.value = "";
+        render();
+        $("#filters").focus({ preventScroll: true });
+      });
+      row.append(clear);
+    }
+  }
+
+  function render() {
+    const words = normalize(search.value).split(" ");
+    const genre = $("#genre").value;
+    const collection = $("#collection").value;
+    const media = $("#media").value;
+    matching = games.filter(game => matches(game, words, genre, collection, media));
+    switch ($("#sort").value) {
+      case "newest": matching.sort((a, b) => b.created.localeCompare(a.created)); break;
+      case "title": matching.sort((a, b) => sortTitle.compare(a.title, b.title)); break;
+      case "reverse": matching.sort((a, b) => sortTitle.compare(b.title, a.title)); break;
+    }
+    grid.replaceChildren(...matching.map(game => cards.get(game)));
+    const countText = matching.length + (matching.length === 1 ? " game" : " games");
+    $("#status").textContent = countText;
+    $("#random").disabled = !matching.length;
+    $("#all").setAttribute("aria-pressed", !onlyFavorites);
+    $("#favorites").setAttribute("aria-pressed", onlyFavorites);
+    $("#empty").hidden = matching.length > 0;
+    if (!matching.length) {
+      const noFavorites = onlyFavorites && !favorites.size;
+      $("#empty h2").textContent = noFavorites ? "No favorites yet" : "No games found";
+      $("#empty p").textContent = noFavorites
+        ? "Use the heart on a game to save it on this device."
+        : "Try another name or clear the filters.";
+    }
+    updateCount();
+    refinements(countText);
+    syncLocation();
+  }
+
+  function bringLibraryIntoView() {
+    if (library.getBoundingClientRect().top < 0) {
+      window.scrollTo({ top: window.scrollY + library.getBoundingClientRect().top, behavior: "instant" });
+    }
+  }
+
+  function showPanel(open) {
+    panel.hidden = !open;
+    $("#filters").setAttribute("aria-expanded", open);
+    bringLibraryIntoView();
+  }
+
+  function resetFilters() {
+    for (const select of filters) select.value = "";
+    render();
+  }
+
+  function switchShelf(favoritesOnly) {
+    onlyFavorites = favoritesOnly;
+    bringLibraryIntoView();
+    render();
+    chime([523, 784]);
+  }
+
+  $("#filters").addEventListener("click", () => {
+    showPanel(panel.hidden);
+    chime([660]);
+  });
+  $("#all").addEventListener("click", () => switchShelf(false));
+  $("#favorites").addEventListener("click", () => switchShelf(true));
+  $("#reset-filters").addEventListener("click", resetFilters);
+  $("#reset").addEventListener("click", () => {
+    search.value = "";
+    onlyFavorites = false;
+    resetFilters();
+    $("#all").focus();
+  });
+  $("#random").addEventListener("click", () => {
+    if (!matching.length) return;
+    const game = matching[Math.floor(Math.random() * matching.length)];
+    location.assign(game.play);
+  });
+  search.addEventListener("input", () => {
+    bringLibraryIntoView();
+    render();
+  });
+  panel.addEventListener("change", render);
+  document.addEventListener("keydown", event => {
+    if (viewer.open || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "/" && document.activeElement !== search) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    }
+    if (event.key === "Escape" && !panel.hidden && document.activeElement !== search) {
+      showPanel(false);
+      $("#filters").focus();
+    }
+  });
+  const topLink = $(".back-top");
+  function toggleTopLink() {
+    topLink.hidden = window.scrollY < 950;
+  }
+  window.addEventListener("scroll", toggleTopLink, { passive: true });
+
+  // Use one native dialog so the browser handles keyboard focus and Escape.
+  const video = $("video", viewer);
+  const error = $("#video-error");
+  const poster = $(".still", viewer);
+  const watchButton = $(".watch", viewer);
+  let current;
+
+  function playVideo() {
+    const game = current;
+    const source = game.trailer || game.preview;
+    const heading = game.title + " · " + videoLabel(game);
+    $("#viewer-title").textContent = heading;
+    video.setAttribute("aria-label", heading);
+    watchButton.hidden = true;
+    poster.hidden = true;
+    video.hidden = false;
+    video.poster = art(game);
+    $("a", error).href = source;
+    if (game.captions) {
+      video.crossOrigin = "anonymous";
+      for (const [language, src] of Object.entries(game.captions)) {
+        const track = document.createElement("track");
+        track.kind = "captions";
+        track.srclang = language;
+        track.label = language === "pt-BR" ? "Português (Brasil)" : "English";
+        track.src = src;
+        video.append(track);
+      }
+    }
+    video.src = source;
+    video.play().catch(() => {
+      // Native controls remain available when the browser requires a manual start.
+    });
+  }
+
+  function openViewer(game, startVideo) {
+    current = game;
+    $("#viewer-title").textContent = fullTitle(game);
+    $(".summary", viewer).textContent = game.description;
+    const play = $(".play", viewer);
+    play.href = game.play;
+    play.setAttribute("aria-label", "Play " + game.title);
+    const repo = $(".repo", viewer);
+    repo.href = "https://github.com/nearbycoder/" + game.repo;
+    if (game.repo === "toybox-games") repo.href += "/tree/main/games/" + game.id;
+    const article = $(".blog-post", viewer);
+    article.hidden = !game.article;
+    if (game.article) article.href = "https://www.nearbycoder.com" + game.article + "/";
+    watchButton.hidden = !(game.trailer || game.preview);
+    $("span", watchButton).textContent = videoLabel(game);
+    poster.hidden = startVideo;
+    if (!startVideo) poster.src = art(game);
+    viewer.showModal();
+    viewer.scrollTop = 0;
+    if (startVideo) playVideo();
+  }
+
+  video.addEventListener("error", () => {
+    if (!current || !video.hasAttribute("src")) return;
+    video.hidden = true;
+    error.hidden = false;
+  });
+  watchButton.addEventListener("click", () => {
+    playVideo();
+    video.focus({ preventScroll: true });
+  });
+  $(".close", viewer).addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target !== viewer) return;
+    const bounds = viewer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
+  });
+
+  function stopVideo() {
+    current = null;
+    video.pause();
+    video.removeAttribute("src");
+    video.removeAttribute("poster");
+    video.removeAttribute("crossorigin");
+    video.replaceChildren();
+    video.load();
+    video.hidden = true;
+    error.hidden = true;
+    poster.removeAttribute("src");
+  }
+
+  viewer.addEventListener("close", stopVideo);
+  window.addEventListener("pagehide", () => {
+    if (viewer.open) {
+      viewer.close();
+      stopVideo();
+    }
+  });
+
+  function refreshSavedGames() {
+    favorites = readFavorites();
+    for (const [game, card] of cards) updateHeart($(".heart", card), game);
+    if (onlyFavorites) render();
+    else updateCount();
+  }
+  window.addEventListener("storage", event => {
+    if (event.key === savedKey || !event.key) refreshSavedGames();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) refreshSavedGames();
+  });
+
+  for (const genre of [...new Set(games.map(game => game.genre))].sort()) {
+    $("#genre").add(new Option(genre, genre));
+  }
+  const params = new URLSearchParams(location.search);
+  for (const select of filters) {
+    const value = params.get(select.id);
+    if (value && [...select.options].some(option => option.value === value)) select.value = value;
+  }
+  search.value = (params.get("q") || "").slice(0, search.maxLength);
+  onlyFavorites = params.get("favorites") === "1";
+  $("#total").textContent = games.length;
+  $("#all-count").textContent = games.length;
+  updateSound();
+  toggleTopLink();
+  render();
+})();

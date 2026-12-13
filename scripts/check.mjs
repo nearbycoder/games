@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import "../games.js";
+
+const games = globalThis.arcadeGames;
+const covers = new Set(await readdir(new URL("../assets/covers/", import.meta.url)));
+const unique = key => assert.equal(new Set(games.map(g => g[key])).size, games.length, "Duplicate " + key);
+unique("id");
+unique("play");
+
+const targets = new Map();
+function checkURL(url, kind, id) {
+  const parsed = new URL(url);
+  assert.equal(parsed.protocol, "https:", id + " needs an HTTPS URL");
+  assert.equal(parsed.username + parsed.password, "");
+  targets.set(url, { kind, id });
+}
+
+for (const game of games) {
+  assert.match(game.id, /^[a-z0-9-]+$/);
+  for (const field of ["title", "description", "genre", "repo", "created"]) {
+    assert.ok(game[field]?.trim(), game.id + " is missing " + field);
+  }
+  assert.match(game.created, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(game.repo, /^[\w.-]+$/);
+  assert.ok(covers.delete(game.id + ".webp"), "Missing cover for " + game.id);
+  assert.ok(!(game.trailer && game.preview), game.id + " needs one video at most");
+  assert.ok(!game.captions || game.trailer || game.preview, game.id + " has captions without video");
+  checkURL(game.play, "game", game.id);
+  if (game.trailer || game.preview) checkURL(game.trailer || game.preview, "video", game.id);
+  for (const url of Object.values(game.captions || {})) checkURL(url, "captions", game.id);
+  if (game.article) {
+    assert.match(game.article, /^\/games\/[a-z0-9-]+$/);
+    checkURL("https://www.nearbycoder.com" + game.article + "/", "notes", game.id);
+  }
+}
+assert.equal(covers.size, 0, "Unused covers: " + [...covers].join(", "));
+const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+for (const [, file] of html.matchAll(/(?:src|href)="((?:assets\/|[a-z-]+\.(?:js|css))[^"]*)"/g)) {
+  await readFile(new URL("../" + file, import.meta.url));
+}
+
+console.log(games.length, "games,", games.filter(g => g.trailer).length, "trailers,",
+  games.filter(g => g.preview).length, "previews,", games.filter(g => g.captions).length, "captioned videos.");
+
+if (process.argv.includes("--live")) {
+  const queue = [...targets.entries()];
+  const types = { game: /text\/html/, notes: /text\/html/, video: /video\//, captions: /text\/vtt/ };
+  async function worker() {
+    while (queue.length) {
+      const [url, { kind, id }] = queue.shift();
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(20000) });
+          const type = response.headers.get("content-type") || "";
+          if (!response.ok || !types[kind].test(type)) throw new Error(response.status + " " + type);
+          break;
+        } catch (error) {
+          if (attempt < 3) {
+            await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
+          } else {
+            process.exitCode = 1;
+            console.error(id, kind, url, error.message);
+          }
+        }
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 5 }, worker));
+  console.log("Checked", targets.size, "distinct links.");
+}
