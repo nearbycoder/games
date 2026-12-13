@@ -4,7 +4,23 @@
   const games = globalThis.arcadeGames;
   const $ = (selector, root = document) => root.querySelector(selector);
   const panel = $("#filter-panel");
-  const filters = [...panel.querySelectorAll("select")];
+  const genres = [...new Set(games.map(game => game.genre))].sort();
+  const filters = [
+    createGameFilter("genre", "Genre", [
+      ["", "All genres"], ...genres.map(genre => [genre, genre])
+    ], render),
+    createGameFilter("collection", "Collection", [
+      ["", "All collections"], ["pages", "GitHub Pages"], ["toybox", "Toybox Games"],
+      ["ferravex", "Ferravex"], ["other", "Other sites"]
+    ], render),
+    createGameFilter("media", "Video", [
+      ["", "Any game"], ["trailer", "With trailers"], ["preview", "With previews"], ["video", "With any video"]
+    ], render),
+    createGameFilter("sort", "Sort by", [
+      ["", "Featured"], ["newest", "Newest repos"], ["title", "Title A–Z"], ["reverse", "Title Z–A"]
+    ], render)
+  ];
+  $("#reset-filters").before(...filters.map(filter => filter.element));
   const search = $("#search");
   const library = $("#library");
   const grid = $("#games");
@@ -181,7 +197,7 @@
     if (url.protocol === "file:") return;
     for (const [key, value] of [
       ["q", search.value.trim()], ["favorites", onlyFavorites ? "1" : ""],
-      ...filters.map(select => [select.id, select.value])
+      ...filters.map(filter => [filter.id, filter.value])
     ]) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
@@ -190,7 +206,7 @@
   }
 
   function refinements(countText) {
-    const selected = filters.filter(select => select.value);
+    const selected = filters.filter(filter => filter.value);
     const count = $("#filter-count");
     count.textContent = selected.length;
     count.hidden = !selected.length;
@@ -200,14 +216,14 @@
     const caption = document.createElement("span");
     caption.textContent = countText;
     row.replaceChildren(caption);
-    for (const select of selected) {
+    for (const filter of selected) {
       const clear = document.createElement("button");
-      const choice = select.selectedOptions[0].text;
+      const choice = filter.text;
       clear.type = "button";
       clear.append(choice, $(".close .icon", viewer).cloneNode(true));
       clear.setAttribute("aria-label", "Remove " + choice);
       clear.addEventListener("click", () => {
-        select.value = "";
+        filter.value = "";
         render();
         $("#filters").focus({ preventScroll: true });
       });
@@ -217,11 +233,9 @@
 
   function render() {
     const words = normalize(search.value).split(" ");
-    const genre = $("#genre").value;
-    const collection = $("#collection").value;
-    const media = $("#media").value;
+    const [genre, collection, media, sort] = filters.map(filter => filter.value);
     matching = games.filter(game => matches(game, words, genre, collection, media));
-    switch ($("#sort").value) {
+    switch (sort) {
       case "newest": matching.sort((a, b) => b.created.localeCompare(a.created)); break;
       case "title": matching.sort((a, b) => sortTitle.compare(a.title, b.title)); break;
       case "reverse": matching.sort((a, b) => sortTitle.compare(b.title, a.title)); break;
@@ -252,13 +266,14 @@
   }
 
   function showPanel(open) {
+    if (!open) filters.forEach(filter => filter.close());
     panel.hidden = !open;
     $("#filters").setAttribute("aria-expanded", open);
     bringLibraryIntoView();
   }
 
   function resetFilters() {
-    for (const select of filters) select.value = "";
+    for (const filter of filters) filter.value = "";
     render();
   }
 
@@ -291,7 +306,6 @@
     bringLibraryIntoView();
     render();
   });
-  panel.addEventListener("change", render);
   document.addEventListener("keydown", event => {
     if (viewer.open || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === "/" && document.activeElement !== search) {
@@ -346,6 +360,8 @@
   }
 
   function openViewer(game, startVideo) {
+    // The previous dialog's close event may still be queued on a quick switch.
+    if (current) stopVideo();
     current = game;
     $("#viewer-title").textContent = fullTitle(game);
     $(".summary", viewer).textContent = game.description;
@@ -355,6 +371,7 @@
     const repo = $(".repo", viewer);
     repo.href = "https://github.com/nearbycoder/" + game.repo;
     if (game.repo === "toybox-games") repo.href += "/tree/main/games/" + game.id;
+    if (game.repo === "ferravex") repo.href += "/tree/main/examples/" + game.id;
     const article = $(".blog-post", viewer);
     article.hidden = !game.article;
     if (game.article) article.href = "https://www.nearbycoder.com" + game.article + "/";
@@ -397,7 +414,9 @@
     poster.removeAttribute("src");
   }
 
-  viewer.addEventListener("close", stopVideo);
+  viewer.addEventListener("close", () => {
+    if (!viewer.open && current) stopVideo();
+  });
   window.addEventListener("pagehide", () => {
     if (viewer.open) {
       viewer.close();
@@ -418,14 +437,8 @@
     if (event.persisted) refreshSavedGames();
   });
 
-  for (const genre of [...new Set(games.map(game => game.genre))].sort()) {
-    $("#genre").add(new Option(genre, genre));
-  }
   const params = new URLSearchParams(location.search);
-  for (const select of filters) {
-    const value = params.get(select.id);
-    if (value && [...select.options].some(option => option.value === value)) select.value = value;
-  }
+  for (const filter of filters) filter.value = params.get(filter.id) || "";
   search.value = (params.get("q") || "").slice(0, search.maxLength);
   onlyFavorites = params.get("favorites") === "1";
   $("#total").textContent = games.length;

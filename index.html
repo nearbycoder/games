@@ -20,6 +20,7 @@
   <link rel="preload" as="image" href="assets/skyline.webp">
   <link rel="stylesheet" href="styles.css">
   <script src="games.js" defer></script>
+  <script src="filters.js" defer></script>
   <script src="arcade.js" defer></script>
 </head>
 <body id="top">
@@ -52,6 +53,12 @@
     </symbol>
     <symbol id="i-filters" viewBox="0 0 20 18">
       <path fill-rule="evenodd" d="M0 3h4V1h6v2h10v2H10v2H4V5H0zm6 0v2h2V3zm-6 9h10v-2h6v2h4v2h-4v2h-6v-2H0zm12 0v2h2v-2z"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 14 8">
+      <path d="M0 0h4v2h2v2h2V2h2V0h4v2h-2v2h-2v2H8v2H6V6H4V4H2V2H0Z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 16 12">
+      <path d="M0 4h4v2h2V4h2V2h2V0h6v2h-2v2h-2v2h-2v2H8v2H6v2H4v-2H2V8H0Z"/>
     </symbol>
     <symbol id="i-die" viewBox="0 0 18 18">
       <path fill-rule="evenodd" d="M2 0h14v2h2v14h-2v2H2v-2H0V2h2zm1 3v3h3V3zm9 0v3h3V3zM7.5 7.5v3h3v-3zM3 12v3h3v-3zm9 0v3h3v-3z"/>
@@ -125,26 +132,6 @@
         </div>
       </div>
       <div id="filter-panel" hidden>
-        <label>Genre<select id="genre"><option value="">All genres</option></select></label>
-        <label>Collection<select id="collection">
-          <option value="">All collections</option>
-          <option value="pages">GitHub Pages</option>
-          <option value="toybox">Toybox Games</option>
-          <option value="ferravex">Ferravex</option>
-          <option value="other">Other sites</option>
-        </select></label>
-        <label>Video<select id="media">
-          <option value="">Any game</option>
-          <option value="trailer">With trailers</option>
-          <option value="preview">With gameplay previews</option>
-          <option value="video">With any video</option>
-        </select></label>
-        <label>Sort by<select id="sort">
-          <option value="">Featured</option>
-          <option value="newest">Newest repos</option>
-          <option value="title">Title A–Z</option>
-          <option value="reverse">Title Z–A</option>
-        </select></label>
         <button class="reset" id="reset-filters" type="button">Reset filters</button>
       </div>
       <div id="refinements" hidden></div>
@@ -166,6 +153,22 @@
     <a href="https://github.com/nearbycoder/games">View source <svg class="icon exit" aria-hidden="true"><use href="#i-out"/></svg></a>
   </footer>
   <a href="#top" class="button dark back-top" aria-label="Back to top" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+  <template id="filter-template">
+    <div class="picker">
+      <label></label>
+      <button type="button" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+        <span></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <ul role="listbox" hidden></ul>
+    </div>
+  </template>
+  <template id="option-template">
+    <li role="option">
+      <span></span>
+      <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+    </li>
+  </template>
   <template id="game-template">
     <article class="card">
       <div class="cover">
