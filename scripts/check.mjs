@@ -30,7 +30,7 @@ for (const game of games) {
   if (game.trailer || game.preview) checkURL(game.trailer || game.preview, "video", game.id);
   for (const url of Object.values(game.captions || {})) checkURL(url, "captions", game.id);
   if (game.article) {
-    assert.match(game.article, /^\/games\/[a-z0-9-]+$/);
+    assert.match(game.article, /^\/(?:games|projects)\/[a-z0-9-]+$/);
     checkURL("https://www.nearbycoder.com" + game.article + "/", "notes", game.id);
   }
 }

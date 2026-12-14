@@ -27,6 +27,7 @@ globalThis.arcadeGames = [
     },
     "repo": "otter-rush",
     "created": "2026-12-11",
+    "article": "/games/otter-rush",
     "tags": "football aquatic multiplayer local co-op Unreal"
   },
   {
@@ -40,6 +41,80 @@ globalThis.arcadeGames = [
     "created": "2026-11-18",
     "article": "/games/dusk-rush-64",
     "tags": "arcade driving WebGL2"
+  },
+  {
+    "id": "gizmos-night-shift",
+    "title": "Gizmo’s Night Shift",
+    "genre": "Action",
+    "description": "Dodge snack spirits as a rooftop tabby with a bag of enchanted toys.",
+    "play": "https://nearbycoder.github.io/tabby/play/",
+    "preview": "https://nearbycoder.github.io/tabby/media/gameplay.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/tabby/media/captions.vtt"
+    },
+    "repo": "tabby",
+    "created": "2026-12-14",
+    "article": "/games/gizmos-night-shift",
+    "tags": "cat survival pixel arcade Unity 6"
+  },
+  {
+    "id": "tidywick",
+    "title": "Tidywick",
+    "genre": "Puzzle",
+    "description": "Sort the clutter in 120 rooms with Fig the cat and restore the lighthouse song.",
+    "play": "https://nearbycoder.github.io/tidywick/play/?play=1",
+    "preview": "https://nearbycoder.github.io/tidywick/gameplay.mp4?v=3",
+    "captions": {
+      "en": "https://nearbycoder.github.io/tidywick/gameplay.vtt"
+    },
+    "repo": "tidywick",
+    "created": "2026-12-13",
+    "article": "/games/tidywick",
+    "tags": "sorting cozy hidden objects music Unity 6"
+  },
+  {
+    "id": "claw-and-effect",
+    "title": "Claw & Effect",
+    "genre": "Arcade",
+    "description": "Time the squeeze and collect 300 plush toys in six claw machines.",
+    "play": "https://nearbycoder.github.io/claw-and-effect/",
+    "repo": "claw-and-effect",
+    "created": "2026-12-14",
+    "article": "/games/claw-and-effect",
+    "tags": "3D physics cabinet crane prizes collecting Unity 6"
+  },
+  {
+    "id": "clover-run",
+    "title": "Clover Run",
+    "genre": "Platformer",
+    "description": "Bounce Beat the beet over bugs and springs to catch all 32 notes in 2D.",
+    "play": "https://nearbycoder.github.io/slick/play/",
+    "repo": "slick",
+    "created": "2026-12-14",
+    "article": "/projects/slick",
+    "tags": "Slick Oil side scrolling jumping music WebAssembly"
+  },
+  {
+    "id": "windmill-heights",
+    "title": "Windmill Heights",
+    "genre": "Platformer",
+    "description": "Run, jump and spin the camera to guide Beat to the bell on a 3D island.",
+    "play": "https://nearbycoder.github.io/slick/play/#3d",
+    "repo": "slick",
+    "created": "2026-12-14",
+    "article": "/projects/slick",
+    "tags": "Slick Oil beet notes jumping WebGL2 WebAssembly"
+  },
+  {
+    "id": "comet-courier",
+    "title": "Comet Courier",
+    "genre": "Arcade",
+    "description": "Steer a tiny ship past the rocks, collect three stars and fly into the portal.",
+    "play": "https://nearbycoder.github.io/slick/comet/",
+    "repo": "slick",
+    "created": "2026-12-14",
+    "article": "/projects/slick",
+    "tags": "Slick Oil space spaceship 2D WebAssembly"
   },
   {
     "id": "wildlight",
@@ -78,6 +153,7 @@ globalThis.arcadeGames = [
     "preview": "https://nearbycoder.github.io/fizzlift/art/hunt.mp4",
     "repo": "fizzlift",
     "created": "2026-12-12",
+    "article": "/games/fizzlift",
     "tags": "factory action Unity"
   },
   {
@@ -110,10 +186,11 @@ globalThis.arcadeGames = [
     "id": "windwick",
     "title": "Windwick",
     "genre": "Simulation",
-    "description": "Mow island meadows, fuel your boat and light the ferry route home.",
+    "description": "Mow island meadows, turn clippings into fuel and light the ferry route home.",
     "play": "https://nearbycoder.github.io/windwick/",
     "repo": "windwick",
     "created": "2026-12-11",
+    "article": "/games/windwick",
     "tags": "farming cozy gardening open world Unity"
   },
   {
@@ -210,8 +287,12 @@ globalThis.arcadeGames = [
     "description": "Crack an armored cube in a concrete yard. The next one comes back bigger.",
     "play": "https://nearbycoder.github.io/brassfall/play/",
     "preview": "https://nearbycoder.github.io/brassfall/media/gameplay.mp4?v=1.8.0",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/brassfall.vtt"
+    },
     "repo": "brassfall",
     "created": "2026-12-12",
+    "article": "/games/brassfall",
     "tags": "FPS shooter incremental Unity"
   },
   {
@@ -221,8 +302,12 @@ globalThis.arcadeGames = [
     "description": "Bounce embers through twelve million blocks of ice to wake the sleeping sun.",
     "play": "https://nearbycoder.github.io/thawline/play/",
     "trailer": "https://nearbycoder.github.io/thawline/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/thawline.vtt"
+    },
     "repo": "thawline",
     "created": "2026-12-11",
+    "article": "/games/thawline",
     "tags": "breakout pixel art Unity"
   },
   {
@@ -858,6 +943,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/owned-lab/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "FPS Rust"
   },
   {
@@ -869,6 +955,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/owned-orbit/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "brick breaker Rust"
   },
   {
@@ -880,6 +967,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/emberline/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "precision Rust"
   },
   {
@@ -891,6 +979,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/neon-swarm/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "arcade shooter Rust"
   },
   {
@@ -902,6 +991,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/pocket-rally/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "driving Rust"
   },
   {
@@ -913,6 +1003,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/salvage-pinball/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "pinball Rust"
   },
   {
@@ -924,6 +1015,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/orchard-guard/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "tower defense Rust"
   },
   {
@@ -935,6 +1027,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/marble-run/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "physics Rust"
   },
   {
@@ -946,6 +1039,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/dune-skimmer/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "hovercraft Rust"
   },
   {
@@ -957,6 +1051,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/crystal-cavern/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "exploration Rust"
   },
   {
@@ -968,6 +1063,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/siege-foundry/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "physics Rust"
   },
   {
@@ -979,6 +1075,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/sky-courier/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "flight Rust"
   },
   {
@@ -990,6 +1087,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/strike/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "FPS Rust"
   },
   {
@@ -1001,6 +1099,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/physics-2d/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "sandbox physics Rust"
   },
   {
@@ -1012,6 +1111,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/physics-3d/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "sandbox physics Rust"
   },
   {
@@ -1023,6 +1123,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/mini-golf-2d/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "mini golf minigolf Rust"
   },
   {
@@ -1034,6 +1135,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/mini-golf-3d/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "mini golf minigolf Rust"
   },
   {
@@ -1045,6 +1147,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/glowtide/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "roguelite Rust"
   },
   {
@@ -1056,6 +1159,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/picnic-panic/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "stealth Rust"
   },
   {
@@ -1067,6 +1171,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/mosslight/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "dungeon Rust"
   },
   {
@@ -1078,6 +1183,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/signalbox/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "trains puzzle Rust"
   },
   {
@@ -1089,6 +1195,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/saltwind/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "sailing management trading Rust"
   },
   {
@@ -1100,6 +1207,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/hearthharvest/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "farming management Rust"
   },
   {
@@ -1111,6 +1219,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/paper-alibi/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "deduction detective Rust"
   },
   {
@@ -1122,6 +1231,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/voltage-choir/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "rhythm music Rust"
   },
   {
@@ -1133,6 +1243,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/ironclad-tactics/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "tactics Rust"
   },
   {
@@ -1144,6 +1255,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/deep-pressure/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "underwater rescue Rust"
   },
   {
@@ -1155,6 +1267,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/starweaver/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "crafting space Rust"
   },
   {
@@ -1166,6 +1279,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/pantry-panic/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "cooking management Rust"
   },
   {
@@ -1177,6 +1291,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/prism-foundry/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "optics Rust"
   },
   {
@@ -1188,6 +1303,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/mooncourt/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "racket tennis Rust"
   },
   {
@@ -1199,6 +1315,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/wildfire-watch/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "firefighting Rust"
   },
   {
@@ -1210,6 +1327,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/gilded-deck/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "deck building Rust"
   },
   {
@@ -1221,6 +1339,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/gravity-post/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "flight Rust"
   },
   {
@@ -1232,6 +1351,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/velvet-heist/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "stealth Rust"
   },
   {
@@ -1243,6 +1363,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/tin-automata/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "coding programming Rust"
   },
   {
@@ -1254,6 +1375,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/fossil-frontier/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "dinosaurs digging Rust"
   },
   {
@@ -1265,6 +1387,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/stormbound/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "naval Rust"
   },
   {
@@ -1276,6 +1399,7 @@ globalThis.arcadeGames = [
     "preview": "https://ferravex.com/media/crown-council/loop.mp4",
     "repo": "ferravex",
     "created": "2026-10-15",
+    "article": "/projects/ferravex",
     "tags": "story management Rust"
   }
 ];

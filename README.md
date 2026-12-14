@@ -4,7 +4,7 @@
 
 [![Nearby Arcade with Moonwick, Otter Rush and Dusk Rush ’64](assets/share.png)](https://games.nearbycoder.com/)
 
-The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games) and [Ferravex](https://github.com/nearbycoder/ferravex).
+The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
 
 Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview** open the game’s video. The **i** button shows the game’s source and any accompanying blog post. Press **/** to search and **Esc** to dismiss the player. Filters are part of the URL, so you can bookmark a selection. Hearts and optional sound effects are saved in this browser.
 
@@ -17,6 +17,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 1. Confirm the game starts at a public URL in a clean browser. Use the actual player address, including any necessary launch parameters.
 2. Add a WebP cover to `assets/covers/` using a short, unique lowercase ID as the filename. Landscape artwork at about 800 pixels wide works well.
 3. Add a matching entry in `games.js`. The array order sets the featured lineup. The repository name is case-sensitive. Use its creation date for `created`. Use `trailer` for a full trailer or `preview` for a gameplay clip. Both are optional. The player supports WebVTT caption tracks by language. Cross-origin captioned videos and tracks must allow CORS.
-4. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs and content types. Then try the game and video in a browser.
+4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.
+5. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs and content types. Then try the game and video in a browser.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.

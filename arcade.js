@@ -11,7 +11,7 @@
     ], render),
     createGameFilter("collection", "Collection", [
       ["", "All collections"], ["pages", "GitHub Pages"], ["toybox", "Toybox Games"],
-      ["ferravex", "Ferravex"], ["other", "Other sites"]
+      ["ferravex", "Ferravex"], ["slick", "Slick"], ["other", "Other sites"]
     ], render),
     createGameFilter("media", "Video", [
       ["", "Any game"], ["trailer", "With trailers"], ["preview", "With previews"], ["video", "With any video"]
@@ -179,6 +179,7 @@
   const collections = {
     pages, toybox: game => game.repo === "toybox-games",
     ferravex: game => game.repo === "ferravex",
+    slick: game => game.repo === "slick",
     other: game => !pages(game) && game.repo !== "ferravex"
   };
 
