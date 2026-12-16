@@ -1,8 +1,8 @@
 # Nearby Arcade
 
-[**Play in your browser**](https://games.nearbycoder.com/) · [Only GitHub Pages games](https://games.nearbycoder.com/?collection=pages) · [Josh’s game notes](https://www.nearbycoder.com/games/)
+[**Play in your browser**](https://games.nearbycoder.com/) · [Newest games](https://games.nearbycoder.com/?sort=newest) · [Only GitHub Pages games](https://games.nearbycoder.com/?collection=pages) · [Josh’s game notes](https://www.nearbycoder.com/games/)
 
-[![Nearby Arcade with Moonwick, Otter Rush and Dusk Rush ’64](assets/share.png)](https://games.nearbycoder.com/)
+[![Nearby Arcade with Bumbershooter, Hot Mitts and The Hills Are Snoring](assets/share.png)](https://games.nearbycoder.com/)
 
 The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
 

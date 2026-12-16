@@ -1,6 +1,81 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "bumbershooter",
+    "title": "Bumbershooter",
+    "genre": "Incremental",
+    "description": "A million umbrellas blew away. Knock them down with boots and let the frogs bring them home.",
+    "play": "https://nearbycoder.github.io/bumbershooter/play/",
+    "trailer": "https://nearbycoder.github.io/bumbershooter/video/Bumbershooter-Trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/bumbershooter.vtt"
+    },
+    "repo": "bumbershooter",
+    "created": "2026-12-16",
+    "article": "/games/bumbershooter",
+    "tags": "Unity 7 first person frogs Crumpet Mizzle rain rubber boots"
+  },
+  {
+    "id": "hot-mitts",
+    "title": "Hot Mitts",
+    "genre": "Incremental",
+    "description": "Punch through winter with Coalby, a tiny stove in two enormous oven mitts.",
+    "play": "https://nearbycoder.github.io/hot-mitts/play/",
+    "trailer": "https://nearbycoder.github.io/hot-mitts/pictures/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/hot-mitts.vtt"
+    },
+    "repo": "hot-mitts",
+    "created": "2026-12-16",
+    "article": "/games/hot-mitts",
+    "tags": "Unity 7 cozy first person snow ice Sunstalk quilt helpers Dapplebrook"
+  },
+  {
+    "id": "the-hills-are-snoring",
+    "title": "The Hills Are Snoring",
+    "genre": "Platformer",
+    "description": "Run a lap as an exclamation point. A crowd of tiny copies will follow in your footsteps.",
+    "play": "https://nearbycoder.github.io/the-hills-are-snoring/play/",
+    "trailer": "https://nearbycoder.github.io/the-hills-are-snoring/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/the-hills-are-snoring.vtt"
+    },
+    "repo": "the-hills-are-snoring",
+    "created": "2026-12-16",
+    "article": "/games/the-hills-are-snoring",
+    "tags": "Unity 7 incremental cozy cloth Oi sleeping giant replay punctuation"
+  },
+  {
+    "id": "big-tangle",
+    "title": "Big Tangle",
+    "genre": "Adventure",
+    "description": "Cut into the world’s largest ball of twine and dig a tunnel before it winds itself shut.",
+    "play": "https://nearbycoder.github.io/big-tangle/play/",
+    "trailer": "https://nearbycoder.github.io/big-tangle/clips/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/big-tangle.vtt"
+    },
+    "repo": "big-tangle",
+    "created": "2026-12-16",
+    "article": "/games/big-tangle",
+    "tags": "Unity 7 first person digging incremental yarn cats unravel Snapback"
+  },
+  {
+    "id": "there-was-traffic",
+    "title": "There Was Traffic",
+    "genre": "Incremental",
+    "description": "Help Otto the snail cross the street for a date. Every new lane makes him a little later.",
+    "play": "https://nearbycoder.github.io/there-was-traffic/play/",
+    "trailer": "https://nearbycoder.github.io/there-was-traffic/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/there-was-traffic.vtt"
+    },
+    "repo": "there-was-traffic",
+    "created": "2026-12-15",
+    "article": "/games/there-was-traffic",
+    "tags": "Unity 7 idle clicker crosswalk Café Lento Mabel lettuce pigeon"
+  },
+  {
     "id": "moonwick",
     "title": "Moonwick",
     "genre": "Platformer",
@@ -237,13 +312,13 @@ globalThis.arcadeGames = [
     "id": "burrowbay",
     "title": "Burrowbay",
     "genre": "Incremental",
-    "description": "Dig a kilometer below Nana’s beach to find out what’s humming down there.",
+    "description": "Dig a kilometer below Nana’s beach, follow the radar to buried shards and climb back out.",
     "play": "https://nearbycoder.github.io/burrowbay/play/",
     "trailer": "https://nearbycoder.github.io/burrowbay/media/trailer.mp4",
     "repo": "burrowbay",
     "created": "2026-12-10",
     "article": "/games/burrowbay",
-    "tags": "digging mining Unity 6"
+    "tags": "digging mining climbing jetpack seaside museum Unity 6 1.1"
   },
   {
     "id": "marble-mist",
