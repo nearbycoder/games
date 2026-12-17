@@ -1,6 +1,21 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "ebbfall",
+    "title": "EBBFALL",
+    "genre": "Strategy",
+    "description": "Switch between salvage rigs on a dry seabed. Get your crew across before the tide takes the road.",
+    "play": "https://nearbycoder.github.io/ebbfall/play/",
+    "preview": "https://nearbycoder.github.io/ebbfall/clips/flood.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/ebbfall-flood.vtt"
+    },
+    "repo": "ebbfall",
+    "created": "2026-12-17",
+    "article": "/games/ebbfall",
+    "tags": "Unity 7 vehicle tactics action single player top down Tidewatch Halyard Company Kestrel Bulwark convoy hovercraft gyrocopter"
+  },
+  {
     "id": "bumbershooter",
     "title": "Bumbershooter",
     "genre": "Incremental",
