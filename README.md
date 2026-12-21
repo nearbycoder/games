@@ -2,7 +2,7 @@
 
 [**Play in your browser**](https://games.nearbycoder.com/) · [Newest games](https://games.nearbycoder.com/?sort=newest) · [Only GitHub Pages games](https://games.nearbycoder.com/?collection=pages) · [Josh’s game notes](https://www.nearbycoder.com/games/)
 
-[![Nearby Arcade with Backrooms: Dead Air, Silt & Steel and Midnight Scratch](assets/share.png)](https://games.nearbycoder.com/)
+[![Nearby Arcade with BAYSHIFT, Turfquake and Midnight Scratch](assets/share.png)](https://games.nearbycoder.com/)
 
 The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
 

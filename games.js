@@ -1,6 +1,50 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "bayshift",
+    "title": "BAYSHIFT",
+    "genre": "Racing",
+    "description": "Race across San Francisco Bay in a winged car. Land a barrel roll for extra boost.",
+    "play": "https://nearbycoder.github.io/bayshift/play/",
+    "trailer": "https://nearbycoder.github.io/bayshift/media/trailer.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/bayshift/trailer.vtt"
+    },
+    "repo": "bayshift",
+    "created": "2026-12-21",
+    "tags": "arcade driving flying cars drift time trial ghosts local multiplayer split screen two players Unity WebGL2"
+  },
+  {
+    "id": "turfquake",
+    "title": "Turfquake",
+    "genre": "Sports",
+    "description": "Play 7-on-7 football. Big hits after the whistle charge your team’s Overdrive.",
+    "play": "https://nearbycoder.github.io/turfquake/play/",
+    "trailer": "https://nearbycoder.github.io/turfquake/art/turfquake.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/turfquake/art/trailer.vtt"
+    },
+    "repo": "turfquake",
+    "created": "2026-12-21",
+    "tags": "arcade American football local multiplayer four players career Aftershock Quake Bowl Faultline Tour Unity WebGL2"
+  },
+  {
+    "id": "midnight-scratch",
+    "title": "Midnight Scratch",
+    "subtitle": "Route 66 Fuel & Fortune",
+    "genre": "Arcade",
+    "description": "Scratch tickets and turn Sal’s Route 66 gas station into a neon palace.",
+    "play": "https://nearbycoder.github.io/midnight-scratch/play/",
+    "trailer": "https://nearbycoder.github.io/midnight-scratch/assets/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/midnight-scratch.vtt"
+    },
+    "repo": "midnight-scratch",
+    "created": "2026-12-18",
+    "article": "/games/midnight-scratch",
+    "tags": "pixel art scratch cards scratch-off lottery bingo Lucky Penny story mode Unity 7 WebGL2"
+  },
+  {
     "id": "backrooms-dead-air",
     "title": "Backrooms: Dead Air",
     "genre": "Horror",
@@ -29,23 +73,6 @@ globalThis.arcadeGames = [
     "created": "2026-12-18",
     "article": "/games/silt-and-steel",
     "tags": "gold mining incremental management single player panning Alder Bend wash plant Unity 7 WebGL2"
-  },
-  {
-    "id": "midnight-scratch",
-    "title": "Midnight Scratch",
-    "subtitle": "Route 66 Fuel & Fortune",
-    "genre": "Arcade",
-    "description": "Try five scratch cards at Sal’s Route 66 gas station. Story mode requires a download.",
-    "demo": true,
-    "play": "https://nearbycoder.github.io/midnight-scratch/#try",
-    "trailer": "https://nearbycoder.github.io/midnight-scratch/assets/trailer.mp4",
-    "captions": {
-      "en": "https://www.nearbycoder.com/captions/midnight-scratch.vtt"
-    },
-    "repo": "midnight-scratch",
-    "created": "2026-12-18",
-    "article": "/games/midnight-scratch",
-    "tags": "demo pixel art scratch tickets scratch-off lottery bingo Lucky Penny Unity 7"
   },
   {
     "id": "ebbfall",
