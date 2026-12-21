@@ -2,7 +2,7 @@
 
 [**Play in your browser**](https://games.nearbycoder.com/) · [Newest games](https://games.nearbycoder.com/?sort=newest) · [Only GitHub Pages games](https://games.nearbycoder.com/?collection=pages) · [Josh’s game notes](https://www.nearbycoder.com/games/)
 
-[![Nearby Arcade with EBBFALL, Bumbershooter and Hot Mitts](assets/share.png)](https://games.nearbycoder.com/)
+[![Nearby Arcade with Backrooms: Dead Air, Silt & Steel and Midnight Scratch](assets/share.png)](https://games.nearbycoder.com/)
 
 The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
 
@@ -14,7 +14,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 
 ## Add a game
 
-1. Confirm the game starts at a public URL in a clean browser. Use the actual player address, including any necessary launch parameters.
+1. Confirm the game starts at a public URL in a clean browser. Use the actual player address, including any necessary launch parameters. If the browser version is a limited demo, set `demo` to `true` so both the card and the trailer show **Play demo**.
 2. Add a WebP cover to `assets/covers/` using a short, unique lowercase ID as the filename. Landscape artwork at about 800 pixels wide works well.
 3. Add a matching entry in `games.js`. The array order sets the featured lineup. The repository name is case-sensitive. Use its creation date for `created`. Use `trailer` for a full trailer or `preview` for a gameplay clip. Both are optional. The player supports WebVTT caption tracks by language. Cross-origin captioned videos and tracks must allow CORS.
 4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.

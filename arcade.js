@@ -137,6 +137,12 @@
     $("#status").textContent = game.title + (remove ? " removed from favorites." : " saved to favorites.");
   }
 
+  function setPlayLink(link, game) {
+    link.href = game.play;
+    $("span", link).textContent = game.demo ? "Play demo" : "Play";
+    link.setAttribute("aria-label", (game.demo ? "Play demo of " : "Play ") + game.title);
+  }
+
   function buildCard(game, index) {
     const card = template.content.firstElementChild.cloneNode(true);
     card.dataset.genre = game.genre;
@@ -150,9 +156,7 @@
     $(".genre", card).textContent = game.genre;
     $(".synopsis", card).textContent = game.description;
 
-    const play = $(".play", card);
-    play.href = game.play;
-    play.setAttribute("aria-label", "Play " + game.title);
+    setPlayLink($(".play", card), game);
     const watch = $(".watch", card);
     if (game.trailer || game.preview) {
       $("span", watch).textContent = videoLabel(game);
@@ -366,9 +370,7 @@
     current = game;
     $("#viewer-title").textContent = fullTitle(game);
     $(".summary", viewer).textContent = game.description;
-    const play = $(".play", viewer);
-    play.href = game.play;
-    play.setAttribute("aria-label", "Play " + game.title);
+    setPlayLink($(".play", viewer), game);
     const repo = $(".repo", viewer);
     repo.href = "https://github.com/nearbycoder/" + game.repo;
     if (game.repo === "toybox-games") repo.href += "/tree/main/games/" + game.id;

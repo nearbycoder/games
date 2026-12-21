@@ -23,6 +23,7 @@ for (const game of games) {
   }
   assert.match(game.created, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(game.repo, /^[\w.-]+$/);
+  if (game.demo !== undefined) assert.equal(typeof game.demo, "boolean", game.id + " has an invalid demo flag");
   assert.ok(covers.delete(game.id + ".webp"), "Missing cover for " + game.id);
   assert.ok(!(game.trailer && game.preview), game.id + " needs one video at most");
   assert.ok(!game.captions || game.trailer || game.preview, game.id + " has captions without video");

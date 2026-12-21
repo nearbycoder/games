@@ -1,6 +1,53 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "backrooms-dead-air",
+    "title": "Backrooms: Dead Air",
+    "genre": "Horror",
+    "description": "Follow the static through a video store’s staff-only door and find eight lost tapes.",
+    "play": "https://nearbycoder.github.io/backrooms-dead-air/",
+    "trailer": "https://nearbycoder.github.io/backrooms-dead-air/media/trailer-small.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/backrooms-dead-air/media/trailer.vtt"
+    },
+    "repo": "backrooms-dead-air",
+    "created": "2026-12-18",
+    "article": "/games/backrooms-dead-air",
+    "tags": "first person found footage VHS maze survival exploration After Hours Video 1998 Three.js WebGL2"
+  },
+  {
+    "id": "silt-and-steel",
+    "title": "Silt & Steel",
+    "genre": "Simulation",
+    "description": "Pan for gold in Gannet Basin, hire a crew and work your way up to an excavator.",
+    "play": "https://nearbycoder.github.io/silt-and-steel/play/",
+    "trailer": "https://nearbycoder.github.io/silt-and-steel/media/trailer.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/silt-and-steel/media/trailer.vtt"
+    },
+    "repo": "silt-and-steel",
+    "created": "2026-12-18",
+    "article": "/games/silt-and-steel",
+    "tags": "gold mining incremental management single player panning Alder Bend wash plant Unity 7 WebGL2"
+  },
+  {
+    "id": "midnight-scratch",
+    "title": "Midnight Scratch",
+    "subtitle": "Route 66 Fuel & Fortune",
+    "genre": "Arcade",
+    "description": "Try five scratch cards at Sal’s Route 66 gas station. Story mode requires a download.",
+    "demo": true,
+    "play": "https://nearbycoder.github.io/midnight-scratch/#try",
+    "trailer": "https://nearbycoder.github.io/midnight-scratch/assets/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/midnight-scratch.vtt"
+    },
+    "repo": "midnight-scratch",
+    "created": "2026-12-18",
+    "article": "/games/midnight-scratch",
+    "tags": "demo pixel art scratch tickets scratch-off lottery bingo Lucky Penny Unity 7"
+  },
+  {
     "id": "ebbfall",
     "title": "EBBFALL",
     "genre": "Strategy",
