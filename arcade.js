@@ -52,8 +52,11 @@
 
   function readFavorites() {
     const list = stored(savedKey, []);
+    if (!Array.isArray(list)) return new Set();
     const ids = new Set(games.map(game => game.id));
-    return new Set(Array.isArray(list) ? list.filter(id => ids.has(id)) : []);
+    // Carry over favorites from the original Meeting Dodger card.
+    const current = list.map(id => id === "meeting-dodger" ? "josh-cartoons" : id);
+    return new Set(current.filter(id => ids.has(id)));
   }
 
   let favorites = readFavorites();

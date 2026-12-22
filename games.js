@@ -58,14 +58,14 @@ globalThis.arcadeGames = [
     "tags": "first person digging upgrades brass field gun cannon Private Parts Colonel Pike cartoon gore confetti Unity WebGL2"
   },
   {
-    "id": "meeting-dodger",
-    "title": "Meeting Dodger",
-    "genre": "Arcade",
-    "description": "Help Hank the hamster jump over calendar invites and skip a whole day of meetings.",
-    "play": "https://joshcartoon.com/#/break",
+    "id": "josh-cartoons",
+    "title": "Josh Cartoons",
+    "genre": "Comedy",
+    "description": "Put a chatbot in a blender and explore 202 interactive cartoons about AI.",
+    "play": "https://joshcartoon.com/",
     "repo": "joshcartoon",
     "created": "2026-12-22",
-    "tags": "Josh Cartoon break room office endless runner jumping comedy high score"
+    "tags": "animation parody satire Flash kitchen Hank hamster voice acting 2026"
   },
   {
     "id": "blanket-fort",
