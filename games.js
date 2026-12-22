@@ -1,6 +1,83 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "outrun-survivor",
+    "title": "Outrun Survivor",
+    "genre": "Racing",
+    "description": "Lead the cops into pileups on real U.S. highways and stay ahead until dawn.",
+    "play": "https://nearbycoder.github.io/outrun-survivor/play/?go",
+    "preview": "https://nearbycoder.github.io/outrun-survivor/media/night.mp4",
+    "repo": "outrun-survivor",
+    "created": "2026-12-22",
+    "tags": "arcade action driving car chase police America survivors survival V8 drift nitro traps Three.js WebGL2"
+  },
+  {
+    "id": "joes-towing",
+    "title": "Joe’s Towing",
+    "genre": "Simulation",
+    "description": "Winch cars out of ditches and flip overturned semis back onto Tulsa’s roads.",
+    "play": "https://nearbycoder.github.io/joes-towing/play/",
+    "trailer": "https://nearbycoder.github.io/joes-towing/media/trailer.mp4",
+    "repo": "joes-towing",
+    "created": "2026-12-22",
+    "tags": "driving tow truck pickup wrecker recovery roadside rescue Oklahoma Darlene Uncle Dub Unity WebGL2"
+  },
+  {
+    "id": "make-no-mistakes",
+    "title": "Make No Mistakes",
+    "genre": "Adventure",
+    "description": "An AI narrator tells you where to go. Find out what happens if you disobey.",
+    "play": "https://nearbycoder.github.io/make-no-mistakes/play/",
+    "trailer": "https://nearbycoder.github.io/make-no-mistakes/img/trailer.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/make-no-mistakes/img/trailer.vtt"
+    },
+    "repo": "make-no-mistakes",
+    "created": "2026-12-22",
+    "tags": "first person comedy story office Sam Nigel software engineer multiple endings rubber ducks Unity WebGL2"
+  },
+  {
+    "id": "what-did-i-come-in-here-for",
+    "title": "What Did I Come In Here For?",
+    "genre": "Puzzle",
+    "description": "Escape ten locked rooms with a talking doorknob and remember why you came in.",
+    "play": "https://nearbycoder.github.io/what-did-i-come-in-here-for/play/",
+    "repo": "what-did-i-come-in-here-for",
+    "created": "2026-12-21",
+    "tags": "escape room comedy adventure Handel Nana kitchen Bureau of Forgotten Reasons speedrun daily Unity 7 WebGL2"
+  },
+  {
+    "id": "spoils-of-gore",
+    "title": "Spoils of Gore",
+    "genre": "Incremental",
+    "description": "Dig up 111 million shells, fire them across the river and upgrade your limbs.",
+    "play": "https://nearbycoder.github.io/spoils-of-gore/play/",
+    "preview": "https://nearbycoder.github.io/spoils-of-gore/media/gun.mp4",
+    "repo": "spoils-of-gore",
+    "created": "2026-12-21",
+    "tags": "first person digging upgrades brass field gun cannon Private Parts Colonel Pike cartoon gore confetti Unity WebGL2"
+  },
+  {
+    "id": "meeting-dodger",
+    "title": "Meeting Dodger",
+    "genre": "Arcade",
+    "description": "Help Hank the hamster jump over calendar invites and skip a whole day of meetings.",
+    "play": "https://joshcartoon.com/#/break",
+    "repo": "joshcartoon",
+    "created": "2026-12-22",
+    "tags": "Josh Cartoon break room office endless runner jumping comedy high score"
+  },
+  {
+    "id": "blanket-fort",
+    "title": "Blanket Fort Arcade",
+    "genre": "Arcade",
+    "description": "Explore 18 arcade games. On your first visit, pick a nickname, then choose Play → The Arcade.",
+    "play": "https://blanketfort.online/sites/arcade/",
+    "repo": "blanket-fort",
+    "created": "2026-12-22",
+    "tags": "family kids collection minigames mini games cabinets Sock Snake Toast Tower Midnight Crumbs Jelly Jumble Jam Tart Tennis Pillow Breaker Moon Pinball Space Bunnies Pond Band Meteor Mop Rooftop Dash Cloud Hop Duck Crossing Jewel Mole Tickle Time Bumble Fumble Soggy Submarine Cardboard Climb"
+  },
+  {
     "id": "bayshift",
     "title": "BAYSHIFT",
     "genre": "Racing",
@@ -12,6 +89,7 @@ globalThis.arcadeGames = [
     },
     "repo": "bayshift",
     "created": "2026-12-21",
+    "article": "/games/bayshift",
     "tags": "arcade driving flying cars drift time trial ghosts local multiplayer split screen two players Unity WebGL2"
   },
   {
@@ -26,6 +104,7 @@ globalThis.arcadeGames = [
     },
     "repo": "turfquake",
     "created": "2026-12-21",
+    "article": "/games/turfquake",
     "tags": "arcade American football local multiplayer four players career Aftershock Quake Bowl Faultline Tour Unity WebGL2"
   },
   {

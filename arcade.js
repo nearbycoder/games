@@ -179,7 +179,9 @@
     fullTitle(game), game.genre, game.tags, game.description, game.repo, game.id
   ].join(" "))]));
   const cards = new Map(games.map((game, index) => [game, buildCard(game, index)]));
-  const pages = game => game.play.startsWith("https://nearbycoder.github.io/");
+  // Blanket Fort uses a custom domain for its GitHub Pages build.
+  const pages = game => game.play.startsWith("https://nearbycoder.github.io/") ||
+    game.play.startsWith("https://blanketfort.online/");
   const collections = {
     pages, toybox: game => game.repo === "toybox-games",
     ferravex: game => game.repo === "ferravex",
