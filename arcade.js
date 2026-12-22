@@ -10,7 +10,7 @@
       ["", "All genres"], ...genres.map(genre => [genre, genre])
     ], render),
     createGameFilter("collection", "Collection", [
-      ["", "All collections"], ["pages", "GitHub Pages"], ["toybox", "Toybox Games"],
+      ["", "All collections"], ["android", "Android"], ["pages", "GitHub Pages"], ["toybox", "Toybox Games"],
       ["ferravex", "Ferravex"], ["slick", "Slick"], ["other", "Other sites"]
     ], render),
     createGameFilter("media", "Video", [
@@ -146,6 +146,13 @@
     link.setAttribute("aria-label", (game.demo ? "Play demo of " : "Play ") + game.title);
   }
 
+  function apkLink(game) {
+    const link = $("#apk-template").content.firstElementChild.cloneNode(true);
+    link.href = game.apk;
+    label(link, "Download " + game.title + " for Android");
+    return link;
+  }
+
   function buildCard(game, index) {
     const card = template.content.firstElementChild.cloneNode(true);
     card.dataset.genre = game.genre;
@@ -172,6 +179,7 @@
     label(info, "About " + game.title);
     info.addEventListener("click", () => openViewer(game, false));
     const heart = $(".heart", card);
+    if (game.apk) heart.before(apkLink(game));
     updateHeart(heart, game);
     heart.addEventListener("click", () => toggleFavorite(game, heart));
     return card;
@@ -179,13 +187,15 @@
 
   const normalize = text => text.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
   const searchText = new Map(games.map(game => [game, normalize([
-    fullTitle(game), game.genre, game.tags, game.description, game.repo, game.id
+    fullTitle(game), game.genre, game.tags, game.description, game.repo, game.id,
+    game.apk ? "Android APKs" : ""
   ].join(" "))]));
   const cards = new Map(games.map((game, index) => [game, buildCard(game, index)]));
   // Blanket Fort uses a custom domain for its GitHub Pages build.
   const pages = game => game.play.startsWith("https://nearbycoder.github.io/") ||
     game.play.startsWith("https://blanketfort.online/");
   const collections = {
+    android: game => Boolean(game.apk),
     pages, toybox: game => game.repo === "toybox-games",
     ferravex: game => game.repo === "ferravex",
     slick: game => game.repo === "slick",
@@ -376,6 +386,8 @@
     $("#viewer-title").textContent = fullTitle(game);
     $(".summary", viewer).textContent = game.description;
     setPlayLink($(".play", viewer), game);
+    $(".apk", viewer)?.remove();
+    if (game.apk) watchButton.after(apkLink(game));
     const repo = $(".repo", viewer);
     repo.href = "https://github.com/nearbycoder/" + game.repo;
     if (game.repo === "toybox-games") repo.href += "/tree/main/games/" + game.id;

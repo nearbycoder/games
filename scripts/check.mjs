@@ -3,10 +3,12 @@ import { readFile, readdir } from "node:fs/promises";
 import "../games.js";
 
 const games = globalThis.arcadeGames;
+const apks = games.filter(game => game.apk !== undefined);
 const covers = new Set(await readdir(new URL("../assets/covers/", import.meta.url)));
 const unique = key => assert.equal(new Set(games.map(g => g[key])).size, games.length, "Duplicate " + key);
 unique("id");
 unique("play");
+assert.equal(new Set(apks.map(game => game.apk)).size, apks.length, "Duplicate APK URL");
 
 const targets = new Map();
 function checkURL(url, kind, id) {
@@ -28,6 +30,10 @@ for (const game of games) {
   assert.ok(!(game.trailer && game.preview), game.id + " needs one video at most");
   assert.ok(!game.captions || game.trailer || game.preview, game.id + " has captions without video");
   checkURL(game.play, "game", game.id);
+  if (game.apk !== undefined) {
+    assert.match(game.apk, /\.apk$/i, game.id + " needs a direct APK URL");
+    checkURL(game.apk, "apk", game.id);
+  }
   if (game.trailer || game.preview) checkURL(game.trailer || game.preview, "video", game.id);
   for (const url of Object.values(game.captions || {})) checkURL(url, "captions", game.id);
   if (game.article) {
@@ -41,12 +47,15 @@ for (const [, file] of html.matchAll(/(?:src|href)="((?:assets\/|[a-z-]+\.(?:js|
   await readFile(new URL("../" + file, import.meta.url));
 }
 
-console.log(games.length, "games,", games.filter(g => g.trailer).length, "trailers,",
+console.log(games.length, "games,", apks.length, "Android APKs,", games.filter(g => g.trailer).length, "trailers,",
   games.filter(g => g.preview).length, "previews,", games.filter(g => g.captions).length, "captioned videos.");
 
 if (process.argv.includes("--live")) {
   const queue = [...targets.entries()];
-  const types = { game: /text\/html/, notes: /text\/html/, video: /video\//, captions: /text\/vtt/ };
+  const types = {
+    game: /text\/html/, notes: /text\/html/, video: /video\//, captions: /text\/vtt/,
+    apk: /^application\/(?:vnd\.android\.package-archive|octet-stream)\b/i
+  };
   async function worker() {
     while (queue.length) {
       const [url, { kind, id }] = queue.shift();
@@ -55,6 +64,9 @@ if (process.argv.includes("--live")) {
           const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(20000) });
           const type = response.headers.get("content-type") || "";
           if (!response.ok || !types[kind].test(type)) throw new Error(response.status + " " + type);
+          if (kind === "apk" && !/^attachment\b/i.test(response.headers.get("content-disposition") || "")) {
+            throw new Error("Expected a downloadable APK attachment");
+          }
           break;
         } catch (error) {
           if (attempt < 3) {

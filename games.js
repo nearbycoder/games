@@ -17,6 +17,7 @@ globalThis.arcadeGames = [
     "genre": "Simulation",
     "description": "Winch cars out of ditches and flip overturned semis back onto Tulsa’s roads.",
     "play": "https://nearbycoder.github.io/joes-towing/play/",
+    "apk": "https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Android.apk",
     "trailer": "https://nearbycoder.github.io/joes-towing/media/trailer.mp4",
     "repo": "joes-towing",
     "created": "2026-12-22",
@@ -28,6 +29,7 @@ globalThis.arcadeGames = [
     "genre": "Adventure",
     "description": "An AI narrator tells you where to go. Find out what happens if you disobey.",
     "play": "https://nearbycoder.github.io/make-no-mistakes/play/",
+    "apk": "https://github.com/nearbycoder/make-no-mistakes/releases/download/v2.0.0/make-no-mistakes-2.0.0-android.apk",
     "trailer": "https://nearbycoder.github.io/make-no-mistakes/img/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/make-no-mistakes/img/trailer.vtt"
@@ -42,6 +44,7 @@ globalThis.arcadeGames = [
     "genre": "Puzzle",
     "description": "Escape ten locked rooms with a talking doorknob and remember why you came in.",
     "play": "https://nearbycoder.github.io/what-did-i-come-in-here-for/play/",
+    "apk": "https://github.com/nearbycoder/what-did-i-come-in-here-for/releases/latest/download/What-Did-I-Come-In-Here-For-Android-arm64.apk",
     "repo": "what-did-i-come-in-here-for",
     "created": "2026-12-21",
     "tags": "escape room comedy adventure Handel Nana kitchen Bureau of Forgotten Reasons speedrun daily Unity 7 WebGL2"
@@ -52,6 +55,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Dig up 111 million shells, fire them across the river and upgrade your limbs.",
     "play": "https://nearbycoder.github.io/spoils-of-gore/play/",
+    "apk": "https://github.com/nearbycoder/spoils-of-gore/releases/latest/download/SpoilsOfGore-android.apk",
     "preview": "https://nearbycoder.github.io/spoils-of-gore/media/gun.mp4",
     "repo": "spoils-of-gore",
     "created": "2026-12-21",
@@ -83,6 +87,7 @@ globalThis.arcadeGames = [
     "genre": "Racing",
     "description": "Race across San Francisco Bay in a winged car. Land a barrel roll for extra boost.",
     "play": "https://nearbycoder.github.io/bayshift/play/",
+    "apk": "https://github.com/nearbycoder/bayshift/releases/latest/download/BAYSHIFT-Android.apk",
     "trailer": "https://nearbycoder.github.io/bayshift/media/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/bayshift/trailer.vtt"
@@ -98,6 +103,7 @@ globalThis.arcadeGames = [
     "genre": "Sports",
     "description": "Play 7-on-7 football. Big hits after the whistle charge your team’s Overdrive.",
     "play": "https://nearbycoder.github.io/turfquake/play/",
+    "apk": "https://github.com/nearbycoder/turfquake/releases/latest/download/Turfquake-Android-arm64.apk",
     "trailer": "https://nearbycoder.github.io/turfquake/art/turfquake.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/turfquake/art/trailer.vtt"
@@ -114,6 +120,7 @@ globalThis.arcadeGames = [
     "genre": "Arcade",
     "description": "Scratch tickets and turn Sal’s Route 66 gas station into a neon palace.",
     "play": "https://nearbycoder.github.io/midnight-scratch/play/",
+    "apk": "https://github.com/nearbycoder/midnight-scratch/releases/latest/download/MidnightScratch-Android.apk",
     "trailer": "https://nearbycoder.github.io/midnight-scratch/assets/trailer.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/midnight-scratch.vtt"
@@ -144,6 +151,7 @@ globalThis.arcadeGames = [
     "genre": "Simulation",
     "description": "Pan for gold in Gannet Basin, hire a crew and work your way up to an excavator.",
     "play": "https://nearbycoder.github.io/silt-and-steel/play/",
+    "apk": "https://github.com/nearbycoder/silt-and-steel/releases/latest/download/Silt-and-Steel-Android-arm64.apk",
     "trailer": "https://nearbycoder.github.io/silt-and-steel/media/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/silt-and-steel/media/trailer.vtt"
@@ -159,6 +167,7 @@ globalThis.arcadeGames = [
     "genre": "Strategy",
     "description": "Switch between salvage rigs on a dry seabed. Get your crew across before the tide takes the road.",
     "play": "https://nearbycoder.github.io/ebbfall/play/",
+    "apk": "https://github.com/nearbycoder/ebbfall/releases/download/v1.0.1/ebbfall-1.0.1-android.apk",
     "preview": "https://nearbycoder.github.io/ebbfall/clips/flood.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/ebbfall-flood.vtt"
@@ -174,6 +183,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "A million umbrellas blew away. Knock them down with boots and let the frogs bring them home.",
     "play": "https://nearbycoder.github.io/bumbershooter/play/",
+    "apk": "https://github.com/nearbycoder/bumbershooter/releases/latest/download/Bumbershooter-Android.apk",
     "trailer": "https://nearbycoder.github.io/bumbershooter/video/Bumbershooter-Trailer.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/bumbershooter.vtt"
@@ -189,6 +199,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Punch through winter with Coalby, a tiny stove in two enormous oven mitts.",
     "play": "https://nearbycoder.github.io/hot-mitts/play/",
+    "apk": "https://github.com/nearbycoder/hot-mitts/releases/latest/download/HotMitts-Android.apk",
     "trailer": "https://nearbycoder.github.io/hot-mitts/pictures/trailer.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/hot-mitts.vtt"
@@ -204,6 +215,7 @@ globalThis.arcadeGames = [
     "genre": "Platformer",
     "description": "Run a lap as an exclamation point. A crowd of tiny copies will follow in your footsteps.",
     "play": "https://nearbycoder.github.io/the-hills-are-snoring/play/",
+    "apk": "https://github.com/nearbycoder/the-hills-are-snoring/releases/latest/download/The-Hills-Are-Snoring-Android.apk",
     "trailer": "https://nearbycoder.github.io/the-hills-are-snoring/media/trailer.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/the-hills-are-snoring.vtt"
@@ -219,6 +231,7 @@ globalThis.arcadeGames = [
     "genre": "Adventure",
     "description": "Cut into the world’s largest ball of twine and dig a tunnel before it winds itself shut.",
     "play": "https://nearbycoder.github.io/big-tangle/play/",
+    "apk": "https://github.com/nearbycoder/big-tangle/releases/latest/download/BigTangle-Android.apk",
     "trailer": "https://nearbycoder.github.io/big-tangle/clips/trailer.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/big-tangle.vtt"
@@ -234,6 +247,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Help Otto the snail cross the street for a date. Every new lane makes him a little later.",
     "play": "https://nearbycoder.github.io/there-was-traffic/play/",
+    "apk": "https://github.com/nearbycoder/there-was-traffic/releases/latest/download/ThereWasTraffic-Android.apk",
     "trailer": "https://nearbycoder.github.io/there-was-traffic/media/trailer.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/there-was-traffic.vtt"
@@ -249,6 +263,7 @@ globalThis.arcadeGames = [
     "genre": "Platformer",
     "description": "Climb a tower of floating junk to relight the moon with one last flame.",
     "play": "https://nearbycoder.github.io/moonwick/play/",
+    "apk": "https://github.com/nearbycoder/moonwick/releases/latest/download/Moonwick-Android.apk",
     "trailer": "https://nearbycoder.github.io/moonwick/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/moonwick/media/trailer.vtt"
@@ -291,6 +306,7 @@ globalThis.arcadeGames = [
     "genre": "Action",
     "description": "Dodge snack spirits as a rooftop tabby with a bag of enchanted toys.",
     "play": "https://nearbycoder.github.io/tabby/play/",
+    "apk": "https://github.com/nearbycoder/tabby/releases/latest/download/GizmosNightShift-Android.apk",
     "preview": "https://nearbycoder.github.io/tabby/media/gameplay.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/tabby/media/captions.vtt"
@@ -321,6 +337,7 @@ globalThis.arcadeGames = [
     "genre": "Arcade",
     "description": "Time the squeeze and collect 300 plush toys in six claw machines.",
     "play": "https://nearbycoder.github.io/claw-and-effect/",
+    "apk": "https://github.com/nearbycoder/claw-and-effect/releases/latest/download/Claw-And-Effect-Android.apk",
     "repo": "claw-and-effect",
     "created": "2026-12-14",
     "article": "/games/claw-and-effect",
@@ -378,6 +395,7 @@ globalThis.arcadeGames = [
     "genre": "Simulation",
     "description": "Pull 86,396 beets out of the ground. The last few might fight back.",
     "play": "https://nearbycoder.github.io/quadrillion-beets/play/",
+    "apk": "https://github.com/nearbycoder/quadrillion-beets/releases/latest/download/QuadrillionBeets-Android.apk",
     "trailer": "https://nearbycoder.github.io/quadrillion-beets/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/quadrillion-beets/media/trailer.vtt"
@@ -393,6 +411,7 @@ globalThis.arcadeGames = [
     "genre": "Arcade",
     "description": "Catch mutant fruit, press it into soda and keep your flying factory afloat.",
     "play": "https://nearbycoder.github.io/fizzlift/play/",
+    "apk": "https://github.com/nearbycoder/fizzlift/releases/latest/download/Fizzlift-Android-arm64.apk",
     "preview": "https://nearbycoder.github.io/fizzlift/art/hunt.mp4",
     "repo": "fizzlift",
     "created": "2026-12-12",
@@ -431,6 +450,7 @@ globalThis.arcadeGames = [
     "genre": "Simulation",
     "description": "Mow island meadows, turn clippings into fuel and light the ferry route home.",
     "play": "https://nearbycoder.github.io/windwick/",
+    "apk": "https://github.com/nearbycoder/windwick/releases/latest/download/Windwick-Android-arm64.apk",
     "repo": "windwick",
     "created": "2026-12-11",
     "article": "/games/windwick",
@@ -454,6 +474,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Two raccoons, five vaults and a shredder with a taste for stolen money.",
     "play": "https://nearbycoder.github.io/legal-tenderizer-2/play/",
+    "apk": "https://github.com/nearbycoder/legal-tenderizer-2/releases/latest/download/LegalTenderizer2-Android.apk",
     "trailer": "https://nearbycoder.github.io/legal-tenderizer-2/media/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/legal-tenderizer-2/media/trailer.vtt"
@@ -482,6 +503,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Dig a kilometer below Nana’s beach, follow the radar to buried shards and climb back out.",
     "play": "https://nearbycoder.github.io/burrowbay/play/",
+    "apk": "https://github.com/nearbycoder/burrowbay/releases/latest/download/Burrowbay-Android.apk",
     "trailer": "https://nearbycoder.github.io/burrowbay/media/trailer.mp4",
     "repo": "burrowbay",
     "created": "2026-12-10",
@@ -529,6 +551,7 @@ globalThis.arcadeGames = [
     "genre": "Action",
     "description": "Crack an armored cube in a concrete yard. The next one comes back bigger.",
     "play": "https://nearbycoder.github.io/brassfall/play/",
+    "apk": "https://github.com/nearbycoder/brassfall/releases/latest/download/Brassfall-Android.apk",
     "preview": "https://nearbycoder.github.io/brassfall/media/gameplay.mp4?v=1.8.0",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/brassfall.vtt"
@@ -544,6 +567,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Bounce embers through twelve million blocks of ice to wake the sleeping sun.",
     "play": "https://nearbycoder.github.io/thawline/play/",
+    "apk": "https://github.com/nearbycoder/thawline/releases/latest/download/Thawline-Android.apk",
     "trailer": "https://nearbycoder.github.io/thawline/media/trailer.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/thawline.vtt"
@@ -583,6 +607,7 @@ globalThis.arcadeGames = [
     "genre": "Simulation",
     "description": "Clean up a planet covered in glitter after a party got out of hand.",
     "play": "https://nearbycoder.github.io/glitterbug/play/",
+    "apk": "https://github.com/nearbycoder/glitterbug/releases/latest/download/Glitterbug-Android.apk",
     "trailer": "https://nearbycoder.github.io/glitterbug/trailer.mp4",
     "repo": "glitterbug",
     "created": "2026-12-07",
@@ -611,6 +636,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Your old crypto wallet is somewhere in this landfill. Start digging.",
     "play": "https://nearbycoder.github.io/lost-ethereum/play/",
+    "apk": "https://github.com/nearbycoder/lost-ethereum/releases/latest/download/LostEthereum-Android.apk",
     "trailer": "https://nearbycoder.github.io/lost-ethereum/trailer.mp4",
     "repo": "lost-ethereum",
     "created": "2026-12-06",
@@ -649,6 +675,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Feed a billion bundles of cash to Gus, a shredder with a very big appetite.",
     "play": "https://nearbycoder.github.io/legal-tenderizer/play/",
+    "apk": "https://github.com/nearbycoder/legal-tenderizer/releases/latest/download/LegalTenderizer-Android.apk",
     "trailer": "https://nearbycoder.github.io/legal-tenderizer/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/legal-tenderizer/media/trailer.vtt"
@@ -664,6 +691,7 @@ globalThis.arcadeGames = [
     "genre": "Simulation",
     "description": "Give 3,251 shaggy Highland cows a spot on the shelves of a tiny shop.",
     "play": "https://nearbycoder.github.io/sort-them-highlands/play/",
+    "apk": "https://github.com/nearbycoder/sort-them-highlands/releases/latest/download/SortThemHighlands-Android.apk",
     "trailer": "https://nearbycoder.github.io/sort-them-highlands/trailer.mp4",
     "repo": "sort-them-highlands",
     "created": "2026-12-05",
@@ -715,6 +743,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Empty a giant arcade coin pusher one shovelful of tokens at a time.",
     "play": "https://nearbycoder.github.io/one-billion-tokens/play/",
+    "apk": "https://github.com/nearbycoder/one-billion-tokens/releases/latest/download/OneBillionTokens-Android.apk",
     "trailer": "https://nearbycoder.github.io/one-billion-tokens/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/one-billion-tokens/trailer.vtt"
@@ -741,6 +770,7 @@ globalThis.arcadeGames = [
     "genre": "Simulation",
     "description": "Harvest electric beets to get the Beetaloo running again.",
     "play": "https://nearbycoder.github.io/quadrillion-beets-2/play/",
+    "apk": "https://github.com/nearbycoder/quadrillion-beets-2/releases/latest/download/QuadrillionBeets2-Android.apk",
     "trailer": "https://nearbycoder.github.io/quadrillion-beets-2/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/quadrillion-beets-2/media/trailer.vtt"
@@ -774,6 +804,7 @@ globalThis.arcadeGames = [
     "genre": "Incremental",
     "description": "Sort stray socks and other lost treasures at the bottom of the world.",
     "play": "https://nearbycoder.github.io/finders-keepers/play/",
+    "apk": "https://github.com/nearbycoder/finders-keepers/releases/latest/download/FindersKeepers-android.apk",
     "repo": "finders-keepers",
     "created": "2026-12-10",
     "article": "/games/finders-keepers",
@@ -785,6 +816,7 @@ globalThis.arcadeGames = [
     "genre": "Adventure",
     "description": "Learn songs that change a forest and find your way into its hidden dungeon.",
     "play": "https://nearbycoder.github.io/elderglen/play/",
+    "apk": "https://github.com/nearbycoder/elderglen/releases/latest/download/Elderglen-Android.apk",
     "trailer": "https://nearbycoder.github.io/elderglen/media/trailer.mp4",
     "repo": "elderglen",
     "created": "2026-11-03",
