@@ -28,6 +28,22 @@ globalThis.arcadeGames = [
     "tags": "convenience store shop retail cashier checkout night shift stocking gas station comedy funny career Blood XR touch"
   },
   {
+    "id": "vital-error",
+    "title": "Vital Error",
+    "genre": "Simulation",
+    "description": "Operate on 40 fictional patients who talk back in a darkly comic surgery game. For ages 18+.",
+    "play": "https://nearbycoder.github.io/surgeon-vr/play.html",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/surgeon-vr/media/trailer.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/surgeon-vr/media/trailer.vtt"
+    },
+    "blood": true,
+    "repo": "surgeon-vr",
+    "created": "2026-12-24",
+    "tags": "surgeon surgery hospital operation patients organs alien zombie gore mature horror comedy career Blood XR"
+  },
+  {
     "id": "forklift-uncertified",
     "title": "Forklift Uncertified",
     "genre": "Simulation",
