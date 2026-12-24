@@ -73,7 +73,7 @@ globalThis.arcadeGames = [
     "id": "hold-my-beer",
     "title": "Hold My Beer",
     "genre": "Arcade",
-    "description": "Keep your pint in the glass through 52 disasters, from a crowded pub to the end of the universe.",
+    "description": "Duck, lift, freeze and swap hands to keep your pint in the glass through 52 disasters, from a crowded pub to the end of the universe.",
     "play": "https://nearbycoder.github.io/hold-my-beer/?play",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/hold-my-beer/assets/media/trailer.mp4",
