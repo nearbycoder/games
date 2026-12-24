@@ -1,6 +1,19 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "forklift-uncertified",
+    "title": "Forklift Uncertified",
+    "genre": "Simulation",
+    "description": "Haul absurdly fragile cargo through 24 warehouses in a forklift you’re not trained to drive.",
+    "play": "https://nearbycoder.github.io/forklift-uncertified/play.html",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/forklift-uncertified/media/trailer.mp4",
+    "blood": true,
+    "repo": "forklift-uncertified",
+    "created": "2026-12-24",
+    "tags": "warehouse driving physics cargo pallet destruction comedy funny duck job career co-op daily touch"
+  },
+  {
     "id": "hold-my-beer",
     "title": "Hold My Beer",
     "genre": "Arcade",
