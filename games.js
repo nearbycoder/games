@@ -15,6 +15,19 @@ globalThis.arcadeGames = [
     "tags": "sandbox survival creative voxel mining crafting building open world blocks caves gliding gamepad touch"
   },
   {
+    "id": "bloodmart",
+    "title": "Bloodmart",
+    "genre": "Simulation",
+    "description": "Work the night shift in a rainy convenience store: scan, bag, count change and bribe a raccoon.",
+    "play": "https://nearbycoder.github.io/bloodmart/play.html",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/bloodmart/media/trailer.mp4",
+    "blood": true,
+    "repo": "bloodmart",
+    "created": "2026-12-24",
+    "tags": "convenience store shop retail cashier checkout night shift stocking gas station comedy funny career Blood XR touch"
+  },
+  {
     "id": "forklift-uncertified",
     "title": "Forklift Uncertified",
     "genre": "Simulation",
