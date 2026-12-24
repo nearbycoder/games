@@ -2,13 +2,13 @@
 
 [**Play in your browser**](https://games.nearbycoder.com/) · [Android APKs](https://games.nearbycoder.com/?collection=android) · [VR games](https://games.nearbycoder.com/?collection=vr) · [Blood games](https://games.nearbycoder.com/?collection=blood) · [Newest games](https://games.nearbycoder.com/?sort=newest) · [Only GitHub Pages games](https://games.nearbycoder.com/?collection=pages) · [Josh’s game notes](https://www.nearbycoder.com/games/)
 
-[![Nearby Arcade with Be Kind, Rewind, Veinshot and Blood Hunt](assets/share.png)](https://games.nearbycoder.com/)
+[![Nearby Arcade with Hold My Beer, Be Kind, Rewind and Veinshot](assets/share.png)](https://games.nearbycoder.com/)
 
 The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
 
 Tap the green Android icon on a cover to download the APK directly from the game’s GitHub release. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
 
-A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Kerf, Nightwatch, Organ Ninja, Breaker 09 and the Playground](https://bloodxr.com/demos/) come from the Blood XR engine’s demos.
+A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Twelve of them](https://bloodxr.com/demos/), including Graveshift, Nine Pints and Kerf, come from the Blood XR engine’s demos.
 
 **Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language.
 

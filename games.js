@@ -1,6 +1,19 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "hold-my-beer",
+    "title": "Hold My Beer",
+    "genre": "Arcade",
+    "description": "Keep your pint in the glass through 52 disasters, from a crowded pub to the end of the universe.",
+    "play": "https://nearbycoder.github.io/hold-my-beer/?play",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/hold-my-beer/assets/media/trailer.mp4",
+    "blood": true,
+    "repo": "hold-my-beer",
+    "created": "2026-12-24",
+    "tags": "drink physics party comedy funny bar pub balance spill daily co-op multiplayer gamepad touch mixed reality MR Blood XR"
+  },
+  {
     "id": "be-kind-rewind",
     "title": "Be Kind, Rewind",
     "genre": "Simulation",
@@ -143,6 +156,97 @@ globalThis.arcadeGames = [
     "repo": "only-blood",
     "created": "2026-12-23",
     "tags": "climbing only up rage anatomy heart fluid simulation daily WebGL2"
+  },
+  {
+    "id": "graveshift",
+    "title": "Graveshift",
+    "genre": "Action",
+    "description": "Work the cemetery night shift with a gun in each hand while the dead climb out.",
+    "play": "https://bloodxr.com/demos/graveshift/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/graveshift",
+    "created": "2026-12-24",
+    "tags": "zombies shooter dual wield graveyard undead endless horror mixed reality MR Blood XR"
+  },
+  {
+    "id": "dry-fire",
+    "title": "Dry Fire",
+    "genre": "Simulation",
+    "description": "Load twelve realistic guns by hand and shoot paper and steel on an evening range.",
+    "play": "https://bloodxr.com/demos/dry-fire/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/dry-fire",
+    "created": "2026-12-24",
+    "tags": "shooting range firearms targets drills reload gun simulator Blood XR"
+  },
+  {
+    "id": "noctule",
+    "title": "Noctule",
+    "genre": "Adventure",
+    "description": "Fly over a sleeping mountain town as a bat, hunt moths and race your own ghost.",
+    "play": "https://bloodxr.com/demos/noctule/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/noctule",
+    "created": "2026-12-24",
+    "tags": "flying flight bat night echolocation wings owl racing Blood XR"
+  },
+  {
+    "id": "nine-pints",
+    "title": "Nine Pints",
+    "genre": "Sports",
+    "description": "Play nine holes of mini golf through the insides of a sleeping fairground giant.",
+    "play": "https://bloodxr.com/demos/nine-pints/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/nine-pints",
+    "created": "2026-12-24",
+    "tags": "minigolf putting putt putt carnival anatomy mixed reality MR Blood XR"
+  },
+  {
+    "id": "red-line",
+    "title": "Red Line",
+    "genre": "Horror",
+    "description": "Ride a four-minute ghost train by lantern light and find five little lost ghosts.",
+    "play": "https://bloodxr.com/demos/red-line/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/red-line",
+    "created": "2026-12-24",
+    "tags": "haunted house dark ride carnival fairground spooky seated Blood XR"
+  },
+  {
+    "id": "brickyard",
+    "title": "Brickyard",
+    "genre": "Simulation",
+    "description": "Snap bricks into a castle, stand inside it, then knock it down with cannons.",
+    "play": "https://bloodxr.com/demos/brickyard/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/brickyard",
+    "created": "2026-12-24",
+    "tags": "building blocks construction toy sandbox creative destruction mixed reality MR Blood XR"
+  },
+  {
+    "id": "apothecary",
+    "title": "Apothecary",
+    "genre": "Puzzle",
+    "description": "Mix sixteen odd ingredients in a copper cauldron and discover 38 strange results.",
+    "play": "https://bloodxr.com/demos/apothecary/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/apothecary",
+    "created": "2026-12-24",
+    "tags": "potion alchemy witch wizard magic cat crafting experiment mixed reality MR Blood XR"
   },
   {
     "id": "kerf",
