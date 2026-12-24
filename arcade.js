@@ -10,7 +10,7 @@
       ["", "All genres"], ...genres.map(genre => [genre, genre])
     ], render),
     createGameFilter("collection", "Collection", [
-      ["", "All collections"], ["android", "Android"], ["pages", "GitHub Pages"], ["toybox", "Toybox Games"],
+      ["", "All collections"], ["android", "Android"], ["vr", "VR / XR"], ["blood", "Blood lang"], ["pages", "GitHub Pages"], ["toybox", "Toybox Games"],
       ["ferravex", "Ferravex"], ["slick", "Slick"], ["other", "Other sites"]
     ], render),
     createGameFilter("media", "Video", [
@@ -180,6 +180,7 @@
     info.addEventListener("click", () => openViewer(game, false));
     const heart = $(".heart", card);
     if (game.apk) heart.before(apkLink(game));
+    if (game.vr) heart.before($("#vr-template").content.firstElementChild.cloneNode(true));
     updateHeart(heart, game);
     heart.addEventListener("click", () => toggleFavorite(game, heart));
     return card;
@@ -188,14 +189,17 @@
   const normalize = text => text.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
   const searchText = new Map(games.map(game => [game, normalize([
     fullTitle(game), game.genre, game.tags, game.description, game.repo, game.id,
-    game.apk ? "Android APKs" : ""
+    game.apk ? "Android APKs" : "", game.vr ? "VR XR WebXR virtual reality headset Meta Quest" : "",
+    game.blood ? "Blood lang language" : ""
   ].join(" "))]));
   const cards = new Map(games.map((game, index) => [game, buildCard(game, index)]));
-  // Blanket Fort uses a custom domain for its GitHub Pages build.
+  // Blanket Fort and Blood XR use custom domains for their GitHub Pages builds.
   const pages = game => game.play.startsWith("https://nearbycoder.github.io/") ||
-    game.play.startsWith("https://blanketfort.online/");
+    game.play.startsWith("https://blanketfort.online/") || game.play.startsWith("https://bloodxr.com/");
   const collections = {
     android: game => Boolean(game.apk),
+    vr: game => Boolean(game.vr),
+    blood: game => Boolean(game.blood),
     pages, toybox: game => game.repo === "toybox-games",
     ferravex: game => game.repo === "ferravex",
     slick: game => game.repo === "slick",
@@ -311,6 +315,18 @@
   $("#all").addEventListener("click", () => switchShelf(false));
   $("#favorites").addEventListener("click", () => switchShelf(true));
   $("#reset-filters").addEventListener("click", resetFilters);
+  $(".vr-key").addEventListener("click", event => {
+    // Leave modified clicks to the browser, so the shelf can open in a new tab.
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    search.value = "";
+    onlyFavorites = false;
+    for (const filter of filters) filter.value = filter.id === "collection" ? "vr" : "";
+    render();
+    library.focus({ preventScroll: true });
+    library.scrollIntoView();
+    chime([523, 784]);
+  });
   $("#reset").addEventListener("click", () => {
     search.value = "";
     onlyFavorites = false;
@@ -385,6 +401,7 @@
     current = game;
     $("#viewer-title").textContent = fullTitle(game);
     $(".summary", viewer).textContent = game.description;
+    $(".vr-note", viewer).hidden = !game.vr;
     setPlayLink($(".play", viewer), game);
     $(".apk", viewer)?.remove();
     if (game.apk) watchButton.after(apkLink(game));
@@ -392,6 +409,7 @@
     repo.href = "https://github.com/nearbycoder/" + game.repo;
     if (game.repo === "toybox-games") repo.href += "/tree/main/games/" + game.id;
     if (game.repo === "ferravex") repo.href += "/tree/main/examples/" + game.id;
+    if (game.source) repo.href += "/tree/main/" + game.source;
     const article = $(".blog-post", viewer);
     article.hidden = !game.article;
     if (game.article) article.href = "https://www.nearbycoder.com" + game.article + "/";

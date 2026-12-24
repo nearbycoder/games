@@ -1,12 +1,16 @@
 # Nearby Arcade
 
-[**Play in your browser**](https://games.nearbycoder.com/) · [Android APKs](https://games.nearbycoder.com/?collection=android) · [Newest games](https://games.nearbycoder.com/?sort=newest) · [Only GitHub Pages games](https://games.nearbycoder.com/?collection=pages) · [Josh’s game notes](https://www.nearbycoder.com/games/)
+[**Play in your browser**](https://games.nearbycoder.com/) · [Android APKs](https://games.nearbycoder.com/?collection=android) · [VR games](https://games.nearbycoder.com/?collection=vr) · [Blood games](https://games.nearbycoder.com/?collection=blood) · [Newest games](https://games.nearbycoder.com/?sort=newest) · [Only GitHub Pages games](https://games.nearbycoder.com/?collection=pages) · [Josh’s game notes](https://www.nearbycoder.com/games/)
 
-[![Nearby Arcade with Outrun Survivor, Joe’s Towing and Make No Mistakes](assets/share.png)](https://games.nearbycoder.com/)
+[![Nearby Arcade with Be Kind, Rewind, Veinshot and Blood Hunt](assets/share.png)](https://games.nearbycoder.com/)
 
 The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
 
 Tap the green Android icon on a cover to download the APK directly from the game’s GitHub release. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
+
+A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Kerf, Nightwatch, Organ Ninja, Breaker 09 and the Playground](https://bloodxr.com/demos/) come from the Blood XR engine’s demos.
+
+**Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language.
 
 [Blanket Fort Arcade](https://blanketfort.online/sites/arcade/) has one shared entry. Search for any of its 18 games by name. On a first visit, choose **Come inside**, pick a nickname, then open **Play → The Arcade**. Returning players with an active profile go straight to the cabinets.
 
@@ -23,6 +27,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 3. Add a matching entry in `games.js`. The array order sets the featured lineup. The repository name is case-sensitive. Use its creation date for `created`. Use `trailer` for a full trailer or `preview` for a gameplay clip. Both are optional. The player supports WebVTT caption tracks by language. Cross-origin captioned videos and tracks must allow CORS.
 4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.
 5. If there’s a public Android build, add `apk` with the direct HTTPS link to its `.apk` file. For a stable filename, use `https://github.com/nearbycoder/REPO/releases/latest/download/FILE.apk`. For versioned filenames, copy the specific release asset URL and update it with each release.
-6. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs, content types and APK download headers. Then try the game, video and any download in a browser.
+6. If the game has a WebXR mode with an **Enter VR** button, set `vr` to `true`. If it’s written in Blood, set `blood` to `true` to list it in the **Blood lang** collection. If its code is in a subfolder of the repository, set `source` to that path.
+7. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs, content types and APK download headers. Then try the game, video and any download in a browser.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.

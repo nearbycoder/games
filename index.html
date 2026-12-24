@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0a20">
   <title>Nearby Arcade — Free browser games by Josh Hamilton</title>
-  <meta name="description" content="Play Josh Hamilton’s free browser games, from pixel platformers to couch multiplayer sports. Watch trailers, save favorites or roll the dice for a random game.">
+  <meta name="description" content="Play Josh Hamilton’s free browser games, from pixel platformers to VR shooters. Watch trailers, save favorites or roll the dice for a random game.">
   <link rel="canonical" href="https://games.nearbycoder.com/">
   <meta property="og:title" content="Nearby Arcade">
   <meta property="og:description" content="Pick a game and play it in your browser. A free arcade by Josh Hamilton.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://games.nearbycoder.com/">
   <meta property="og:image" content="https://games.nearbycoder.com/assets/share.png">
-  <meta property="og:image:alt" content="Outrun Survivor, Joe’s Towing and Make No Mistakes beneath the pixel-art Tulsa skyline at Nearby Arcade.">
+  <meta property="og:image:alt" content="Be Kind, Rewind, Veinshot and Blood Hunt beneath the pixel-art Tulsa skyline at Nearby Arcade.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="preload" as="font" href="assets/fonts/jersey-10.woff2" type="font/woff2" crossorigin>
@@ -76,6 +76,9 @@
     <symbol id="i-android" viewBox="0 0 24 16">
       <path fill-rule="evenodd" d="M3 0h2v2h2v2h10V2h2V0h2v2h-2v4h1v2h2v3h2v5H0v-5h2V8h2V6h1V2H3zm3 10v2h2v-2zm10 0v2h2v-2z"/>
     </symbol>
+    <symbol id="i-headset" viewBox="0 0 22 14">
+      <path fill-rule="evenodd" d="M4 0h14v2h2v2h2v6h-2v2h-2v2h-5v-2h-1v-2h-2v2H9v2H4v-2H2v-2H0V4h2V2h2zm1 4v4h4V4zm8 0v4h4V4z"/>
+    </symbol>
     <symbol id="i-download" viewBox="0 0 16 16">
       <path d="M7 0h2v7h2V5h2v3h-2v2H9v2H7v-2H5V8H3V5h2v2h2zM0 11h2v3h12v-3h2v5H0z"/>
     </symbol>
@@ -122,8 +125,13 @@
           <span><strong id="total"></strong> free browser games by <a href="https://www.nearbycoder.com/about/">Josh Hamilton</a></span>
           <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
         </p>
-        <div class="android-key">
-          Tap <svg class="icon android" role="img" aria-label="the Android icon"><use href="#i-android"/></svg> to download an Android APK
+        <div class="keys">
+          <div class="android-key">
+            Tap <svg class="icon android" role="img" aria-label="the Android icon"><use href="#i-android"/></svg> to download an Android APK
+          </div>
+          <a class="vr-key" href="?collection=vr">
+            <svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg><span><strong>VR</strong> games work in a headset</span>
+          </a>
         </div>
       </div>
     </section>
@@ -201,6 +209,11 @@
       <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
     </a>
   </template>
+  <template id="vr-template">
+    <span class="vr" role="img" aria-label="Playable in VR" title="Playable in VR">
+      <svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>VR
+    </span>
+  </template>
   <template id="game-template">
     <article class="card">
       <div class="cover">
@@ -240,6 +253,10 @@
     </div>
     <div class="viewer-body">
       <p class="summary"></p>
+      <p class="vr-note" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>
+        <span>For VR, open the game in your headset’s browser and choose <strong>Enter VR</strong> or <strong>Enter XR</strong>.</span>
+      </p>
       <div class="viewer-actions">
         <a class="button mint play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></a>
         <button class="button dark watch" type="button"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg><span>Trailer</span></button>

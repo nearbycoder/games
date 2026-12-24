@@ -26,6 +26,13 @@ for (const game of games) {
   assert.match(game.created, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(game.repo, /^[\w.-]+$/);
   if (game.demo !== undefined) assert.equal(typeof game.demo, "boolean", game.id + " has an invalid demo flag");
+  for (const flag of ["vr", "blood"]) {
+    if (game[flag] !== undefined) assert.equal(typeof game[flag], "boolean", game.id + " has an invalid " + flag + " flag");
+  }
+  if (game.source !== undefined) {
+    assert.match(game.source, /^[\w./-]+$/, game.id + " has an invalid source path");
+    checkURL("https://github.com/nearbycoder/" + game.repo + "/tree/main/" + game.source, "source", game.id);
+  }
   assert.ok(covers.delete(game.id + ".webp"), "Missing cover for " + game.id);
   assert.ok(!(game.trailer && game.preview), game.id + " needs one video at most");
   assert.ok(!game.captions || game.trailer || game.preview, game.id + " has captions without video");
@@ -47,13 +54,13 @@ for (const [, file] of html.matchAll(/(?:src|href)="((?:assets\/|[a-z-]+\.(?:js|
   await readFile(new URL("../" + file, import.meta.url));
 }
 
-console.log(games.length, "games,", apks.length, "Android APKs,", games.filter(g => g.trailer).length, "trailers,",
+console.log(games.length, "games,", apks.length, "Android APKs,", games.filter(g => g.vr).length, "VR games,", games.filter(g => g.blood).length, "in Blood,", games.filter(g => g.trailer).length, "trailers,",
   games.filter(g => g.preview).length, "previews,", games.filter(g => g.captions).length, "captioned videos.");
 
 if (process.argv.includes("--live")) {
   const queue = [...targets.entries()];
   const types = {
-    game: /text\/html/, notes: /text\/html/, video: /video\//, captions: /text\/vtt/,
+    game: /text\/html/, notes: /text\/html/, source: /text\/html/, video: /video\//, captions: /text\/vtt/,
     apk: /^application\/(?:vnd\.android\.package-archive|octet-stream)\b/i
   };
   async function worker() {

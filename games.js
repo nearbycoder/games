@@ -1,6 +1,215 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "be-kind-rewind",
+    "title": "Be Kind, Rewind",
+    "genre": "Simulation",
+    "description": "It’s 1998. Recommend movies, fix worn-out tapes and keep the last good video store open.",
+    "play": "https://nearbycoder.github.io/rewind-vr/play.html",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/rewind-vr/trailer.mp4",
+    "blood": true,
+    "repo": "rewind-vr",
+    "created": "2026-12-24",
+    "tags": "video rental shop VHS DVD retail nineties 90s movies tapes arcade horror Blood XR"
+  },
+  {
+    "id": "veinshot",
+    "title": "Veinshot",
+    "genre": "Action",
+    "description": "Bank shots off mirrors, break blood seals and hunt six Keepers through 36 gothic rooms.",
+    "play": "https://nearbycoder.github.io/veinshot/play/?go=campaign",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/veinshot/assets/trailer.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/veinshot/assets/trailer.en.vtt"
+    },
+    "blood": true,
+    "repo": "veinshot",
+    "created": "2026-12-24",
+    "tags": "puzzle shooter revolver gun Saint Vey campaign survival daily arcade Blood XR"
+  },
+  {
+    "id": "blood-hunt",
+    "title": "Blood Hunt",
+    "genre": "Arcade",
+    "description": "Shoot ducks across 18 hunting grounds while a curious fox watches from the dock.",
+    "play": "https://nearbycoder.github.io/blood-hunt/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-hunt",
+    "created": "2026-12-24",
+    "tags": "duck hunting shooter shotgun gallery upgrades Blood XR"
+  },
+  {
+    "id": "mechanic-vr",
+    "title": "Mechanic VR",
+    "genre": "Simulation",
+    "description": "Diagnose worn-out cars, rebuild them part by part and prove the work on the dyno.",
+    "play": "https://nearbycoder.github.io/mechanic-vr/play.html?mode=0",
+    "vr": true,
+    "preview": "https://nearbycoder.github.io/mechanic-vr/media/workshop.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/mechanic-vr/media/workshop.vtt"
+    },
+    "blood": true,
+    "repo": "mechanic-vr",
+    "created": "2026-12-24",
+    "tags": "garage car repair shop restoration engine tools career Blood XR"
+  },
+  {
+    "id": "velour-hair-studio",
+    "title": "Velour Hair Studio",
+    "genre": "Simulation",
+    "description": "Run a salon. Cut, curl and color 3D hair until it matches what your client asked for.",
+    "play": "https://nearbycoder.github.io/stylist-vr/play.html",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/stylist-vr/art/velour.mp4",
+    "captions": {
+      "en": "https://nearbycoder.github.io/stylist-vr/art/velour.vtt"
+    },
+    "blood": true,
+    "repo": "stylist-vr",
+    "created": "2026-12-24",
+    "tags": "stylist hairdresser haircut salon beauty career creative Blood XR"
+  },
+  {
+    "id": "interior-designer-vr",
+    "title": "Interior Designer VR",
+    "genre": "Simulation",
+    "description": "Renovate homes, furnish every room and walk through the finished design.",
+    "play": "https://nearbycoder.github.io/interior-designer-vr/#play",
+    "vr": true,
+    "preview": "https://nearbycoder.github.io/interior-designer-vr/assets/film/rooms.mp4",
+    "blood": true,
+    "repo": "interior-designer-vr",
+    "created": "2026-12-24",
+    "tags": "house decorating furniture renovation building studio creative Blood XR"
+  },
+  {
+    "id": "dernier-arret",
+    "title": "Dernier Arrêt",
+    "genre": "Action",
+    "description": "Hold off zombies in an abandoned Paris métro station. For desktop, with a 510 MB first download.",
+    "play": "https://nearbycoder.github.io/dernier-arret/play.html",
+    "preview": "https://nearbycoder.github.io/dernier-arret/media/fight.mp4",
+    "blood": true,
+    "repo": "dernier-arret",
+    "created": "2026-12-22",
+    "tags": "dernier arret metro first person shooter FPS horror waves bodycam WebGPU Blood"
+  },
+  {
+    "id": "blood-of-duty",
+    "title": "Blood of Duty",
+    "genre": "Action",
+    "description": "Fight five-a-side with guns that fire finger bones, eyeballs and beating hearts.",
+    "play": "https://nearbycoder.github.io/blood-of-duty/play/",
+    "preview": "https://nearbycoder.github.io/blood-of-duty/assets/ward.mp4",
+    "blood": true,
+    "repo": "blood-of-duty",
+    "created": "2026-12-23",
+    "tags": "first person shooter FPS team deathmatch bots gore gamepad desktop WebGPU"
+  },
+  {
+    "id": "hell-house",
+    "title": "Hell House",
+    "genre": "Horror",
+    "description": "Your sister vanished when you were nine. Last night she telephoned. Go and find her.",
+    "play": "https://nearbycoder.github.io/hell-house/play/",
+    "blood": true,
+    "repo": "hell-house",
+    "created": "2026-12-23",
+    "tags": "first person haunted ghost jump scares torch story WebGPU Blood"
+  },
+  {
+    "id": "blood-sport",
+    "title": "Blood Sport",
+    "genre": "Arcade",
+    "description": "You’re a heart with a hose. Win fifteen boxing rounds fought entirely with liquid.",
+    "play": "https://nearbycoder.github.io/blood-sport/play/",
+    "preview": "https://nearbycoder.github.io/blood-sport/img/fight.mp4",
+    "blood": true,
+    "repo": "blood-sport",
+    "created": "2026-12-22",
+    "tags": "boxing fighting fluid simulation upgrades gym gamepad touch WebGL2"
+  },
+  {
+    "id": "only-blood",
+    "title": "Only Blood",
+    "genre": "Platformer",
+    "description": "Climb from the heel to the top of the skull inside a living body that’s filling with blood.",
+    "play": "https://nearbycoder.github.io/only-blood/play/",
+    "blood": true,
+    "repo": "only-blood",
+    "created": "2026-12-23",
+    "tags": "climbing only up rage anatomy heart fluid simulation daily WebGL2"
+  },
+  {
+    "id": "kerf",
+    "title": "Kerf",
+    "genre": "Arcade",
+    "description": "Slice glowing clots along their seams, on the beat, in a flooded cathedral.",
+    "play": "https://bloodxr.com/demos/slicer/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/slicer",
+    "created": "2026-12-23",
+    "tags": "rhythm music songs blades swords slicer Blood XR"
+  },
+  {
+    "id": "nightwatch",
+    "title": "Nightwatch",
+    "genre": "Arcade",
+    "description": "Defend your lanterns from bats with a bow for three minutes, until dawn.",
+    "play": "https://bloodxr.com/demos/nightwatch/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/nightwatch",
+    "created": "2026-12-23",
+    "tags": "archery arrows castle defense shooter Blood XR"
+  },
+  {
+    "id": "organ-ninja",
+    "title": "Organ Ninja",
+    "genre": "Arcade",
+    "description": "Cut hearts, brains and livers out of the air, and leave the mines alone.",
+    "play": "https://bloodxr.com/demos/viscera/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/viscera",
+    "created": "2026-12-23",
+    "tags": "slicing blades combo gore viscera Blood XR"
+  },
+  {
+    "id": "breaker-09",
+    "title": "Breaker 09",
+    "genre": "Simulation",
+    "description": "Work two hydraulic arms to feed rusting cars into a pair of hungry rollers.",
+    "play": "https://bloodxr.com/demos/crusher/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/crusher",
+    "created": "2026-12-23",
+    "tags": "car crusher scrapyard salvage machine destruction Blood XR"
+  },
+  {
+    "id": "blood-xr-playground",
+    "title": "Blood XR Playground",
+    "genre": "Racing",
+    "description": "Race karts, fly a helicopter or knock down a tower on an open plain.",
+    "play": "https://bloodxr.com/demos/playground/",
+    "vr": true,
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/playground",
+    "created": "2026-12-23",
+    "tags": "sandbox driving cars tracks aircraft physics Blood XR"
+  },
+  {
     "id": "outrun-survivor",
     "title": "Outrun Survivor",
     "genre": "Racing",
@@ -9,6 +218,7 @@ globalThis.arcadeGames = [
     "preview": "https://nearbycoder.github.io/outrun-survivor/media/night.mp4",
     "repo": "outrun-survivor",
     "created": "2026-12-22",
+    "article": "/games/outrun-survivor",
     "tags": "arcade action driving car chase police America survivors survival V8 drift nitro traps Three.js WebGL2"
   },
   {
@@ -21,6 +231,7 @@ globalThis.arcadeGames = [
     "trailer": "https://nearbycoder.github.io/joes-towing/media/trailer.mp4",
     "repo": "joes-towing",
     "created": "2026-12-22",
+    "article": "/games/joes-towing",
     "tags": "driving tow truck pickup wrecker recovery roadside rescue Oklahoma Darlene Uncle Dub Unity WebGL2"
   },
   {
@@ -36,6 +247,7 @@ globalThis.arcadeGames = [
     },
     "repo": "make-no-mistakes",
     "created": "2026-12-22",
+    "article": "/games/make-no-mistakes",
     "tags": "first person comedy story office Sam Nigel software engineer multiple endings rubber ducks Unity WebGL2"
   },
   {
@@ -47,6 +259,7 @@ globalThis.arcadeGames = [
     "apk": "https://github.com/nearbycoder/what-did-i-come-in-here-for/releases/latest/download/What-Did-I-Come-In-Here-For-Android-arm64.apk",
     "repo": "what-did-i-come-in-here-for",
     "created": "2026-12-21",
+    "article": "/games/what-did-i-come-in-here-for",
     "tags": "escape room comedy adventure Handel Nana kitchen Bureau of Forgotten Reasons speedrun daily Unity 7 WebGL2"
   },
   {
@@ -59,6 +272,7 @@ globalThis.arcadeGames = [
     "preview": "https://nearbycoder.github.io/spoils-of-gore/media/gun.mp4",
     "repo": "spoils-of-gore",
     "created": "2026-12-21",
+    "article": "/games/spoils-of-gore",
     "tags": "first person digging upgrades brass field gun cannon Private Parts Colonel Pike cartoon gore confetti Unity WebGL2"
   },
   {
@@ -79,6 +293,7 @@ globalThis.arcadeGames = [
     "play": "https://blanketfort.online/sites/arcade/",
     "repo": "blanket-fort",
     "created": "2026-12-22",
+    "article": "/projects/blanket-fort",
     "tags": "family kids collection minigames mini games cabinets Sock Snake Toast Tower Midnight Crumbs Jelly Jumble Jam Tart Tennis Pillow Breaker Moon Pinball Space Bunnies Pond Band Meteor Mop Rooftop Dash Cloud Hop Duck Crossing Jewel Mole Tickle Time Bumble Fumble Soggy Submarine Cardboard Climb"
   },
   {

@@ -26,6 +26,7 @@
   --subtle: #afa7d1;
   --mint: #5bf4cf;
   --android: #a4ff94;
+  --vr: #c9b3ff;
   --gold: #ffda53;
   --pink: #ff6296;
   --display: Jersey, "Courier New", monospace;
@@ -154,7 +155,8 @@ h2 { font: 400 2rem/.96 var(--display); }
 .mark p strong { color: var(--gold); font-weight: 700; }
 .mark p .icon { color: var(--gold); height: 17px; width: 17px; }
 .mark p a:hover { color: var(--mint); }
-.android-key {
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+.android-key, .vr-key {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -165,6 +167,11 @@ h2 { font: 400 2rem/.96 var(--display); }
   font-weight: 600;
 }
 .android-key .icon { color: var(--android); width: 21px; height: 14px; }
+.vr-key { position: relative; }
+.vr-key::after { content: ""; position: absolute; inset: -5px 0; }
+.vr-key .icon, .vr-key strong { color: var(--vr); }
+.vr-key .icon { width: 22px; height: 14px; }
+.vr-key:hover { color: var(--mint); }
 
 /* Catalog controls */
 .library { outline: none; }
@@ -457,6 +464,24 @@ kbd {
 }
 .cover .apk > :not(.android) { display: none; }
 .cover .apk:hover, .cover .apk:focus-visible { background: var(--deep); border-color: currentColor; }
+.vr {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 10px;
+  color: var(--vr);
+  background: rgb(9 7 30 / .83);
+  border: 1px solid #a68ae6;
+  border-radius: 5px;
+  font: 400 1.4rem/1 var(--display);
+  pointer-events: none;
+}
+.vr .icon { width: 22px; height: 14px; }
+.apk + .vr { left: 60px; }
 .card-content {
   display: flex;
   flex-direction: column;
@@ -563,6 +588,8 @@ video, .still { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: b
 #video-error a { color: var(--mint); text-decoration: underline; }
 .viewer-body { padding: 20px; }
 .summary { color: #d5cdea; margin-bottom: 20px; }
+.vr-note { display: flex; align-items: center; gap: 10px; margin: -8px 0 20px; color: var(--vr); font-size: .92rem; }
+.vr-note .icon { width: 22px; height: 14px; }
 .viewer-actions { flex-wrap: wrap; gap: 12px 18px; }
 .viewer-actions .play { padding-inline: 35px; }
 .viewer-actions a:not(.button) { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #d5cdea; min-height: 40px; }
@@ -643,7 +670,7 @@ video, .still { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: b
   .audio-toggle { width: 32px; justify-content: center; }
   kbd { display: none; }
   .cards { grid-template-columns: 1fr; gap: 22px; }
-  .marquee { height: clamp(175px, 41vw, 230px); }
+  .marquee { height: clamp(196px, 41vw, 230px); }
   .night-sky { background-size: 132% 100%; }
   .mark { gap: 10px; transform: translateY(-9%); }
   .mark h1 { width: 79vw; }
@@ -673,6 +700,7 @@ video, .still { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: b
   .viewer-bar h2 { font-size: 1.55rem; }
   .viewer-body { padding: 16px 16px 10px; }
   .summary { font-size: .93rem; margin-bottom: 14px; }
+  .vr-note { font-size: .86rem; margin: -4px 0 14px; }
   footer { flex-direction: column; margin-top: 34px; padding-bottom: 44px; }
 }
 @media (max-width: 560px) {
@@ -703,7 +731,7 @@ video, .still { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: b
   .shelves { gap: 12px; }
   .shelves button { font-size: 1.32rem; }
   .card-content { padding: 13px; }
-  .marquee { height: 163px; }
+  .marquee { height: 190px; }
   .mark p .icon { display: none; }
   .mark p { font-size: clamp(.75rem, 3.42vw, .875rem); }
 }
@@ -751,6 +779,7 @@ video, .still { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: b
   video, .still { max-height: calc(96dvh - 50px); }
   .viewer-body { padding: 12px; align-self: center; }
   .summary { font-size: .9rem; margin-bottom: 12px; }
+  .vr-note { font-size: .8rem; line-height: 1.35; margin: -4px 0 12px; }
   .viewer-actions { display: flex; gap: 8px 14px; }
   .viewer-actions .button { flex: 1 0 100%; padding-inline: 8px; }
   .viewer-actions a:not(.button) { font-size: .86rem; min-height: 32px; }
@@ -759,6 +788,8 @@ video, .still { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: b
 @media (min-width: 560px) and (max-height: 375px) {
   .viewer-body { padding: 10px; }
   .summary { font-size: .84rem; margin-bottom: 8px; }
+  .vr-note { font-size: .76rem; margin: 0 0 8px; }
+  .vr-note .icon { display: none; }
   .viewer-actions { gap: 8px; }
   .viewer-actions .watch:has(+ .apk) { flex-basis: auto; }
   .viewer-actions .watch:not([hidden]) + .apk { flex: 0 0 46px; }
