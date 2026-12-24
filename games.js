@@ -1,6 +1,20 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "bloodcraft",
+    "title": "Bloodcraft",
+    "genre": "Adventure",
+    "description": "Dig, build, farm and explore a living world of blocks that grows from the name you give it.",
+    "play": "https://bloodcraft.app/play/",
+    "preview": "https://bloodcraft.app/clip/open-day.mp4",
+    "apk": "https://github.com/nearbycoder/bloodcraft/releases/latest/download/Bloodcraft-android-arm64.apk",
+    "blood": true,
+    "repo": "bloodcraft",
+    "created": "2026-12-23",
+    "article": "/games/bloodcraft",
+    "tags": "sandbox survival creative voxel mining crafting building open world blocks caves gliding gamepad touch"
+  },
+  {
     "id": "forklift-uncertified",
     "title": "Forklift Uncertified",
     "genre": "Simulation",
