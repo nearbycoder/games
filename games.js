@@ -44,6 +44,19 @@ globalThis.arcadeGames = [
     "tags": "surgeon surgery hospital operation patients organs alien zombie gore mature horror comedy career Blood XR"
   },
   {
+    "id": "it-department-from-hell",
+    "title": "IT Department From Hell",
+    "genre": "Simulation",
+    "description": "Answer phones, rebuild PCs and put out fires as a doomed company’s entire IT department.",
+    "play": "https://nearbycoder.github.io/it-department-from-hell/play.html",
+    "vr": true,
+    "trailer": "https://nearbycoder.github.io/it-department-from-hell/media/launch.mp4",
+    "blood": true,
+    "repo": "it-department-from-hell",
+    "created": "2026-12-24",
+    "tags": "tech support help desk computer repair office workplace satire comedy funny network server printer puzzle career co-op Blood XR"
+  },
+  {
     "id": "forklift-uncertified",
     "title": "Forklift Uncertified",
     "genre": "Simulation",
