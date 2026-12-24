@@ -11,6 +11,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "hold-my-beer",
     "created": "2026-12-24",
+    "article": "/games/hold-my-beer",
     "tags": "drink physics party comedy funny bar pub balance spill daily co-op multiplayer gamepad touch mixed reality MR Blood XR"
   },
   {
@@ -24,6 +25,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "rewind-vr",
     "created": "2026-12-24",
+    "article": "/games/rewind-vr",
     "tags": "video rental shop VHS DVD retail nineties 90s movies tapes arcade horror Blood XR"
   },
   {
@@ -40,6 +42,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "veinshot",
     "created": "2026-12-24",
+    "article": "/games/veinshot",
     "tags": "puzzle shooter revolver gun Saint Vey campaign survival daily arcade Blood XR"
   },
   {
@@ -52,6 +55,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "blood-hunt",
     "created": "2026-12-24",
+    "article": "/games/blood-hunt",
     "tags": "duck hunting shooter shotgun gallery upgrades Blood XR"
   },
   {
@@ -68,6 +72,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "mechanic-vr",
     "created": "2026-12-24",
+    "article": "/games/mechanic-vr",
     "tags": "garage car repair shop restoration engine tools career Blood XR"
   },
   {
@@ -84,6 +89,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "stylist-vr",
     "created": "2026-12-24",
+    "article": "/games/stylist-vr",
     "tags": "stylist hairdresser haircut salon beauty career creative Blood XR"
   },
   {
@@ -97,6 +103,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "interior-designer-vr",
     "created": "2026-12-24",
+    "article": "/games/interior-designer-vr",
     "tags": "house decorating furniture renovation building studio creative Blood XR"
   },
   {
@@ -109,6 +116,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "dernier-arret",
     "created": "2026-12-22",
+    "article": "/games/dernier-arret",
     "tags": "dernier arret metro first person shooter FPS horror waves bodycam WebGPU Blood"
   },
   {
@@ -121,6 +129,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "blood-of-duty",
     "created": "2026-12-23",
+    "article": "/games/blood-of-duty",
     "tags": "first person shooter FPS team deathmatch bots gore gamepad desktop WebGPU"
   },
   {
@@ -132,6 +141,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "hell-house",
     "created": "2026-12-23",
+    "article": "/games/hell-house",
     "tags": "first person haunted ghost jump scares torch story WebGPU Blood"
   },
   {
@@ -144,6 +154,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "blood-sport",
     "created": "2026-12-22",
+    "article": "/games/blood-sport",
     "tags": "boxing fighting fluid simulation upgrades gym gamepad touch WebGL2"
   },
   {
@@ -155,6 +166,7 @@ globalThis.arcadeGames = [
     "blood": true,
     "repo": "only-blood",
     "created": "2026-12-23",
+    "article": "/games/only-blood",
     "tags": "climbing only up rage anatomy heart fluid simulation daily WebGL2"
   },
   {
