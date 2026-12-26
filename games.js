@@ -308,39 +308,54 @@ globalThis.arcadeGames = [
     "id": "graveshift",
     "title": "Graveshift",
     "genre": "Action",
-    "description": "Work the cemetery night shift with a gun in each hand, and shoot open coffins for better ones, while the dead climb out.",
+    "description": "Hold the cemetery until dawn with a gun in each hand, and shoot open coffins between hours to swap one of them.",
     "play": "https://bloodxr.com/demos/graveshift/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/graveshift-fedee08b2e.mp3",
+      "text": "Still breathing? Good."
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/graveshift",
     "created": "2026-12-24",
+    "article": "/games/blood-xr-games",
     "tags": "zombies shooter dual wield graveyard undead endless horror mixed reality MR Blood XR"
   },
   {
     "id": "dry-fire",
     "title": "Dry Fire",
     "genre": "Simulation",
-    "description": "Load twelve realistic guns by hand, blow up barrels and race the clock for gold on an evening range.",
+    "description": "Load twelve realistic guns by hand and chase medals across five drills on an evening range.",
     "play": "https://bloodxr.com/demos/dry-fire/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/dry-fire-9c81ad315c.mp3",
+      "text": "Six plates. On the buzzer. Reload now. Gold!"
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/dry-fire",
     "created": "2026-12-24",
+    "article": "/games/blood-xr-games",
     "tags": "shooting range firearms targets drills reload gun simulator Blood XR"
   },
   {
     "id": "noctule",
     "title": "Noctule",
     "genre": "Adventure",
-    "description": "Fly over a mountain town at night as a bat, hunt moths, race your own ghost and win new wings.",
+    "description": "Fly over a mountain town at night as a bat, find moths by echo and race your own ghost through 28 gates.",
     "play": "https://bloodxr.com/demos/noctule/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/noctule-1291368340.mp3",
+      "text": "The moths are out. Shall we fly? A golden moth! Always last in line."
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/noctule",
     "created": "2026-12-24",
+    "article": "/games/blood-xr-games",
     "tags": "flying flight bat night echolocation wings owl racing Blood XR"
   },
   {
@@ -350,88 +365,123 @@ globalThis.arcadeGames = [
     "description": "Play nine holes of mini golf through the insides of a sleeping fairground giant, alone or taking turns with up to three friends.",
     "play": "https://bloodxr.com/demos/nine-pints/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/nine-pints-577aafedbe.mp3",
+      "text": "Nine holes. One pint at a time. Mind the teeth. They're his own. Hole in one. Your round, then."
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/nine-pints",
     "created": "2026-12-24",
+    "article": "/games/blood-xr-games",
     "tags": "minigolf putting putt putt carnival anatomy mixed reality MR Blood XR"
   },
   {
     "id": "red-line",
     "title": "Red Line",
     "genre": "Horror",
-    "description": "Ride a four-minute ghost train by lantern light, throw fruit at the dinner guests and find five little lost ghosts.",
+    "description": "Work the brake on a ghost train, search the dark by lantern and bring home five lost ghosts and thirteen brass rings.",
     "play": "https://bloodxr.com/demos/red-line/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/red-line-96a1a8698c.mp3",
+      "text": "Last train on the Red Line. Keep your lantern handy. All five ghosts made it home. So did you."
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/red-line",
     "created": "2026-12-24",
+    "article": "/games/blood-xr-games",
     "tags": "haunted house dark ride carnival fairground spooky seated Blood XR"
   },
   {
     "id": "brickyard",
     "title": "Brickyard",
     "genre": "Simulation",
-    "description": "Snap bricks into a castle for little people, stand inside it, then blow it up while they watch.",
+    "description": "Snap bricks into a castle, stand inside it, then blow it up. Rewind the rubble and try another shot.",
     "play": "https://bloodxr.com/demos/brickyard/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/brickyard-2bb3b0fb78.mp3",
+      "text": "One more! Right beside it. Plan complete. Stand inside! Bring every raider down!"
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/brickyard",
     "created": "2026-12-24",
+    "article": "/games/blood-xr-games",
     "tags": "building blocks construction toy sandbox creative destruction mixed reality MR Blood XR"
   },
   {
     "id": "apothecary",
     "title": "Apothecary",
     "genre": "Puzzle",
-    "description": "Mix sixteen odd ingredients in a copper cauldron, discover 38 strange results and take orders from customers.",
+    "description": "Mix sixteen odd ingredients in a copper cauldron, discover 38 strange results and serve twelve customers against the clock.",
     "play": "https://bloodxr.com/demos/apothecary/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/apothecary-1aa7087d99.mp3",
+      "text": "Come closer, apprentice. Mind the cat. Try a coin and a pinch of moss. Oh! Money does grow on trees!"
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/apothecary",
     "created": "2026-12-24",
+    "article": "/games/blood-xr-games",
     "tags": "potion alchemy witch wizard magic cat crafting experiment mixed reality MR Blood XR"
   },
   {
     "id": "kerf",
     "title": "Kerf",
     "genre": "Arcade",
-    "description": "Slice clots of blood along their seams, on the beat, in a flooded cathedral lit by stained glass.",
+    "description": "Slice clots of blood along their seams, on the beat, with the matching blade in a flooded cathedral.",
     "play": "https://bloodxr.com/demos/slicer/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/kerf-d1347b28df.mp3",
+      "text": "Follow the seam either way. First cut. Eight in a row. A new best."
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/slicer",
     "created": "2026-12-23",
+    "article": "/games/blood-xr-games",
     "tags": "rhythm music songs blades swords slicer Blood XR"
   },
   {
     "id": "nightwatch",
     "title": "Nightwatch",
     "genre": "Arcade",
-    "description": "Defend your lanterns with a bow for seven nights of bats, thieves and beasts of stone.",
+    "description": "Defend five lanterns with a bow for seven nights of bats, thieves and beasts of stone, then try endless mode.",
     "play": "https://bloodxr.com/demos/nightwatch/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/nightwatch-85166f00e1.mp3",
+      "text": "Light the middle lantern. Gargoyle. Full draw. Dawn. Every lantern still burns."
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/nightwatch",
     "created": "2026-12-23",
+    "article": "/games/blood-xr-games",
     "tags": "archery arrows castle defense shooter Blood XR"
   },
   {
     "id": "organ-ninja",
     "title": "Organ Ninja",
     "genre": "Arcade",
-    "description": "Cut hearts, brains and livers out of the air before a full house, and leave the mines alone.",
+    "description": "Cut hearts, brains and livers out of the air before a full house. Cross the blade trails and leave the mines alone.",
     "play": "https://bloodxr.com/demos/viscera/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/organ-ninja-6a33957945.mp3",
+      "text": "Blades up! Mind the mine! What a sweep! Take a bow!"
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/viscera",
     "created": "2026-12-23",
+    "article": "/games/blood-xr-games",
     "tags": "slicing blades combo gore viscera Blood XR"
   },
   {
@@ -441,24 +491,52 @@ globalThis.arcadeGames = [
     "description": "Rip nine wrecks apart with two giant hydraulic arms and feed them to a mill that eats cars.",
     "play": "https://bloodxr.com/demos/crusher/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/breaker-09-ec040dc32d.mp3",
+      "text": "Breaker Nine, rip a door off. Clean crush. Chain times four! Nine wrecks. Line clear!"
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/crusher",
     "created": "2026-12-23",
+    "article": "/games/blood-xr-games",
     "tags": "car crusher scrapyard salvage machine destruction Blood XR"
   },
   {
     "id": "blood-xr-playground",
     "title": "Blood XR Playground",
     "genre": "Racing",
-    "description": "Race karts, jump, fly a helicopter and blow things up for medals on an open plain.",
+    "description": "Race karts, fly a helicopter, take the Comet Hopper off the big jump and blow things up for medals.",
     "play": "https://bloodxr.com/demos/playground/",
     "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/blood-xr-playground-9c062ef4ed.mp3",
+      "text": "Go! Comet’s airborne! Silver!"
+    },
     "blood": true,
     "repo": "blood-xr",
     "source": "demos/playground",
     "created": "2026-12-23",
+    "article": "/games/blood-xr-games",
     "tags": "sandbox driving cars tracks aircraft physics Blood XR"
+  },
+  {
+    "id": "workbench",
+    "title": "Workbench",
+    "genre": "Puzzle",
+    "description": "Stack painted blocks on a brass ring until the tower holds, then set off a line of dominoes without knocking it down.",
+    "play": "https://bloodxr.com/demos/workbench/",
+    "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/workbench-b71ab364ad.mp3",
+      "text": "Start on the brass ring. One more on top. There. It held. Oh, a new best!"
+    },
+    "blood": true,
+    "repo": "blood-xr",
+    "source": "demos/workbench",
+    "created": "2026-12-23",
+    "article": "/games/blood-xr-games",
+    "tags": "blocks tower stacking dominoes physics sandbox pendulum mixed reality MR Blood XR"
   },
   {
     "id": "outrun-survivor",

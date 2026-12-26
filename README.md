@@ -8,7 +8,7 @@ The arcade brings together browser games from [Josh Hamilton’s public reposito
 
 Tap the green Android icon on a cover to download the APK directly from the game’s GitHub release. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
 
-A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Twelve of them](https://bloodxr.com/demos/), including Graveshift, Nine Pints and Kerf, come from the Blood XR engine’s demos.
+A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Thirteen of them](https://bloodxr.com/demos/), including Graveshift, Nine Pints and Kerf, come from the Blood XR engine’s demos.
 
 **Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language.
 
