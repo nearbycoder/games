@@ -365,7 +365,13 @@
   const error = $("#video-error");
   const poster = $(".still", viewer);
   const watchButton = $(".watch", viewer);
+  const listen = $(".listen", viewer);
+  const audio = $("audio", listen);
   let current;
+
+  // Only one of the video and the sound preview plays at a time.
+  audio.addEventListener("play", () => video.pause());
+  video.addEventListener("play", () => audio.pause());
 
   function playVideo() {
     const game = current;
@@ -402,6 +408,11 @@
     $("#viewer-title").textContent = fullTitle(game);
     $(".summary", viewer).textContent = game.description;
     $(".vr-note", viewer).hidden = !game.vr;
+    listen.hidden = !game.sound;
+    if (game.sound) {
+      audio.src = game.sound.src;
+      $("#listen-words").textContent = "“" + game.sound.text + "”";
+    }
     setPlayLink($(".play", viewer), game);
     $(".apk", viewer)?.remove();
     if (game.apk) watchButton.after(apkLink(game));
@@ -447,6 +458,9 @@
     video.removeAttribute("crossorigin");
     video.replaceChildren();
     video.load();
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
     video.hidden = true;
     error.hidden = true;
     poster.removeAttribute("src");

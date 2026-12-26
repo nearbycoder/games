@@ -43,6 +43,10 @@ for (const game of games) {
   }
   if (game.trailer || game.preview) checkURL(game.trailer || game.preview, "video", game.id);
   for (const url of Object.values(game.captions || {})) checkURL(url, "captions", game.id);
+  if (game.sound) {
+    assert.ok(game.sound.text?.trim(), game.id + " needs a transcript for its sound");
+    checkURL(game.sound.src, "sound", game.id);
+  }
   if (game.article) {
     assert.match(game.article, /^\/(?:games|projects)\/[a-z0-9-]+$/);
     checkURL("https://www.nearbycoder.com" + game.article + "/", "notes", game.id);
@@ -60,7 +64,7 @@ console.log(games.length, "games,", apks.length, "Android APKs,", games.filter(g
 if (process.argv.includes("--live")) {
   const queue = [...targets.entries()];
   const types = {
-    game: /text\/html/, notes: /text\/html/, source: /text\/html/, video: /video\//, captions: /text\/vtt/,
+    game: /text\/html/, notes: /text\/html/, source: /text\/html/, video: /video\//, sound: /audio\//, captions: /text\/vtt/,
     apk: /^application\/(?:vnd\.android\.package-archive|octet-stream)\b/i
   };
   async function worker() {

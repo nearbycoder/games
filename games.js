@@ -22,51 +22,88 @@ globalThis.arcadeGames = [
     "play": "https://nearbycoder.github.io/bloodmart/play.html",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/bloodmart/media/trailer.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/bloodmart-91d4c98a99.mp3",
+      "text": "I saved you the good scanner. Deputy Crumbs again. Give him a snack."
+    },
     "blood": true,
     "repo": "bloodmart",
     "created": "2026-12-24",
+    "article": "/games/bloodmart",
     "tags": "convenience store shop retail cashier checkout night shift stocking gas station comedy funny career Blood XR touch"
+  },
+  {
+    "id": "shrunk-vr",
+    "title": "Shrunk VR",
+    "genre": "Adventure",
+    "description": "You’re six millimetres tall. Climb a giant sprinkler, ride the leaf ferry and deliver the mail around one very big home.",
+    "play": "https://nearbycoder.github.io/shrunk-vr/play/",
+    "vr": true,
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/shrunk-vr-1340b4d0dd.mp3",
+      "text": "Pip here. Our lens is across the river. That’s it! The leaf ferry’s ready."
+    },
+    "blood": true,
+    "repo": "shrunk-vr",
+    "created": "2026-12-24",
+    "article": "/games/shrunk-vr",
+    "tags": "miniature tiny giant garden ladybug explore letters post train Blood XR"
   },
   {
     "id": "vital-error",
     "title": "Vital Error",
     "genre": "Simulation",
-    "description": "Operate on 40 fictional patients who talk back in a darkly comic surgery game. For ages 18+.",
+    "description": "Take a scalpel from the robot nurse and operate on 40 fictional patients who talk back. A darkly comic surgery game for ages 18+.",
     "play": "https://nearbycoder.github.io/surgeon-vr/play.html",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/surgeon-vr/media/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/surgeon-vr/media/trailer.vtt"
     },
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/vital-error-0767045af5.mp3",
+      "text": "Red pan for the duck, please. Patient discharged. Duck detained."
+    },
     "blood": true,
     "repo": "surgeon-vr",
     "created": "2026-12-24",
+    "article": "/games/surgeon-vr",
     "tags": "surgeon surgery hospital operation patients organs alien zombie gore mature horror comedy career Blood XR"
   },
   {
     "id": "it-department-from-hell",
     "title": "IT Department From Hell",
     "genre": "Simulation",
-    "description": "Answer phones, rebuild PCs and put out fires as a doomed company’s entire IT department.",
+    "description": "Answer phones, patch cables and put out the copier fire as a doomed company’s entire IT department.",
     "play": "https://nearbycoder.github.io/it-department-from-hell/play.html",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/it-department-from-hell/media/launch.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/it-department-from-hell-e8227b1233.mp3",
+      "text": "New ticket. It worked yesterday. Friday deployment. There goes the weekend."
+    },
     "blood": true,
     "repo": "it-department-from-hell",
     "created": "2026-12-24",
+    "article": "/games/it-department-from-hell",
     "tags": "tech support help desk computer repair office workplace satire comedy funny network server printer puzzle career co-op Blood XR"
   },
   {
     "id": "forklift-uncertified",
     "title": "Forklift Uncertified",
     "genre": "Simulation",
-    "description": "Haul absurdly fragile cargo through 24 warehouses in a forklift you’re not trained to drive.",
+    "description": "Haul absurdly fragile cargo through 24 warehouses while a dispatcher talks you through a forklift you’re not trained to drive.",
     "play": "https://nearbycoder.github.io/forklift-uncertified/play.html",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/forklift-uncertified/media/trailer.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/forklift-uncertified-8432682d31.mp3",
+      "text": "Forks in. Lift slowly. Fragile load. Easy on the turns. No dents. That’s new."
+    },
     "blood": true,
     "repo": "forklift-uncertified",
     "created": "2026-12-24",
+    "article": "/games/forklift-uncertified",
     "tags": "warehouse driving physics cargo pallet destruction comedy funny duck job career co-op daily touch"
   },
   {
@@ -77,6 +114,10 @@ globalThis.arcadeGames = [
     "play": "https://nearbycoder.github.io/hold-my-beer/?play",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/hold-my-beer/assets/media/trailer.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/hold-my-beer-6300869933.mp3",
+      "text": "Welcome to the Loose Tap! Oh, what a save! The mop gets a night off!"
+    },
     "blood": true,
     "repo": "hold-my-beer",
     "created": "2026-12-24",
@@ -87,10 +128,14 @@ globalThis.arcadeGames = [
     "id": "be-kind-rewind",
     "title": "Be Kind, Rewind",
     "genre": "Simulation",
-    "description": "It’s 1998. Recommend movies, fix worn-out tapes and get to know the regulars at the last good video store.",
+    "description": "It’s 1998. Recommend movies, rewind returned tapes and get to know the regulars at the last good video store.",
     "play": "https://nearbycoder.github.io/rewind-vr/play.html",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/rewind-vr/trailer.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/be-kind-rewind-da0abebd37.mp3",
+      "text": "Welcome to nights. The coffee’s from Tuesday. Rewind that one. They’ve seen the ending. Back on the shelf. Beautiful."
+    },
     "blood": true,
     "repo": "rewind-vr",
     "created": "2026-12-24",
@@ -101,12 +146,16 @@ globalThis.arcadeGames = [
     "id": "veinshot",
     "title": "Veinshot",
     "genre": "Action",
-    "description": "Load by hand, bank shots off mirrors, break blood seals and hunt six Keepers through 36 gothic rooms.",
+    "description": "Load by hand, bank shots off mirrors, shoot down incoming bolts and hunt six Keepers through 36 gothic rooms.",
     "play": "https://nearbycoder.github.io/veinshot/play/?go=campaign",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/veinshot/assets/trailer.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/veinshot/assets/trailer.en.vtt"
+    },
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/veinshot-398a291ffe.mp3",
+      "text": "Bank it off the mirror. Clean bank. Chamber clear."
     },
     "blood": true,
     "repo": "veinshot",
@@ -118,10 +167,14 @@ globalThis.arcadeGames = [
     "id": "blood-hunt",
     "title": "Blood Hunt",
     "genre": "Arcade",
-    "description": "Hunt ducks over 18 lakes, load 12 guns by hand in VR and face three legendary birds.",
+    "description": "Hunt ducks over 18 lakes, load 12 guns by hand in VR and pick the real Moon Reaver from its reflections.",
     "play": "https://nearbycoder.github.io/blood-hunt/",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/blood-hunt/assets/trailer.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/blood-hunt-a22975145f.mp3",
+      "text": "Follow the gold ring. Aim for the wooden duck."
+    },
     "blood": true,
     "repo": "blood-hunt",
     "created": "2026-12-24",
@@ -132,12 +185,16 @@ globalThis.arcadeGames = [
     "id": "mechanic-vr",
     "title": "Mechanic VR",
     "genre": "Simulation",
-    "description": "Listen for the fault, make the call and fix worn-out cars with your own hands, then prove it on a test drive.",
+    "description": "Listen for the fault, test the battery and fix worn-out cars with your own hands, then prove it on the road.",
     "play": "https://nearbycoder.github.io/mechanic-vr/play.html?mode=0",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/mechanic-vr/media/workshop.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/mechanic-vr/media/workshop.vtt"
+    },
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/mechanic-vr-577dd13614.mp3",
+      "text": "Bay one. The Raven clicks, but it won't crank. See those lights fade? Check the battery voltage. I'll sign the invoice. Nice work."
     },
     "blood": true,
     "repo": "mechanic-vr",
@@ -149,12 +206,16 @@ globalThis.arcadeGames = [
     "id": "velour-hair-studio",
     "title": "Velour Hair Studio",
     "genre": "Simulation",
-    "description": "Run a salon. Cut, wash, curl and color living 3D hair, then turn the chair to the mirror for the big reveal.",
+    "description": "Run a salon for 28 clients. Cut, curl and brush on color lock by lock, then turn the chair to the mirror for the big reveal.",
     "play": "https://nearbycoder.github.io/stylist-vr/play.html",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/stylist-vr/art/velour.mp4",
     "captions": {
       "en": "https://nearbycoder.github.io/stylist-vr/art/velour.vtt"
+    },
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/velour-hair-studio-1aab4ca8c8.mp3",
+      "text": "Copper and soft waves. Let's brush out the tangles first. The brush glides right through now. Ready for a look?"
     },
     "blood": true,
     "repo": "stylist-vr",
@@ -166,10 +227,14 @@ globalThis.arcadeGames = [
     "id": "interior-designer-vr",
     "title": "Interior Designer VR",
     "genre": "Simulation",
-    "description": "Meet the client, swing the hammer, roll the paint and pull off the sheets across nineteen homes.",
+    "description": "Meet the client, roll on the paint, carry the sofa through the doorway and wait for the big reveal across nineteen homes.",
     "play": "https://nearbycoder.github.io/interior-designer-vr/#play",
     "vr": true,
     "trailer": "https://nearbycoder.github.io/interior-designer-vr/assets/film/rooms.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/interior-designer-vr-54f3987946.mp3",
+      "text": "A light by the bed would be lovely. That’s the detail they asked for."
+    },
     "blood": true,
     "repo": "interior-designer-vr",
     "created": "2026-12-24",
