@@ -133,6 +133,28 @@ globalThis.arcadeGames = [
     "tags": "Eight Ways Home train rail greenhouse storm planting garden salt flat speed orchard rain balloon tree express single player incremental keyboard mouse touch gamepad"
   },
   {
+    "id": "nightjar-salvage",
+    "title": "Nightjar Salvage",
+    "genre": "Action",
+    "description": "Swing a burned-out engine through a line of cutters. Decide whether the salvage goes to your tug or the rescue fleet.",
+    "play": "https://nearbycoder.github.io/nightjar-salvage/play/",
+    "trailer": "https://nearbycoder.github.io/nightjar-salvage/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/nightjar-salvage.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/nightjar-salvage-f9a711d155.mp3",
+      "text": "I can still fly. Give me a seat."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "nightjar-salvage",
+    "created": "2026-12-27",
+    "article": "/games/nightjar-salvage",
+    "tags": "Eight Ways Home space orbit gravity salvage physics ship rescue tug wreck winch fling asteroids single player incremental keyboard mouse touch gamepad"
+  },
+  {
     "id": "sapline-express",
     "title": "Sapline Express",
     "genre": "Incremental",

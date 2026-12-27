@@ -64,3 +64,4 @@ The original media for nearbycoder’s [Eight Ways Home games](https://games.nea
 - [Errata House](https://github.com/nearbycoder/errata-house) ([media license](https://github.com/nearbycoder/errata-house/blob/main/CREDITS.md))
 - [The Last Understudy](https://github.com/nearbycoder/the-last-understudy) ([media license](https://github.com/nearbycoder/the-last-understudy/blob/main/MEDIA.md))
 - [Orchard Overdrive](https://github.com/nearbycoder/orchard-overdrive) ([media license](https://github.com/nearbycoder/orchard-overdrive#licenses))
+- [Nightjar Salvage](https://github.com/nearbycoder/nightjar-salvage) ([media license](https://github.com/nearbycoder/nightjar-salvage/blob/main/MEDIA.md))
