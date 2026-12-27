@@ -177,6 +177,50 @@ globalThis.arcadeGames = [
     "tags": "One More Upgrade incremental paper theatre theater stage comedy time loop recording timing cues moon trapdoor bow Bobbin Vesper Odo clockwork understudy applause workshop company tour cabaret idle offline automation single player keyboard mouse touch gamepad"
   },
   {
+    "id": "starbell-foundry",
+    "title": "Starbell Foundry",
+    "genre": "Incremental",
+    "description": "Launch a molten star through a pinball foundry, cast bells and wake a sleeping city. Fit 96 upgrades.",
+    "play": "https://nearbycoder.github.io/starbell-foundry/play/",
+    "trailer": "https://nearbycoder.github.io/starbell-foundry/media/starbell-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/starbell-foundry.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/starbell-foundry-fe44c66e3e.mp3",
+      "text": "Pull the spring. Let’s see what kind of star we’ve caught."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "starbell-foundry",
+    "created": "2026-12-27",
+    "article": "/games/starbell-foundry",
+    "tags": "One More Upgrade incremental pinball arcade foundry stars bells casting Iona Orrin flippers bumpers multiball jackpot combo hammer furnace mold ingots ore clockwork districts workshop idle offline automation single player keyboard mouse touch gamepad"
+  },
+  {
+    "id": "carapace-keep",
+    "title": "Carapace Keep",
+    "genre": "Incremental",
+    "description": "Defend the last city in the world from the back of a giant beetle. Turn the gun ring and build 90 upgrades.",
+    "play": "https://nearbycoder.github.io/carapace-keep/play/",
+    "trailer": "https://nearbycoder.github.io/carapace-keep/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/carapace-keep.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/carapace-keep-317ac92cde.mp3",
+      "text": "That’s Pip. Six legs, two wings, and the last city in the world."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "carapace-keep",
+    "created": "2026-12-27",
+    "article": "/games/carapace-keep",
+    "tags": "One More Upgrade incremental tower defense strategy 3D Three.js atlas beetle Pip walking city Nima Oren desert swarm cannons mortar mirror lance anchor mines garden bosses giants rescue caravan forge automation single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "six-dads-in-a-caterpillar",
     "title": "Six Dads in a Caterpillar",
     "genre": "Platformer",

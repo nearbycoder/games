@@ -53,6 +53,8 @@ The original media for nearbycoder’s [One More Upgrade games](https://games.ne
 - [Museum of Small Apocalypses](https://github.com/nearbycoder/museum-of-small-apocalypses) ([media license](https://github.com/nearbycoder/museum-of-small-apocalypses/blob/main/MEDIA.md))
 - [Whalelight Chorus](https://github.com/nearbycoder/whalelight-chorus) ([media license](https://github.com/nearbycoder/whalelight-chorus/blob/main/MEDIA.md))
 - [Encore for One](https://github.com/nearbycoder/encore-for-one) ([media license](https://github.com/nearbycoder/encore-for-one/blob/main/MEDIA-LICENSE.txt))
+- [Starbell Foundry](https://github.com/nearbycoder/starbell-foundry), also cropped to 16:9 ([media license](https://github.com/nearbycoder/starbell-foundry/blob/main/CREDITS.md))
+- [Carapace Keep](https://github.com/nearbycoder/carapace-keep) ([media license](https://github.com/nearbycoder/carapace-keep/blob/main/CREDITS.md))
 
 The original media for nearbycoder’s [Eight Ways Home games](https://games.nearbycoder.com/?collection=blood&q=Eight+Ways+Home) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights permit. The artwork was generated with OpenAI ImageGen. The arcade resized the following covers to 800 × 450 and saved them as WebP.
 
