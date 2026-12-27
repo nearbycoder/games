@@ -45,6 +45,28 @@ globalThis.arcadeGames = [
     "tags": "I Had It rage physics puzzle alarm clock snooze tape measure hook tilt feed brake flick recoil silent mug headwind Kit single player keyboard mouse touch gamepad"
   },
   {
+    "id": "a-little-wider",
+    "title": "A Little Wider",
+    "genre": "Platformer",
+    "description": "Walk a dental chair between a sleeping dragon’s teeth. Fetch one popcorn kernel. She bites on the way out.",
+    "play": "https://nearbycoder.github.io/a-little-wider/play/",
+    "trailer": "https://nearbycoder.github.io/a-little-wider/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/a-little-wider.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/a-little-wider-c3af9f6e49.mp3",
+      "text": "Quietly, now. That's Nell. She sleeps through the pictures."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "a-little-wider",
+    "created": "2026-12-27",
+    "article": "/games/a-little-wider",
+    "tags": "I Had It rage physics platformer Sir Clove knight Nell dragon Palace cinema molar jaws dental chair spring props balance popcorn fork basket bite single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "one-last-scuff",
     "title": "One Last Scuff",
     "genre": "Arcade",
@@ -94,7 +116,7 @@ globalThis.arcadeGames = [
     "genre": "Platformer",
     "description": "Roll a brass sun 390 meters up a sleeping port. Miss a ledge and the baker goes back to bed.",
     "play": "https://nearbycoder.github.io/dawn-pending/play/",
-    "trailer": "https://nearbycoder.github.io/dawn-pending/trailer.mp4",
+    "trailer": "https://nearbycoder.github.io/dawn-pending/trailer-small.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/dawn-pending.vtt"
     },
@@ -131,6 +153,28 @@ globalThis.arcadeGames = [
     "created": "2026-12-27",
     "article": "/games/just-a-dog",
     "tags": "I Had It rage physics puzzle balloon animal Cerberus three heads birthday Underworld clown gloves pinch twist roll fold pump air balance single player keyboard mouse touch gamepad"
+  },
+  {
+    "id": "were-not-live-yet",
+    "title": "We’re Not Live Yet",
+    "genre": "Puzzle",
+    "description": "Lift 18 gates without toppling a single domino. Then go live on Channel 18 and knock down all 328.",
+    "play": "https://nearbycoder.github.io/were-not-live-yet/play/",
+    "trailer": "https://nearbycoder.github.io/were-not-live-yet/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/were-not-live-yet.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/were-not-live-yet-82d1e065c3.mp3",
+      "text": "That was the most beautiful disaster."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "were-not-live-yet",
+    "created": "2026-12-27",
+    "article": "/games/were-not-live-yet",
+    "tags": "I Had It rage physics puzzle Vera Bell Channel 18 last broadcast live TV miniature city dominoes tweezers safety gates wrist glove rescue chain reaction single player keyboard mouse touch gamepad"
   },
   {
     "id": "bloodcraft",
