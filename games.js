@@ -111,6 +111,28 @@ globalThis.arcadeGames = [
     "tags": "Eight Ways Home opera stealth time loop echo ghost theatre shadow heist switch contracts backstage single player incremental keyboard mouse touch gamepad"
   },
   {
+    "id": "orchard-overdrive",
+    "title": "Orchard Overdrive",
+    "genre": "Racing",
+    "description": "Drive a greenhouse on rails. Snatch rain from the sky, brake for bends and get the last orchard home.",
+    "play": "https://nearbycoder.github.io/orchard-overdrive/play/",
+    "trailer": "https://nearbycoder.github.io/orchard-overdrive/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/orchard-overdrive.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/orchard-overdrive-425e96a76f.mp3",
+      "text": "Hang on to your fruit!"
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "orchard-overdrive",
+    "created": "2026-12-27",
+    "article": "/games/orchard-overdrive",
+    "tags": "Eight Ways Home train rail greenhouse storm planting garden salt flat speed orchard rain balloon tree express single player incremental keyboard mouse touch gamepad"
+  },
+  {
     "id": "sapline-express",
     "title": "Sapline Express",
     "genre": "Incremental",
