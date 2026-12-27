@@ -111,6 +111,50 @@ globalThis.arcadeGames = [
     "tags": "One More Upgrade incremental museum curator night shift Ada Vell Pip clockwork courier snow globes disasters volcano Mount Cinder ash winter railway laws histories studies routes automation chain reactions prestige fusion idle offline single player keyboard mouse touch gamepad"
   },
   {
+    "id": "whalelight-chorus",
+    "title": "Whalelight Chorus",
+    "genre": "Incremental",
+    "description": "Plant a coral reef that plays its own music and sing the last whale home. Time your ripples and find 96 upgrades.",
+    "play": "https://nearbycoder.github.io/whalelight-chorus/play/",
+    "trailer": "https://nearbycoder.github.io/whalelight-chorus/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/whalelight-chorus.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/whalelight-chorus-d77c1ce187.mp3",
+      "text": "I’m Mara, on the night watch. We lost the last whale at the reef."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "whalelight-chorus",
+    "created": "2026-12-27",
+    "article": "/games/whalelight-chorus",
+    "tags": "One More Upgrade incremental music rhythm ocean whale coral reef aquarium garden Mara Vale Dulse sea bunny ripples waves chain reactions plankton light school conductors hybrids songbook cozy idle offline automation single player keyboard mouse touch gamepad"
+  },
+  {
+    "id": "encore-for-one",
+    "title": "Encore for One",
+    "genre": "Incremental",
+    "description": "Raise the moon, drop through the trapdoor and take a bow. Your wind-up understudy learns every move. 80 upgrades.",
+    "play": "https://nearbycoder.github.io/encore-for-one/play/",
+    "trailer": "https://nearbycoder.github.io/encore-for-one/media/encore-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/encore-for-one.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/encore-for-one-d5fa6b3b90.mp3",
+      "text": "Wind me up! I know every move you made."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "encore-for-one",
+    "created": "2026-12-27",
+    "article": "/games/encore-for-one",
+    "tags": "One More Upgrade incremental paper theatre theater stage comedy time loop recording timing cues moon trapdoor bow Bobbin Vesper Odo clockwork understudy applause workshop company tour cabaret idle offline automation single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "six-dads-in-a-caterpillar",
     "title": "Six Dads in a Caterpillar",
     "genre": "Platformer",
