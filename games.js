@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "highwire-post",
+    "title": "Highwire Post",
+    "genre": "Platformer",
+    "description": "Swing over the pass, deliver a letter, then watch the trolley earn fares on the wire you left behind.",
+    "play": "https://nearbycoder.github.io/highwire-post/play/",
+    "trailer": "https://nearbycoder.github.io/highwire-post/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/highwire-post.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/highwire-post-7c9bb80193.mp3",
+      "text": "First rule of the mountain post. Always let go before the mountain."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "highwire-post",
+    "created": "2026-12-27",
+    "article": "/games/highwire-post",
+    "tags": "Eight Ways Home grappling hook alpine motion time trial post office courier delivery stamps goat air mail single player incremental keyboard mouse touch gamepad"
+  },
+  {
     "id": "lungsea",
     "title": "Lungsea",
     "genre": "Adventure",
