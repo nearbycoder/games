@@ -721,6 +721,13 @@ footer nav {
 footer a {
   color: var(--paper);
 }
+footer .coffee {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  white-space: nowrap;
+}
 body:has(dialog[open]) {
   overflow: hidden;
 }
