@@ -394,11 +394,14 @@
         track.src = src;
         video.append(track);
         if (language === game.defaultCaptions) {
-          // WebKit can insert an empty embedded track and reset modes during loading.
-          // Select the actual WebVTT track once, then leave the native CC controls alone.
+          // WebKit can show an empty "forced" track while captions are still off.
+          // Respect an actual language choice and leave later changes to the viewer.
           video.onplaying = () => {
             video.onplaying = null;
-            if (![...video.textTracks].some(t => t.mode === "showing")) track.track.mode = "showing";
+            const selected = [...video.textTracks].some(t =>
+              (t.kind === "captions" || t.kind === "subtitles") && t.mode === "showing"
+            );
+            if (!selected) track.track.mode = "showing";
           };
         }
       }

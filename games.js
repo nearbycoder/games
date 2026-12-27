@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "five-more-meters",
+    "title": "Five More Meters",
+    "genre": "Puzzle",
+    "description": "Hit snooze from bed with a five-meter tape measure. You’ve got 20 cm to spare and a mug in the way.",
+    "play": "https://nearbycoder.github.io/five-more-meters/play/",
+    "trailer": "https://nearbycoder.github.io/five-more-meters/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/five-more-meters.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/five-more-meters-2fcb44f3c1.mp3",
+      "text": "My son moves out at seven. So I’ve decided to stop time."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "five-more-meters",
+    "created": "2026-12-27",
+    "article": "/games/five-more-meters",
+    "tags": "I Had It rage physics puzzle alarm clock snooze tape measure hook tilt feed brake flick recoil silent mug headwind Kit single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "both-ears-visible",
     "title": "Both Ears Visible",
     "genre": "Comedy",
@@ -21,6 +43,28 @@ globalThis.arcadeGames = [
     "created": "2026-12-27",
     "article": "/games/both-ears-visible",
     "tags": "I Had It rage physics comedy giraffe neck bow curl tuck passport photo booth shutter timing balance airport ferry Mabel single player keyboard mouse touch gamepad"
+  },
+  {
+    "id": "dawn-pending",
+    "title": "Dawn Pending",
+    "genre": "Platformer",
+    "description": "Roll a brass sun 390 meters up a sleeping port. Miss a ledge and the baker goes back to bed.",
+    "play": "https://nearbycoder.github.io/dawn-pending/play/",
+    "trailer": "https://nearbycoder.github.io/dawn-pending/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/dawn-pending.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/dawn-pending-8f72062e8f.mp3",
+      "text": "You just undid breakfast."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "dawn-pending",
+    "created": "2026-12-27",
+    "article": "/games/dawn-pending",
+    "tags": "I Had It rage physics platformer climbing clockwork harbour sunrise eight rays roll kick jump hook ledges tram cable bakery breakfast observatory single player keyboard mouse touch gamepad"
   },
   {
     "id": "bloodcraft",
