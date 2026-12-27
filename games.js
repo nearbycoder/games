@@ -45,6 +45,50 @@ globalThis.arcadeGames = [
     "tags": "One More Upgrade incremental idle RPG food banquet Rusk sourdough bread breadstick parry timing lanes peas crumbs Captain Pat butter Bramble jam Pepper party bosses recipes kitchen cooking automation offline single player keyboard mouse touch gamepad"
   },
   {
+    "id": "thunder-on-a-string",
+    "title": "Thunder on a String",
+    "genre": "Incremental",
+    "description": "Fly a red kite from a laundromat roof. Catch rain for a town that’s been dry for forty days and sew on 90 upgrades.",
+    "play": "https://nearbycoder.github.io/thunder-on-a-string/play/",
+    "trailer": "https://nearbycoder.github.io/thunder-on-a-string/video/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/thunder-on-a-string.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/thunder-on-a-string-efd718dcd8.mp3",
+      "text": "One red kite. One very dry town."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "thunder-on-a-string",
+    "created": "2026-12-27",
+    "article": "/games/thunder-on-a-string",
+    "tags": "One More Upgrade incremental kite flying storm rain clouds lightning laundromat Pip Marlo Bram Dry Mile wind dive pull slingshot copper hoop whale workshop stitches glider box kite weather airmail idle offline single player keyboard mouse touch gamepad"
+  },
+  {
+    "id": "museum-of-small-apocalypses",
+    "title": "Museum of Small Apocalypses",
+    "genre": "Incremental",
+    "description": "Take the night shift at a museum of tiny doomed worlds. Turn the volcano, thaw the railway and buy 96 upgrades.",
+    "play": "https://nearbycoder.github.io/museum-of-small-apocalypses/play/",
+    "trailer": "https://nearbycoder.github.io/museum-of-small-apocalypses/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/museum-of-small-apocalypses.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/museum-of-small-apocalypses-8e5ac7132d.mp3",
+      "text": "Good evening, Curator. Do turn the volcano. It’s been sulking."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "museum-of-small-apocalypses",
+    "created": "2026-12-27",
+    "article": "/games/museum-of-small-apocalypses",
+    "tags": "One More Upgrade incremental museum curator night shift Ada Vell Pip clockwork courier snow globes disasters volcano Mount Cinder ash winter railway laws histories studies routes automation chain reactions prestige fusion idle offline single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "six-dads-in-a-caterpillar",
     "title": "Six Dads in a Caterpillar",
     "genre": "Platformer",

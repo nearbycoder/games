@@ -47,3 +47,5 @@ The original media for nearbycoder’s [One More Upgrade games](https://games.ne
 
 - [Sapline Express](https://github.com/nearbycoder/sapline-express) ([media license](https://nearbycoder.github.io/sapline-express/licenses/media.txt))
 - [Crumb Brigade](https://github.com/nearbycoder/crumb-brigade) ([media license](https://github.com/nearbycoder/crumb-brigade/blob/main/MEDIA.md))
+- [Thunder on a String](https://github.com/nearbycoder/thunder-on-a-string) ([media license](https://github.com/nearbycoder/thunder-on-a-string/blob/main/MEDIA.md))
+- [Museum of Small Apocalypses](https://github.com/nearbycoder/museum-of-small-apocalypses) ([media license](https://github.com/nearbycoder/museum-of-small-apocalypses/blob/main/MEDIA.md))
