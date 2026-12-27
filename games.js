@@ -133,6 +133,28 @@ globalThis.arcadeGames = [
     "tags": "Eight Ways Home train rail greenhouse storm planting garden salt flat speed orchard rain balloon tree express single player incremental keyboard mouse touch gamepad"
   },
   {
+    "id": "gloam-wrangler",
+    "title": "Gloam Wrangler",
+    "genre": "Adventure",
+    "description": "Ride a glowing loop around a herd of escaped shadows. Bring them home before the town walks off without you.",
+    "play": "https://nearbycoder.github.io/gloam-wrangler/play/",
+    "trailer": "https://nearbycoder.github.io/gloam-wrangler/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/gloam-wrangler.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/gloam-wrangler-619b2768b4.mp3",
+      "text": "Ride a circle. Cross your own trail."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "gloam-wrangler",
+    "created": "2026-12-27",
+    "article": "/games/gloam-wrangler",
+    "tags": "Eight Ways Home horse western rodeo lasso shadows ranch cattle roundup frontier trail night lamps single player incremental keyboard mouse touch gamepad"
+  },
+  {
     "id": "nightjar-salvage",
     "title": "Nightjar Salvage",
     "genre": "Action",
