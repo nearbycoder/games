@@ -1,0 +1,88 @@
+[
+  {
+    "game": "starbell-foundry",
+    "file": "shot-1.mp4",
+    "side": "right",
+    "top": 47,
+    "in": 0.033333,
+    "hold": 3.77,
+    "margin": 36,
+    "url": "https://raw.githubusercontent.com/nearbycoder/starbell-foundry/656c49ab49ee7b5dbbebe1d855bc801518bb33b1/press/gameplay.mp4",
+    "sha256": "9723fde88ed3cc49e40668991daf0cd175db0db9c72c9b66705725647d08b31c"
+  },
+  {
+    "game": "thunder-on-a-string",
+    "file": "shot-2.mp4",
+    "side": "right",
+    "top": 81,
+    "in": 0.05,
+    "hold": 3.9,
+    "margin": 24,
+    "url": "https://raw.githubusercontent.com/nearbycoder/thunder-on-a-string/8dd6a4d8cdb74592fb124477468fabae8e500a60/press/gameplay.mp4",
+    "sha256": "fb5a6a78cb52e07ba4a1aee43bf100dc49cee83ae752f3fc86c1783b39275d57"
+  },
+  {
+    "game": "sapline-express",
+    "file": "shot-3.mp4",
+    "side": "right",
+    "top": 81,
+    "in": 0,
+    "hold": 3.75,
+    "url": "https://raw.githubusercontent.com/nearbycoder/sapline-express/d5d5f853f6be2afe1309630307401cafeebad30d/press/gameplay.mp4",
+    "sha256": "2202df81c6c2d83a736cd77f3b09a0e4a75aa608d80af280c9222758c79a887d"
+  },
+  {
+    "game": "whalelight-chorus",
+    "file": "shot-4.mp4",
+    "side": "left",
+    "top": 94,
+    "in": 0,
+    "hold": 3.82,
+    "margin": 22,
+    "url": "https://raw.githubusercontent.com/nearbycoder/whalelight-chorus/688227edab2df2bccb72198245d1255ee1da0b5a/press/gameplay.mp4",
+    "sha256": "42c62e09cd18cfb7deecabeb677bbf86e92cc0b5abb83475a2e0e5b67a3acce9"
+  },
+  {
+    "game": "crumb-brigade",
+    "file": "shot-5.mp4",
+    "side": "left",
+    "top": 88,
+    "in": 0.2,
+    "hold": 3.8,
+    "url": "https://raw.githubusercontent.com/nearbycoder/crumb-brigade/de5d7bbb4b1d95d2ccb7cf1eecbdeb6a84477226/press/gameplay.mp4",
+    "sha256": "b5662f98544b4659c710efaf801a5b24990c57ea02c0f6c0833533dd07f828f0"
+  },
+  {
+    "game": "carapace-keep",
+    "file": "shot-6.mp4",
+    "side": "left",
+    "top": 97,
+    "in": 0.366667,
+    "hold": 3.76,
+    "margin": 20,
+    "url": "https://raw.githubusercontent.com/nearbycoder/carapace-keep/a626ff4cdc41d893a27d6e40c4ebd2453abef0b2/press/gameplay.mp4",
+    "sha256": "ed58c335394b8d6fff628a1b22dace172de09fcc7f6efd2de0d8ab4992d89168"
+  },
+  {
+    "game": "encore-for-one",
+    "file": "shot-7.mp4",
+    "side": "left",
+    "top": 1,
+    "in": 0.066667,
+    "hold": 4.22,
+    "margin": 21,
+    "url": "https://raw.githubusercontent.com/nearbycoder/encore-for-one/86b5b927e530fd4c6614d453c7d41387809388ac/press/gameplay.mp4",
+    "sha256": "8ef33b179880926d949a92630eb31b209af6c68331ad4957e8d4a8644eb43609"
+  },
+  {
+    "game": "museum-of-small-apocalypses",
+    "file": "shot-8.mp4",
+    "side": "left",
+    "top": 2,
+    "in": 0.1,
+    "hold": 3.47,
+    "margin": 20,
+    "url": "https://raw.githubusercontent.com/nearbycoder/museum-of-small-apocalypses/cf565a3857305759afef8f4ecc7942b6c4e5fc9b/press/gameplay.mp4",
+    "sha256": "856ace81ed9426fd88da6a686504e479c745911bb72c8232ec618829b9eb93b6"
+  }
+]

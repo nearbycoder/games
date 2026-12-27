@@ -1,0 +1,8 @@
+Package {
+    name: "musicbox"
+    src: "."
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["box_*"] }
+    toolchain: "0.0.24"
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "start": 0,
+    "end": 3,
+    "title": "One More Upgrade",
+    "v": [
+      0,
+      0.17,
+      2.47
+    ],
+    "place": 0.09,
+    "line": "Give that key a turn.",
+    "gain": 24.7
+  },
+  {
+    "start": 3,
+    "end": 8.9,
+    "id": 1,
+    "v": [
+      0,
+      3.06,
+      6.95
+    ],
+    "place": 3.28,
+    "line": "Can you cast a bell with a pinball?",
+    "gain": 16.3
+  },
+  {
+    "start": 8.9,
+    "end": 14.8,
+    "id": 2,
+    "v": [
+      0,
+      7.72,
+      11.7
+    ],
+    "place": 9.15,
+    "line": "Or catch a storm with a piece of string?",
+    "gain": 17.7
+  },
+  {
+    "start": 14.8,
+    "end": 20.6,
+    "id": 3,
+    "v": [
+      3,
+      0.28,
+      4.84
+    ],
+    "place": 15.02,
+    "line": "Inside this tree, the sap takes the train.",
+    "gain": 20.8
+  },
+  {
+    "start": 20.6,
+    "end": 26.5,
+    "id": 4,
+    "v": [
+      1,
+      0.17,
+      4.78
+    ],
+    "place": 20.7,
+    "line": "Listen. The reef is singing someone home.",
+    "gain": 20.6
+  },
+  {
+    "start": 26.5,
+    "end": 32.3,
+    "id": 5,
+    "v": [
+      1,
+      5.73,
+      9.98
+    ],
+    "place": 26.92,
+    "line": "That scrap of bread just parried a pea.",
+    "gain": 22.9
+  },
+  {
+    "start": 32.3,
+    "end": 38.3,
+    "id": 6,
+    "v": [
+      3,
+      5.88,
+      10.62
+    ],
+    "place": 32.45,
+    "line": "Your fortress has six legs. Mind the turn.",
+    "gain": 20.2
+  },
+  {
+    "start": 38.3,
+    "end": 44.1,
+    "id": 7,
+    "v": [
+      2,
+      0.19,
+      4.6
+    ],
+    "place": 38.42,
+    "line": "Take a bow. Your understudy’s watching.",
+    "gain": 21.4
+  },
+  {
+    "start": 44.1,
+    "end": 49.9,
+    "id": 8,
+    "v": [
+      2,
+      7.3,
+      10.21
+    ],
+    "place": 45.27,
+    "line": "What if one world’s ending could save another?",
+    "gain": 18.3
+  },
+  {
+    "start": 49.9,
+    "end": 54,
+    "title": "One More Upgrade",
+    "v": [
+      2,
+      11.15,
+      15.1
+    ],
+    "place": 50.01,
+    "line": "Oh, go on. One more upgrade.",
+    "gain": 19.8
+  }
+]

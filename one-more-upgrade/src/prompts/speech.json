@@ -1,0 +1,108 @@
+[
+  {
+    "caption": {
+      "description": "Speak to a single listener close to the microphone. Warm, lightly conspiratorial, as if showing a friend the tiniest moving parts of a beautifully made toy. Keep the sentences buoyant with easy conversational timing and bright, precise last words. A small, delighted smile. Give each discovery its own moment, and let the pauses be quiet. Dry, isolated studio speech.",
+      "language": "English"
+    },
+    "seconds": 18,
+    "transcript": [
+      {
+        "start": 0.35,
+        "end": 2.35,
+        "text": "Give that key a turn."
+      },
+      {
+        "start": 3.35,
+        "end": 6.74,
+        "text": "Can you cast a bell with a pinball?"
+      },
+      {
+        "start": 8,
+        "end": 11.45,
+        "text": "Or catch a storm with a piece of string?"
+      },
+      {
+        "start": 12.55,
+        "end": 16.73,
+        "text": "Inside this tree, the sap takes the train."
+      }
+    ]
+  },
+  {
+    "caption": {
+      "description": "Speak to a single listener close to the microphone. Warm, lightly conspiratorial, as if showing a friend the tiniest moving parts of a beautifully made toy. Keep the sentences buoyant with easy conversational timing and bright, precise last words. A small, delighted smile. Give each discovery its own moment, and let the pauses be quiet. Dry, isolated studio speech.",
+      "language": "English"
+    },
+    "seconds": 16.9,
+    "transcript": [
+      {
+        "start": 0.44,
+        "end": 4.54,
+        "text": "Listen. The reef is singing someone home."
+      },
+      {
+        "start": 6,
+        "end": 9.75,
+        "text": "That scrap of bread just parried a pea."
+      },
+      {
+        "start": 11.52,
+        "end": 15.89,
+        "text": "Your fortress has six legs. Mind the turn."
+      }
+    ]
+  },
+  {
+    "caption": {
+      "description": "Speak to a single listener close to the microphone. Warm, lightly conspiratorial, as if showing a friend the tiniest moving parts of a beautifully made toy. Keep the sentences buoyant with easy conversational timing and bright, precise last words. A small, delighted smile. Give each discovery its own moment, and let the pauses be quiet. Dry, isolated studio speech.",
+      "language": "English"
+    },
+    "seconds": 15.5,
+    "transcript": [
+      {
+        "start": 0.41,
+        "end": 4.3,
+        "text": "Take a bow. Your understudy’s watching."
+      },
+      {
+        "start": 5.62,
+        "end": 9.91,
+        "text": "What if one world’s ending could save another?"
+      },
+      {
+        "start": 11.44,
+        "end": 14.85,
+        "text": "Oh, go on. One more upgrade."
+      }
+    ]
+  },
+  {
+    "caption": {
+      "description": "A delighted quiet discovery shared with a single listener close to the microphone. Keep the pitch relaxed, natural and precise. Let each sentence flow, with a smile on the last word. Carefully articulate the hard K sound at the end of takes, and the full middle consonant cluster and second syllable of fortress. Crisp close dry studio speech.",
+      "language": "English"
+    },
+    "seconds": 30,
+    "transcript": [
+      {
+        "start": 0.5,
+        "end": 4.54,
+        "text": "[clear diction and a warm smile] Inside this tree, the sap takes the train."
+      },
+      {
+        "start": 6.07,
+        "end": 10.32,
+        "text": "[careful articulation] Your fortress has six legs. Mind the turn."
+      },
+      {
+        "start": 13.8,
+        "end": 17.84,
+        "text": "[clear diction and a warm smile] Inside this tree, the sap takes the train."
+      },
+      {
+        "start": 19.37,
+        "end": 23.62,
+        "text": "[careful articulation] Your fortress has six legs. Mind the turn."
+      }
+    ]
+  }
+]

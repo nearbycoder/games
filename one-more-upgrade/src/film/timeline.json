@@ -1,0 +1,257 @@
+[
+  {
+    "start": 0,
+    "end": 3,
+    "card": "intro",
+    "speech": "Give that key a turn.",
+    "from": 0.23,
+    "to": 2.36,
+    "scene": "A brass key glints on a music box full of tiny worlds. The title reads “One More Upgrade.”",
+    "sound": "A key clicks. A music box starts to play.",
+    "captions": [
+      [
+        0,
+        2.89,
+        "[Music box winds up]",
+        "Give that key a turn."
+      ]
+    ]
+  },
+  {
+    "start": 3,
+    "end": 8.9,
+    "slug": "starbell-foundry",
+    "speech": "Can you cast a bell with a pinball?",
+    "from": 3.42,
+    "to": 7.14,
+    "scene": "A glowing pinball skims the outside rail. A cluster of strikes lights a triangle, then eight hits in a row trigger a jackpot and a pour.",
+    "sound": "A spring releases. Bronze rings under the ball. A flipper hits, then a deep bell sounds.",
+    "captions": [
+      [
+        3.07,
+        4.92,
+        "[Clack]",
+        "Can you cast a bell"
+      ],
+      [
+        4.94,
+        7.17,
+        "with a pinball?"
+      ],
+      [
+        7.24,
+        8.84,
+        "[Bell rings]"
+      ]
+    ]
+  },
+  {
+    "start": 8.9,
+    "end": 14.8,
+    "slug": "thunder-on-a-string",
+    "speech": "Or catch a storm with a piece of string?",
+    "from": 9.29,
+    "to": 13.1,
+    "scene": "A red kite races a bolt of lightning through a chain of raindrops, then catches the wind beside a flying whale.",
+    "sound": "The line snaps taut. Thunder rolls behind the patter of rain.",
+    "captions": [
+      [
+        9.15,
+        13.04,
+        "Or catch a storm",
+        "with a piece of string?"
+      ],
+      [
+        13.11,
+        14.66,
+        "[Thunder rolls]"
+      ]
+    ]
+  },
+  {
+    "start": 14.8,
+    "end": 20.6,
+    "slug": "sapline-express",
+    "speech": "Inside this tree, the sap takes the train.",
+    "from": 15.16,
+    "to": 19.55,
+    "scene": "Little trains wind around a tree stump. The driver blows a whistle and the trains speed up.",
+    "sound": "Wheels clatter. A whistle sounds.",
+    "captions": [
+      [
+        14.84,
+        16.58,
+        "[Rails hum]",
+        "Inside this tree,"
+      ],
+      [
+        16.61,
+        19.63,
+        "[Whistle blows]",
+        "the sap takes the train."
+      ]
+    ]
+  },
+  {
+    "start": 20.6,
+    "end": 26.5,
+    "slug": "whalelight-chorus",
+    "speech": "Listen. The reef is singing someone home.",
+    "from": 20.84,
+    "to": 25.28,
+    "scene": "A Sun fan catches a note. Threads of white light sweep through branching corals while six tiny swimmers keep the reef in time.",
+    "sound": "A wash of bubbles, then plucked strings and hollow wood notes answer each other.",
+    "captions": [
+      [
+        20.68,
+        22.04,
+        "[Bubbles]",
+        "Listen."
+      ],
+      [
+        22.08,
+        25.38,
+        "The reef is singing someone home."
+      ],
+      [
+        25.4,
+        26.46,
+        "[Harp and wood]"
+      ]
+    ]
+  },
+  {
+    "start": 26.5,
+    "end": 32.3,
+    "slug": "crumb-brigade",
+    "speech": "That scrap of bread just parried a pea.",
+    "from": 27.06,
+    "to": 31.14,
+    "scene": "Rusk, a slice of toast in a flying cape, blocks three rolling peas with a breadstick sword. “Perfect!” flashes at each hit.",
+    "sound": "The peas bounce along a tabletop. A ping marks each parry, then a crunch.",
+    "captions": [
+      [
+        26.55,
+        29.34,
+        "[A pea bounces]",
+        "That scrap of bread"
+      ],
+      [
+        29.37,
+        31.27,
+        "[Ping]",
+        "just parried a pea."
+      ],
+      [
+        31.32,
+        32.28,
+        "[Crunch]"
+      ]
+    ]
+  },
+  {
+    "start": 32.3,
+    "end": 38.3,
+    "slug": "carapace-keep",
+    "speech": "Your fortress has six legs. Mind the turn.",
+    "from": 32.59,
+    "to": 37.16,
+    "scene": "The gun ring above Pip’s domed city turns into a gust. Blue mirror beams and swinging mines break through the Glass Regent’s red armour.",
+    "sound": "The ring ratchets, a cannon fires and a mirror lance hums. Armour shatters.",
+    "captions": [
+      [
+        32.39,
+        35.59,
+        "[Gears turn]",
+        "Your fortress has six legs."
+      ],
+      [
+        35.61,
+        37.33,
+        "Mind the turn."
+      ],
+      [
+        37.36,
+        38.26,
+        "[Lance hums]"
+      ]
+    ]
+  },
+  {
+    "start": 38.3,
+    "end": 44.1,
+    "slug": "encore-for-one",
+    "speech": "Take a bow. Your understudy’s watching.",
+    "from": 38.56,
+    "to": 42.8,
+    "scene": "Bobbin and the company join Vesper under a rainbow. The night sky turns to daylight on the beat. A shower of roses earns a new best take.",
+    "sound": "A stage mechanism clicks. The audience claps and cheers.",
+    "captions": [
+      [
+        38.42,
+        40.06,
+        "Take a bow."
+      ],
+      [
+        40.08,
+        42.76,
+        "Your understudy’s watching."
+      ],
+      [
+        43.05,
+        44.09,
+        "[Applause]"
+      ]
+    ]
+  },
+  {
+    "start": 44.1,
+    "end": 49.9,
+    "slug": "museum-of-small-apocalypses",
+    "speech": "What if one world’s ending could save another?",
+    "from": 45.41,
+    "to": 48.15,
+    "scene": "A volcano flares inside a glass globe. An arc of sparks crosses the shelf and warms the snowbound station in the next globe. Its windows light up.",
+    "sound": "A low eruption gives way to the distant whistle of a train.",
+    "captions": [
+      [
+        44.22,
+        45.31,
+        "[Volcano rumbles]"
+      ],
+      [
+        45.34,
+        48.28,
+        "What if one world’s ending",
+        "could save another?"
+      ],
+      [
+        48.32,
+        49.83,
+        "[Train whistle]"
+      ]
+    ]
+  },
+  {
+    "start": 49.9,
+    "end": 54,
+    "card": "end",
+    "speech": "Oh, go on. One more upgrade.",
+    "from": 50.15,
+    "to": 53.92,
+    "scene": "The music box returns with the words “Every game is free” and the address games.nearbycoder.com.",
+    "sound": "The music stops for the narrator’s last line.",
+    "captions": [
+      [
+        50.02,
+        51.84,
+        "Oh, go on."
+      ],
+      [
+        51.88,
+        53.99,
+        "One more upgrade."
+      ]
+    ]
+  }
+]

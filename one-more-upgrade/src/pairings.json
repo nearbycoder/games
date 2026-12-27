@@ -1,0 +1,210 @@
+{
+  "carapace-keep": [
+    {
+      "name": "Two for the road",
+      "tip": "Turn one cannon toward a pack with a second pack directly behind Pip. Both cannons can bounce a shot twice, hitting up to three targets apiece.",
+      "ids": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "Cooking with light",
+      "tip": "Fit a mortar and a mirror lance side by side. Coat a pack in sap, then turn the beam through it to trigger a burst and a stun.",
+      "ids": [
+        "40",
+        "54"
+      ]
+    },
+    {
+      "name": "The rescue flare",
+      "tip": "Cast Rescue as a crowd closes in. The free pulse from Beacon Chain sets enemies alight even while your regular pulse is cooling.",
+      "ids": [
+        "89",
+        "49"
+      ]
+    }
+  ],
+  "crumb-brigade": [
+    {
+      "name": "Catch the perfect bite",
+      "tip": "Give yourself a wider window to hit a perfect parry. Flint Crust takes a perfect return from 150% to 200% of your normal hit.",
+      "ids": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "A very hot breakfast",
+      "tip": "Parry on a patch of butter, then let Pepper sneeze before the flames die. Listen for the sizzle and watch for the triple hit.",
+      "ids": [
+        15,
+        36
+      ]
+    },
+    {
+      "name": "Make your own storm",
+      "tip": "Parry just after a sneeze to call down lightning. That bolt primes another sneeze, giving you a second and a half to keep the storm going.",
+      "ids": [
+        31,
+        35
+      ]
+    }
+  ],
+  "encore-for-one": [
+    {
+      "name": "Keep the curtain up",
+      "tip": "Wind up Bobbin after a good take. He earns applause as you write, and every third automatic show pays double.",
+      "ids": [
+        0,
+        5
+      ]
+    },
+    {
+      "name": "A perfect rehearsal",
+      "tip": "Write your cues in any order. Pin the draft to the printed beats and collect five extra points for each cue that hits its mark.",
+      "ids": [
+        25,
+        24
+      ]
+    },
+    {
+      "name": "A beat apart",
+      "tip": "Record a part, then move your understudy’s entry one beat early. Play your own cue on time to answer them.",
+      "ids": [
+        2,
+        53
+      ]
+    }
+  ],
+  "museum-of-small-apocalypses": [
+    {
+      "name": "The self-winding post",
+      "tip": "Put the spotlight on Mount Cinder and give Pip a route to Last Winter. The key rewinds the source so Pip can keep carrying ash while you work elsewhere.",
+      "ids": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "Borrowed afternoon",
+      "tip": "Put a half-time globe beside a fast one. The slow clock saves half a second per second, and Time zones adds 0.5 to its neighbour’s pace before the fast clock multiplies it.",
+      "ids": [
+        "36",
+        "41"
+      ]
+    },
+    {
+      "name": "The singing loop",
+      "tip": "Give High Tide and Violet Hour routes to each other. Both directions now match a recipe, so even the return trip sends five seconds to every active globe. Watch the pressure.",
+      "ids": [
+        "74",
+        "23"
+      ]
+    }
+  ],
+  "sapline-express": [
+    {
+      "name": "Run the local",
+      "tip": "Give the Swift a line of 220 paces or less. The extra speed and quick turnaround let a small train make a surprising number of trips.",
+      "ids": [
+        "Swift",
+        "Needle"
+      ]
+    },
+    {
+      "name": "Wait for five",
+      "tip": "Put a Bison on a busy line. With five loads aboard, the banking engine adds 50 speed, twice what the heavier train costs you.",
+      "ids": [
+        "Bison",
+        "Banking"
+      ]
+    },
+    {
+      "name": "Beat the queue",
+      "tip": "When eight loads are waiting, the train gains two spaces and leaves at once. The crane trims the next loading stop.",
+      "ids": [
+        "Crane",
+        "Relief"
+      ]
+    }
+  ],
+  "starbell-foundry": [
+    {
+      "name": "Feed the forge",
+      "tip": "Aim for the bumpers while the hammer works. Each hit pays you immediately and gives the hammer more ore for its next swing.",
+      "ids": [
+        "apprentice",
+        "filed-face"
+      ]
+    },
+    {
+      "name": "Take the long way",
+      "tip": "Watch the orbit counter. Hold a flipper through the exit to turn a single lap into two and catch the double payout.",
+      "ids": [
+        "switchback",
+        "eclipse"
+      ]
+    },
+    {
+      "name": "A free ride",
+      "tip": "Let the magnet pull a bumper shot up the outside rail. Each trip feeds the forge with a little ore and ten extra ingots.",
+      "ids": [
+        "magnet",
+        "fare"
+      ]
+    }
+  ],
+  "thunder-on-a-string": [
+    {
+      "name": "Five for gold",
+      "tip": "Skim a string of blue beads. The wider catch helps keep the chain going, and every fifth bead turns gold.",
+      "ids": [
+        "20",
+        "22"
+      ]
+    },
+    {
+      "name": "Thunder pocket",
+      "tip": "Graze a bolt to store a shield. If you touch the next bolt head-on, that shield absorbs the hit and earns 22 drops.",
+      "ids": [
+        "65",
+        "64"
+      ]
+    },
+    {
+      "name": "Last-second delivery",
+      "tip": "Let your helpers scoop up missed beads on the way to a hoop. Bank before the chain fades for 8 extra drops per link, including theirs, before the route multiplier.",
+      "ids": [
+        "48",
+        "89"
+      ]
+    }
+  ],
+  "whalelight-chorus": [
+    {
+      "name": "Across the gap",
+      "tip": "Put a Sun fan just beyond the old reach of 260. Silver thread reaches 310, so the fan can now pass a delayed wave across the gap and give the next coral 50% more light.",
+      "ids": [
+        "paths-01",
+        "corals-01"
+      ]
+    },
+    {
+      "name": "Matching forks",
+      "tip": "Check the two arrows leaving a Sea prism. In Care, tune both neighbors to the prism’s pitch to earn the matching-note bonus on both links.",
+      "ids": [
+        "corals-02",
+        "chorus-04"
+      ]
+    },
+    {
+      "name": "Double landing",
+      "tip": "Set your conductors to Roam and put a Wander shell on a busy migration route. A swimmer landing there plays the shell’s arrival pulse and the Return ticket pulse together.",
+      "ids": [
+        "school-11",
+        "corals-05"
+      ]
+    }
+  ]
+}
