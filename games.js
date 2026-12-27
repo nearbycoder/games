@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "six-dads-in-a-caterpillar",
+    "title": "Six Dads in a Caterpillar",
+    "genre": "Platformer",
+    "description": "Jump the pool noodle at school field day. The sixth dad in your caterpillar suit jumps 2.5 seconds later.",
+    "play": "https://nearbycoder.github.io/six-dads-in-a-caterpillar/play/",
+    "trailer": "https://nearbycoder.github.io/six-dads-in-a-caterpillar/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/six-dads-in-a-caterpillar.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/six-dads-in-a-caterpillar-3bf60e3332.mp3",
+      "text": "That jump was two and a half seconds ago."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "six-dads-in-a-caterpillar",
+    "created": "2026-12-27",
+    "article": "/games/six-dads-in-a-caterpillar",
+    "tags": "I Had It rage physics platformer school field day sack race Bruno Len Pip jump delay hop jog brake bunch spring timing pool noodle grandstand single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "five-more-meters",
     "title": "Five More Meters",
     "genre": "Puzzle",
@@ -21,6 +43,28 @@ globalThis.arcadeGames = [
     "created": "2026-12-27",
     "article": "/games/five-more-meters",
     "tags": "I Had It rage physics puzzle alarm clock snooze tape measure hook tilt feed brake flick recoil silent mug headwind Kit single player keyboard mouse touch gamepad"
+  },
+  {
+    "id": "one-last-scuff",
+    "title": "One Last Scuff",
+    "genre": "Arcade",
+    "description": "Buff the gym for prom. The shinier the floor gets, the faster June slides. Her good shoes are the brakes.",
+    "play": "https://nearbycoder.github.io/one-last-scuff/play/",
+    "trailer": "https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff-web.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/one-last-scuff.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/one-last-scuff-83f25e1085.mp3",
+      "text": "Well, I polished away the brakes."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "one-last-scuff",
+    "created": "2026-12-27",
+    "article": "/games/one-last-scuff",
+    "tags": "I Had It rage physics arcade prom night 1978 Marlow High June floor buffer polish dance reflection grip pivot slide drift brake heels scuff single player keyboard mouse touch gamepad"
   },
   {
     "id": "both-ears-visible",
@@ -65,6 +109,28 @@ globalThis.arcadeGames = [
     "created": "2026-12-27",
     "article": "/games/dawn-pending",
     "tags": "I Had It rage physics platformer climbing clockwork harbour sunrise eight rays roll kick jump hook ledges tram cable bakery breakfast observatory single player keyboard mouse touch gamepad"
+  },
+  {
+    "id": "just-a-dog",
+    "title": "Just a Dog",
+    "genre": "Puzzle",
+    "description": "Make a balloon dog for the last kid in line. It’s Cerberus. All three heads have to share the same air.",
+    "play": "https://nearbycoder.github.io/just-a-dog/play/",
+    "trailer": "https://nearbycoder.github.io/just-a-dog/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/just-a-dog.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/just-a-dog-6156f95de3.mp3",
+      "text": "Which head is making that noise?"
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "just-a-dog",
+    "created": "2026-12-27",
+    "article": "/games/just-a-dog",
+    "tags": "I Had It rage physics puzzle balloon animal Cerberus three heads birthday Underworld clown gloves pinch twist roll fold pump air balance single player keyboard mouse touch gamepad"
   },
   {
     "id": "bloodcraft",
