@@ -40,6 +40,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
 
+The [original media](https://github.com/nearbycoder/i-packed-myself/blob/main/NOTICE.md) for [I Packed Myself](https://nearbycoder.github.io/i-packed-myself/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade resized the [WebP cover](https://nearbycoder.github.io/i-packed-myself/media/cover.webp) from 1600 × 900 to 800 × 450.
+
 The [original media](https://nearbycoder.github.io/second-floor-please/credits.txt) for [Second Floor, Please](https://nearbycoder.github.io/second-floor-please/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade resized the [cover](https://nearbycoder.github.io/second-floor-please/media/cover.png) to 800 × 450 and converted it to WebP.
 
 The original media for nearbycoder’s [I Had It games](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The illustrations and recordings include work generated with OpenAI ImageGen and Sound. The arcade resized the following artwork to 800 × 450 and converted it to WebP.

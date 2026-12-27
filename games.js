@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "i-packed-myself",
+    "title": "I Packed Myself",
+    "genre": "Platformer",
+    "description": "For your next trick, bounce a suitcase up 130.4 metres of baggage belts. You’re in it. So’s the rabbit.",
+    "play": "https://nearbycoder.github.io/i-packed-myself/play/",
+    "trailer": "https://nearbycoder.github.io/i-packed-myself/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/i-packed-myself.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/i-packed-myself-a803121cc7.mp3",
+      "text": "Sir, when I asked if you packed the bag yourself… That's quite a literal yes. One disappearing magician. One rabbit, visible from space."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "i-packed-myself",
+    "created": "2026-12-27",
+    "article": "/games/i-packed-myself",
+    "tags": "rage 3D physics climbing streamer comedy magician Great Merlo rabbit airport Elsewhere International Encore Air checked luggage suitcase conveyor belts lean roll wind hinge release jump snap brake catch brass lip four aces priority baggage instant replay flight recorder mobile controller single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "second-floor-please",
     "title": "Second Floor, Please",
     "genre": "Platformer",
