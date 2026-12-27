@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "sapline-express",
+    "title": "Sapline Express",
+    "genre": "Incremental",
+    "description": "Run a tiny railway inside a living tree. Bring golden sap home, grow new stations and fit 88 upgrades.",
+    "play": "https://nearbycoder.github.io/sapline-express/play/",
+    "trailer": "https://nearbycoder.github.io/sapline-express/press/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/sapline-express.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/sapline-express-f1453ec046.mp3",
+      "text": "Well, I never. We’ve grown a station!"
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "sapline-express",
+    "created": "2026-12-27",
+    "article": "/games/sapline-express",
+    "tags": "One More Upgrade incremental railway trains tree Oren Thimble Pip mouse conductor sap pollen beetles stations track switches routes signals trestle tunnel workshop engines seasons growth rings idle offline automation single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "six-dads-in-a-caterpillar",
     "title": "Six Dads in a Caterpillar",
     "genre": "Platformer",

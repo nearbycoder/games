@@ -14,6 +14,8 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 [I Had It.](https://games.nearbycoder.com/i-had-it/) brings the eight games together for a game night. Watch the captioned trailers in sequence, choose a challenge or [download the stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip). The [kit guide and credits](i-had-it/) include the OBS controls and links to every source repository.
 
+The One More Upgrade series collects original incremental games written in Blood. Search the Blood collection for [One More Upgrade incremental](https://games.nearbycoder.com/?collection=blood&q=One+More+Upgrade+incremental) to find them.
+
 [Blanket Fort Arcade](https://blanketfort.online/sites/arcade/) has one shared entry. Search for any of its 18 games by name. On a first visit, choose **Come inside**, pick a nickname, then open **Play → The Arcade**. Returning players with an active profile go straight to the cabinets.
 
 Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview** open the game’s video. The **i** button shows the game’s source and any accompanying blog post. Press **/** to search and **Esc** to dismiss the player. Filters are part of the URL, so you can bookmark a selection. Hearts and optional sound effects are saved in this browser.
@@ -40,3 +42,5 @@ The original media for nearbycoder’s [I Had It games](https://games.nearbycode
 
 - Covers from [Six Dads in a Caterpillar](https://github.com/nearbycoder/six-dads-in-a-caterpillar), [Five More Meters](https://github.com/nearbycoder/five-more-meters), [A Little Wider](https://github.com/nearbycoder/a-little-wider), [One Last Scuff](https://github.com/nearbycoder/one-last-scuff), [Dawn Pending](https://github.com/nearbycoder/dawn-pending), [Just a Dog](https://github.com/nearbycoder/just-a-dog) and [We’re Not Live Yet](https://github.com/nearbycoder/were-not-live-yet)
 - Poster from [Both Ears Visible](https://github.com/nearbycoder/both-ears-visible)
+
+The [Sapline Express](https://github.com/nearbycoder/sapline-express) cover is adapted from the game’s key art by nearbycoder. Its original media is offered under [CC BY 4.0 where rights permit](https://nearbycoder.github.io/sapline-express/licenses/media.txt). The artwork was generated with OpenAI ImageGen. The arcade resized it to 800 × 450 and kept the WebP format.
