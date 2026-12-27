@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "second-floor-please",
+    "title": "Second Floor, Please",
+    "genre": "Platformer",
+    "description": "You’re the elevator. Haul Edie up 258 metres with two plungers. She only pressed 2.",
+    "play": "https://nearbycoder.github.io/second-floor-please/play/",
+    "trailer": "https://nearbycoder.github.io/second-floor-please/media/trailer-small.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/second-floor-please.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/second-floor-please-473a8a2fa4.mp3",
+      "text": "Second floor, please."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "second-floor-please",
+    "created": "2026-12-27",
+    "article": "/games/second-floor-please",
+    "tags": "rage 3D physics climbing streamer comedy elevator lift Edie Bell Museum of Upstairs plungers suction cups stick swing aim wind up launch catch moving grips breakable porcelain plates recovery balconies All Stops Express longest fall replay mobile controller single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "highwire-post",
     "title": "Highwire Post",
     "genre": "Platformer",

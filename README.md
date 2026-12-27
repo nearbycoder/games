@@ -40,6 +40,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
 
+The [original media](https://nearbycoder.github.io/second-floor-please/credits.txt) for [Second Floor, Please](https://nearbycoder.github.io/second-floor-please/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade resized the [cover](https://nearbycoder.github.io/second-floor-please/media/cover.png) to 800 × 450 and converted it to WebP.
+
 The original media for nearbycoder’s [I Had It games](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The illustrations and recordings include work generated with OpenAI ImageGen and Sound. The arcade resized the following artwork to 800 × 450 and converted it to WebP.
 
 - Covers from [Six Dads in a Caterpillar](https://github.com/nearbycoder/six-dads-in-a-caterpillar), [Five More Meters](https://github.com/nearbycoder/five-more-meters), [A Little Wider](https://github.com/nearbycoder/a-little-wider), [One Last Scuff](https://github.com/nearbycoder/one-last-scuff), [Dawn Pending](https://github.com/nearbycoder/dawn-pending), [Just a Dog](https://github.com/nearbycoder/just-a-dog) and [We’re Not Live Yet](https://github.com/nearbycoder/were-not-live-yet)
