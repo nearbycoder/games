@@ -23,6 +23,28 @@ globalThis.arcadeGames = [
     "tags": "One More Upgrade incremental railway trains tree Oren Thimble Pip mouse conductor sap pollen beetles stations track switches routes signals trestle tunnel workshop engines seasons growth rings idle offline automation single player keyboard mouse touch gamepad"
   },
   {
+    "id": "crumb-brigade",
+    "title": "Crumb Brigade",
+    "genre": "Incremental",
+    "description": "You’re the heel of a sourdough loaf with a breadstick. Parry peas, recruit the butter and learn 90 recipes.",
+    "play": "https://nearbycoder.github.io/crumb-brigade/play/",
+    "trailer": "https://nearbycoder.github.io/crumb-brigade/media/trailer-720p.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/crumb-brigade.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/crumb-brigade-1214869aa8.mp3",
+      "text": "En garde, garden pea!"
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "crumb-brigade",
+    "created": "2026-12-27",
+    "article": "/games/crumb-brigade",
+    "tags": "One More Upgrade incremental idle RPG food banquet Rusk sourdough bread breadstick parry timing lanes peas crumbs Captain Pat butter Bramble jam Pepper party bosses recipes kitchen cooking automation offline single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "six-dads-in-a-caterpillar",
     "title": "Six Dads in a Caterpillar",
     "genre": "Platformer",

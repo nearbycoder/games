@@ -43,4 +43,7 @@ The original media for nearbycoder’s [I Had It games](https://games.nearbycode
 - Covers from [Six Dads in a Caterpillar](https://github.com/nearbycoder/six-dads-in-a-caterpillar), [Five More Meters](https://github.com/nearbycoder/five-more-meters), [A Little Wider](https://github.com/nearbycoder/a-little-wider), [One Last Scuff](https://github.com/nearbycoder/one-last-scuff), [Dawn Pending](https://github.com/nearbycoder/dawn-pending), [Just a Dog](https://github.com/nearbycoder/just-a-dog) and [We’re Not Live Yet](https://github.com/nearbycoder/were-not-live-yet)
 - Poster from [Both Ears Visible](https://github.com/nearbycoder/both-ears-visible)
 
-The [Sapline Express](https://github.com/nearbycoder/sapline-express) cover is adapted from the game’s key art by nearbycoder. Its original media is offered under [CC BY 4.0 where rights permit](https://nearbycoder.github.io/sapline-express/licenses/media.txt). The artwork was generated with OpenAI ImageGen. The arcade resized it to 800 × 450 and kept the WebP format.
+The original media for nearbycoder’s [One More Upgrade games](https://games.nearbycoder.com/?collection=blood&q=One+More+Upgrade+incremental) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights permit. The artwork was generated with OpenAI ImageGen. The arcade resized the following covers to 800 × 450 and saved them as WebP.
+
+- [Sapline Express](https://github.com/nearbycoder/sapline-express) ([media license](https://nearbycoder.github.io/sapline-express/licenses/media.txt))
+- [Crumb Brigade](https://github.com/nearbycoder/crumb-brigade) ([media license](https://github.com/nearbycoder/crumb-brigade/blob/main/MEDIA.md))
