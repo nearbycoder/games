@@ -36,6 +36,9 @@ for (const game of games) {
   assert.ok(covers.delete(game.id + ".webp"), "Missing cover for " + game.id);
   assert.ok(!(game.trailer && game.preview), game.id + " needs one video at most");
   assert.ok(!game.captions || game.trailer || game.preview, game.id + " has captions without video");
+  if (game.defaultCaptions !== undefined) {
+    assert.ok(game.captions?.[game.defaultCaptions], game.id + " needs a track for its default captions");
+  }
   checkURL(game.play, "game", game.id);
   if (game.apk !== undefined) {
     assert.match(game.apk, /\.apk$/i, game.id + " needs a direct APK URL");

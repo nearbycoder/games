@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "both-ears-visible",
+    "title": "Both Ears Visible",
+    "genre": "Comedy",
+    "description": "Fold Bev the giraffe into a human photo booth for four passport shots. The stool moves after every flash.",
+    "play": "https://nearbycoder.github.io/both-ears-visible/play/",
+    "trailer": "https://nearbycoder.github.io/both-ears-visible/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/both-ears-visible.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/both-ears-visible-d92eefdf7d.mp3",
+      "text": "Three perfect photos. One ceiling tile."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "both-ears-visible",
+    "created": "2026-12-27",
+    "article": "/games/both-ears-visible",
+    "tags": "I Had It rage physics comedy giraffe neck bow curl tuck passport photo booth shutter timing balance airport ferry Mabel single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "bloodcraft",
     "title": "Bloodcraft",
     "genre": "Adventure",

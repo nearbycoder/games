@@ -393,6 +393,14 @@
         track.label = language === "pt-BR" ? "Português (Brasil)" : "English";
         track.src = src;
         video.append(track);
+        if (language === game.defaultCaptions) {
+          // WebKit can insert an empty embedded track and reset modes during loading.
+          // Select the actual WebVTT track once, then leave the native CC controls alone.
+          video.onplaying = () => {
+            video.onplaying = null;
+            if (![...video.textTracks].some(t => t.mode === "showing")) track.track.mode = "showing";
+          };
+        }
       }
     }
     video.src = source;
@@ -452,6 +460,7 @@
 
   function stopVideo() {
     current = null;
+    video.onplaying = null;
     video.pause();
     video.removeAttribute("src");
     video.removeAttribute("poster");

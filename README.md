@@ -10,7 +10,7 @@ Tap the green Android icon on a cover to download the APK directly from the game
 
 A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Thirteen of them](https://bloodxr.com/demos/), including Graveshift, Nine Pints and Kerf, come from the Blood XR engine’s demos.
 
-**Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language.
+**Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language. Search that collection for [I Had It rage](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage) to play the series.
 
 [Blanket Fort Arcade](https://blanketfort.online/sites/arcade/) has one shared entry. Search for any of its 18 games by name. On a first visit, choose **Come inside**, pick a nickname, then open **Play → The Arcade**. Returning players with an active profile go straight to the cabinets.
 
@@ -25,6 +25,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 1. Confirm the game starts at a public URL in a clean browser. Use the actual player address, including any necessary launch parameters. If the browser version is a limited demo, set `demo` to `true` so both the card and the trailer show **Play demo**.
 2. Add a WebP cover to `assets/covers/` using a short, unique lowercase ID as the filename. Landscape artwork at about 800 pixels wide works well.
 3. Add a matching entry in `games.js`. The array order sets the featured lineup. The repository name is case-sensitive. Use its creation date for `created`. Use `trailer` for a full trailer or `preview` for a gameplay clip. Both are optional. The player supports WebVTT caption tracks by language. Cross-origin captioned videos and tracks must allow CORS.
+   To start a video with captions on, set `defaultCaptions` to a language in `captions`, such as `en`. The player leaves later changes to the viewer.
    For a short sound preview, set `sound` to an object with `src`, a direct HTTPS link to the audio, and `text`, the words spoken in it. It loads only when someone presses play in the game’s dialog.
 4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.
 5. If there’s a public Android build, add `apk` with the direct HTTPS link to its `.apk` file. For a stable filename, use `https://github.com/nearbycoder/REPO/releases/latest/download/FILE.apk`. For versioned filenames, copy the specific release asset URL and update it with each release.
@@ -32,3 +33,5 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 7. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs, content types and APK download headers. Then try the game, video and any download in a browser.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
+
+[Both Ears Visible](https://github.com/nearbycoder/both-ears-visible) by nearbycoder uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for its original media, including AI-generated illustrations and recordings. The arcade uses the game's poster resized to 800 × 450 and converted to WebP.
