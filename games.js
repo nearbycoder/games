@@ -23,6 +23,28 @@ globalThis.arcadeGames = [
     "tags": "Eight Ways Home grappling hook alpine motion time trial post office courier delivery stamps goat air mail single player incremental keyboard mouse touch gamepad"
   },
   {
+    "id": "the-bellfounders-debt",
+    "title": "The Bellfounder’s Debt",
+    "genre": "Action",
+    "description": "Hold the beat against a bronze giant. Cast the blows you catch into a choir that fights beside you.",
+    "play": "https://nearbycoder.github.io/the-bellfounders-debt/play/",
+    "trailer": "https://nearbycoder.github.io/the-bellfounders-debt/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/the-bellfounders-debt.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/the-bellfounders-debt-0a808b6123.mp3",
+      "text": "You can take my wages. You can’t have my time."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "the-bellfounders-debt",
+    "created": "2026-12-27",
+    "article": "/games/the-bellfounders-debt",
+    "tags": "Eight Ways Home rhythm parry duel hammer bell foundry boss music choir bronze clock single player incremental keyboard mouse touch gamepad"
+  },
+  {
     "id": "lungsea",
     "title": "Lungsea",
     "genre": "Adventure",
@@ -43,6 +65,50 @@ globalThis.arcadeGames = [
     "created": "2026-12-27",
     "article": "/games/lungsea",
     "tags": "Eight Ways Home ocean reef submarine exploration diving ecology breathing tow valve rescue island bioluminescence single player incremental keyboard mouse touch gamepad"
+  },
+  {
+    "id": "errata-house",
+    "title": "Errata House",
+    "genre": "Puzzle",
+    "description": "Fold a haunted book with your tiny footnote still on the page. Rescue the letters before the red pencil catches up.",
+    "play": "https://nearbycoder.github.io/errata-house/play/",
+    "trailer": "https://nearbycoder.github.io/errata-house/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/errata-house.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/errata-house-8995cec626.mp3",
+      "text": "I distinctly remember deleting you."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "errata-house",
+    "created": "2026-12-27",
+    "article": "/games/errata-house",
+    "tags": "Eight Ways Home paper folding origami logic book stealth redactor ink haunted library typewriter footnote puzzle single player incremental keyboard mouse touch gamepad"
+  },
+  {
+    "id": "the-last-understudy",
+    "title": "The Last Understudy",
+    "genre": "Puzzle",
+    "description": "An opera house steals years from its performers. Record your escape, then let your shadow hold the switch on your next run.",
+    "play": "https://nearbycoder.github.io/the-last-understudy/play/",
+    "trailer": "https://nearbycoder.github.io/the-last-understudy/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/the-last-understudy.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/the-last-understudy-2b5050778a.mp3",
+      "text": "Leave your shadow on the switch."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "the-last-understudy",
+    "created": "2026-12-27",
+    "article": "/games/the-last-understudy",
+    "tags": "Eight Ways Home opera stealth time loop echo ghost theatre shadow heist switch contracts backstage single player incremental keyboard mouse touch gamepad"
   },
   {
     "id": "sapline-express",
