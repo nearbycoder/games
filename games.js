@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "lungsea",
+    "title": "Lungsea",
+    "genre": "Adventure",
+    "description": "Dive into a sleeping island, graft a valve to a pink hollow, then come back to breathe at the reef you grew.",
+    "play": "https://nearbycoder.github.io/lungsea/play/",
+    "trailer": "https://nearbycoder.github.io/lungsea/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/lungsea.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/lungsea-85bd6ab4c3.mp3",
+      "text": "Our little reef is breathing."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "lungsea",
+    "created": "2026-12-27",
+    "article": "/games/lungsea",
+    "tags": "Eight Ways Home ocean reef submarine exploration diving ecology breathing tow valve rescue island bioluminescence single player incremental keyboard mouse touch gamepad"
+  },
+  {
     "id": "sapline-express",
     "title": "Sapline Express",
     "genre": "Incremental",

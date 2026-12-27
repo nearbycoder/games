@@ -16,6 +16,8 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 The One More Upgrade series collects original incremental games written in Blood. Search the Blood collection for [One More Upgrade incremental](https://games.nearbycoder.com/?collection=blood&q=One+More+Upgrade+incremental) to find them.
 
+Eight Ways Home is another series of original games written in Blood. Search the Blood collection for [Eight Ways Home](https://games.nearbycoder.com/?collection=blood&q=Eight+Ways+Home) to find them.
+
 [Blanket Fort Arcade](https://blanketfort.online/sites/arcade/) has one shared entry. Search for any of its 18 games by name. On a first visit, choose **Come inside**, pick a nickname, then open **Play → The Arcade**. Returning players with an active profile go straight to the cabinets.
 
 Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview** open the game’s video. The **i** button shows the game’s source and any accompanying blog post. Press **/** to search and **Esc** to dismiss the player. Filters are part of the URL, so you can bookmark a selection. Hearts and optional sound effects are saved in this browser.
@@ -49,3 +51,7 @@ The original media for nearbycoder’s [One More Upgrade games](https://games.ne
 - [Crumb Brigade](https://github.com/nearbycoder/crumb-brigade) ([media license](https://github.com/nearbycoder/crumb-brigade/blob/main/MEDIA.md))
 - [Thunder on a String](https://github.com/nearbycoder/thunder-on-a-string) ([media license](https://github.com/nearbycoder/thunder-on-a-string/blob/main/MEDIA.md))
 - [Museum of Small Apocalypses](https://github.com/nearbycoder/museum-of-small-apocalypses) ([media license](https://github.com/nearbycoder/museum-of-small-apocalypses/blob/main/MEDIA.md))
+
+The original media for nearbycoder’s [Eight Ways Home games](https://games.nearbycoder.com/?collection=blood&q=Eight+Ways+Home) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights permit. The artwork was generated with OpenAI ImageGen. The arcade resized the following covers to 800 × 450 and saved them as WebP.
+
+- [Lungsea](https://github.com/nearbycoder/lungsea) ([media license](https://nearbycoder.github.io/lungsea/credits.txt))
