@@ -216,7 +216,7 @@ function workshop(book){
       <p class="tip">${html(tip)}</p>
       <div class="try">
         <a class="launch" href="${g.play}" aria-label="Play now · ${html(g.title)}">${icon('play')} Play now</a>
-        <button id="pin-pair" aria-pressed="${saved}">${icon(saved?'check':'pin')} ${saved?'Pair pinned':'Pin pair'}</button>
+        <button id="pin-pair" data-pinned="${saved}"${saved?' aria-label="View pins. Both upgrades are pinned."':''}>${icon(saved?'check':'pin')} ${saved?'View pins':'Pin pair'}</button>
       </div>
      </div>`;
     const cycle=(step,sel)=>{
@@ -228,7 +228,11 @@ function workshop(book){
     $('#prior-pair').onclick=()=>cycle(-1,'#prior-pair');
     $('#other-pair').onclick=()=>cycle(1,'#other-pair');
     $('#pin-pair').onclick=()=>{
-      if(saved)return view('pins');
+      if(saved){
+        view('pins');
+        $('#exit-pins').focus({preventScroll:true});
+        return;
+      }
       items.forEach(x=>pins.add(x.key));
       save();draw();
       $('#pin-pair').focus({preventScroll:true});
@@ -266,7 +270,12 @@ function workshop(book){
       ${shared?'<button id="merge">'+icon(every?'check':'pin')+(every?'View your pins':'Pin all '+total)+'</button>':''}
       ${!shared&&total?'<button id="copy">'+icon('link')+' Copy link</button>':''}
       </div><input type="text" id="clipboard" readonly hidden aria-label="Link to your pins">`;
-    $('#exit-pins').onclick=()=>view('all');
+    $('#exit-pins').onclick=()=>{
+      view('all');
+      // Start at the workshop picker without opening the phone's keyboard.
+      const picker=select.getClientRects().length?select:$('#games-list button');
+      picker.focus({preventScroll:true});
+    };
     if($('#copy'))$('#copy').onclick=copyPins;
     if($('#merge'))$('#merge').onclick=()=>{
       state.shared.forEach(k=>pins.add(k));
