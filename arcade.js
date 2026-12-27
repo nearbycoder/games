@@ -206,6 +206,12 @@
     other: game => !pages(game) && game.repo !== "ferravex"
   };
 
+  // Each game in a series starts its tags with the series name.
+  const seriesPages = [
+    { tag: "I Had It rage ", href: "i-had-it/", text: "I Had It. Challenges, trailers and stream kit →" },
+    { tag: "One More Upgrade incremental ", href: "one-more-upgrade/", text: "One More Upgrade. Trailer playlist, 726 upgrades and printable cards →" }
+  ];
+
   function matches(game, words, genre, collection, media) {
     if (onlyFavorites && !favorites.has(game.id)) return false;
     if (genre && game.genre !== genre) return false;
@@ -253,11 +259,14 @@
       });
       row.append(clear);
     }
-    if (matching.length === 8 && matching.every(game => game.tags?.startsWith("I Had It rage "))) {
+    // Point to a series page when its complete set, and nothing else, is showing.
+    for (const { tag, href, text } of seriesPages) {
+      const inSeries = game => game.tags?.startsWith(tag);
+      if (!matching.length || !matching.every(inSeries) || matching.length !== games.filter(inSeries).length) continue;
       const series = document.createElement("a");
       series.className = "series-link";
-      series.href = "i-had-it/";
-      series.textContent = "I Had It. Challenges, trailers and stream kit →";
+      series.href = href;
+      series.textContent = text;
       row.append(series);
     }
   }

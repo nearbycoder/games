@@ -14,7 +14,7 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 [I Had It.](https://games.nearbycoder.com/i-had-it/) brings the eight games together for a game night. Watch the captioned trailers in sequence, choose a challenge or [download the stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip). The [kit guide and credits](i-had-it/) include the OBS controls and links to every source repository.
 
-The One More Upgrade series collects original incremental games written in Blood. Search the Blood collection for [One More Upgrade incremental](https://games.nearbycoder.com/?collection=blood&q=One+More+Upgrade+incremental) to find them.
+[One More Upgrade](https://games.nearbycoder.com/one-more-upgrade/) collects eight original incremental games written in Blood. Play all eight trailers in sequence, search the [guide to 726 named upgrades](https://games.nearbycoder.com/one-more-upgrade/guide/) or [print the workshop cards](https://games.nearbycoder.com/one-more-upgrade/guide/pocket-cards.pdf). The [collection’s README](one-more-upgrade/) covers the controls, credits and source repositories. To find the games on the shelf, search the Blood collection for [One More Upgrade incremental](https://games.nearbycoder.com/?collection=blood&q=One+More+Upgrade+incremental).
 
 Eight Ways Home is another series of original games written in Blood. Search the Blood collection for [Eight Ways Home](https://games.nearbycoder.com/?collection=blood&q=Eight+Ways+Home) to find them.
 
