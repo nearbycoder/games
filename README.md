@@ -12,6 +12,8 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 **Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language. Search that collection for [I Had It rage](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage) to play the series.
 
+[I Had It.](https://games.nearbycoder.com/i-had-it/) brings the eight games together for a game night. Watch the captioned trailers in sequence, choose a challenge or [download the stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip). The [kit guide and credits](i-had-it/) include the OBS controls and links to every source repository.
+
 [Blanket Fort Arcade](https://blanketfort.online/sites/arcade/) has one shared entry. Search for any of its 18 games by name. On a first visit, choose **Come inside**, pick a nickname, then open **Play → The Arcade**. Returning players with an active profile go straight to the cabinets.
 
 Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview** open the game’s video. The **i** button shows the game’s source and any accompanying blog post. Press **/** to search and **Esc** to dismiss the player. Filters are part of the URL, so you can bookmark a selection. Hearts and optional sound effects are saved in this browser.

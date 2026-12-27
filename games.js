@@ -6,7 +6,7 @@ globalThis.arcadeGames = [
     "genre": "Platformer",
     "description": "Jump the pool noodle at school field day. The sixth dad in your caterpillar suit jumps 2.5 seconds later.",
     "play": "https://nearbycoder.github.io/six-dads-in-a-caterpillar/play/",
-    "trailer": "https://nearbycoder.github.io/six-dads-in-a-caterpillar/media/trailer.mp4",
+    "trailer": "https://nearbycoder.github.io/six-dads-in-a-caterpillar/media/trailer-720.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/six-dads-in-a-caterpillar.vtt"
     },
@@ -28,7 +28,7 @@ globalThis.arcadeGames = [
     "genre": "Puzzle",
     "description": "Hit snooze from bed with a five-meter tape measure. You’ve got 20 cm to spare and a mug in the way.",
     "play": "https://nearbycoder.github.io/five-more-meters/play/",
-    "trailer": "https://nearbycoder.github.io/five-more-meters/media/trailer.mp4",
+    "trailer": "https://nearbycoder.github.io/five-more-meters/media/trailer-720.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/five-more-meters.vtt"
     },
@@ -94,7 +94,7 @@ globalThis.arcadeGames = [
     "genre": "Comedy",
     "description": "Fold Bev the giraffe into a human photo booth for four passport shots. The stool moves after every flash.",
     "play": "https://nearbycoder.github.io/both-ears-visible/play/",
-    "trailer": "https://nearbycoder.github.io/both-ears-visible/media/trailer.mp4",
+    "trailer": "https://nearbycoder.github.io/both-ears-visible/media/trailer-720.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/both-ears-visible.vtt"
     },
@@ -138,7 +138,7 @@ globalThis.arcadeGames = [
     "genre": "Puzzle",
     "description": "Make a balloon dog for the last kid in line. It’s Cerberus. All three heads have to share the same air.",
     "play": "https://nearbycoder.github.io/just-a-dog/play/",
-    "trailer": "https://nearbycoder.github.io/just-a-dog/media/trailer.mp4",
+    "trailer": "https://nearbycoder.github.io/just-a-dog/media/trailer-720.mp4",
     "captions": {
       "en": "https://www.nearbycoder.com/captions/just-a-dog.vtt"
     },

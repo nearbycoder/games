@@ -391,6 +391,14 @@ kbd {
 #refinements button:hover { color: var(--pink); }
 #refinements .icon { width: 13px; }
 #refinements span { color: var(--muted); margin-right: 8px; }
+#refinements .series-link {
+  padding: 8px 4px;
+  color: var(--mint);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#refinements .series-link:hover { color: var(--white); }
 
 /* Game boxes */
 .cards {

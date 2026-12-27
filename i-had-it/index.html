@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I Had It. — Eight single-player games for a crowd · Nearby Arcade</title>
+    <meta
+      name="description"
+      content="Get six dads across a finish line. Hit snooze from five meters away. Eight free browser games, narrated trailers and a challenge kit for your next stream."
+    />
+    <link rel="canonical" href="https://games.nearbycoder.com/i-had-it/" />
+    <meta name="theme-color" content="#191821" />
+    <meta property="og:title" content="I Had It." />
+    <meta property="og:site_name" content="Nearby Arcade" />
+    <meta
+      property="og:description"
+      content="Eight single-player games for a crowd. Pick a challenge, play in your browser and let everyone watch you lose it."
+    />
+    <meta property="og:image" content="https://games.nearbycoder.com/i-had-it/share.png" />
+    <meta
+      property="og:image:alt"
+      content="Eight illustrated game covers with a frowning, torn ticket for I Had It."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://games.nearbycoder.com/i-had-it/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="ticket.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="barlow.woff2" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      href="../assets/fonts/space-grotesk.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="show.css" />
+    <script src="lineup.js" defer></script>
+    <script src="show.js" defer></script>
+  </head>
+  <body>
+    <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="go" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M5 2.9C5 2 6 1.6 6.7 2L22 11.2q1 .8 0 1.6L6.7 22C6 22.4 5 22 5 21Z"
+        />
+      </symbol>
+      <symbol id="win" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="shuffle" viewBox="0 0 24 24">
+        <path
+          d="M3 6h3c5 0 6 12 11 12h4m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3.5m4-5C15 7.8 16 6 18 6h3m-3-3 3 3-3 3"
+        />
+      </symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="burst" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="m16 0 3.5 10.4 10.4-4.3-6.1 9.6 8.2 5-10.8.5.5 10.8L16 23.1 10.3 32l.5-10.8L0 20.7l8.2-5-6.1-9.6 10.4 4.3z"
+        />
+      </symbol>
+    </svg>
+    <a href="#lineup" class="skip">Choose a game</a>
+    <div class="sheet">
+      <nav aria-label="Nearby Arcade" class="mast">
+        <a href="../" class="back"
+          ><svg class="flip" aria-hidden="true"><use href="#arrow" /></svg> Nearby Arcade</a
+        >
+        <span class="dash" aria-hidden="true"></span>
+        <a href="#kit" class="kit-jump"
+          >Stream kit <svg aria-hidden="true"><use href="#dl" /></svg
+        ></a>
+      </nav>
+      <header>
+        <div class="brand">
+          <button
+            type="button"
+            id="ticket"
+            class="enhance"
+            aria-label="Ask the grumpy ticket for a secret"
+            aria-expanded="false"
+            aria-controls="clue"
+          >
+            <svg viewBox="0 0 56 56" aria-hidden="true">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M8 0h39l-3 9 8 1-3 18C47 44 38 51 21 53L6 49 9 27 0 26 2 15h8z"
+              />
+              <path
+                class="face"
+                stroke="none"
+                d="M16 15h6l-2 9h-6zm15 0h6l-2 9h-6zM14 35c5-7 15-7 19 0l-4 3q-5-6-12 0z"
+              />
+            </svg>
+          </button>
+          <h1>I Had It<span>.</span></h1>
+        </div>
+        <p class="standfirst">Eight single-player games<br />for a crowd<span>.</span></p>
+        <button type="button" class="enhance playlist" id="all">
+          <svg aria-hidden="true"><use href="#go" /></svg> Watch all trailers <span>6:29</span>
+        </button>
+      </header>
+      <div id="clue" hidden>
+        <svg aria-hidden="true"><use href="#burst" /></svg><span></span>
+        <a target="_blank" rel="noopener" id="hunt"
+          >Visit the website <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <main>
+        <section aria-label="Featured game" class="feature" id="feature" tabindex="-1">
+          <div class="stage">
+            <img
+              id="still"
+              src="../assets/covers/six-dads-in-a-caterpillar.webp"
+              alt="Six dads at a school field day"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+            />
+            <button class="enhance trailer" type="button" id="watch">
+              <span class="disc"
+                ><svg aria-hidden="true"><use href="#go" /></svg
+              ></span>
+              Watch trailer <span class="timer" id="duration">0:43</span>
+            </button>
+            <a
+              href="https://nearbycoder.github.io/six-dads-in-a-caterpillar/media/trailer.mp4"
+              class="trailer fallback"
+              >Watch trailer</a
+            >
+          </div>
+          <div class="headline">
+            <h2 id="name" aria-live="polite">Six Dads in a Caterpillar</h2>
+            <a
+              href="https://nearbycoder.github.io/six-dads-in-a-caterpillar/play/"
+              id="play"
+              class="action"
+              target="_blank"
+              rel="noopener"
+              >Play<span class="long"> game</span> <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </div>
+          <p id="hook">
+            You jump. Five dads copy you, half a second apart. The judge only cares about the last shoe.
+          </p>
+          <div class="challenge enhance">
+            <span class="punch" aria-hidden="true"
+              ><svg><use href="#burst" /></svg
+            ></span>
+            <div>
+              <h3>Stream challenge</h3>
+              <p id="rule"></p>
+            </div>
+            <button type="button" id="won" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#win" /></svg><span id="win-label">Mark clear</span>
+            </button>
+          </div>
+          <nav aria-label="Game links" class="extras enhance">
+            <button id="hint" aria-controls="tip" aria-expanded="false">Get a tip</button>
+            <a id="home">Website</a>
+            <a id="post">Game notes</a>
+            <a id="repo">Source</a>
+          </nav>
+          <p id="tip" hidden></p>
+        </section>
+        <section class="shelf" id="lineup" aria-labelledby="shelf-title">
+          <div class="shelf-head">
+            <h2 id="shelf-title">Pick a game</h2>
+            <button id="draw" type="button" class="enhance">
+              <svg aria-hidden="true"><use href="#shuffle" /></svg> Surprise me
+            </button>
+          </div>
+          <ol>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/six-dads-in-a-caterpillar/play/"
+                class="pick"
+                data-id="six-dads-in-a-caterpillar"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/six-dads-in-a-caterpillar.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">01</span></span
+                >
+                <span class="title">Six Dads in a Caterpillar</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/five-more-meters/play/"
+                class="pick"
+                data-id="five-more-meters"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/five-more-meters.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">02</span></span
+                >
+                <span class="title">Five More Meters</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/a-little-wider/play/"
+                class="pick"
+                data-id="a-little-wider"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/a-little-wider.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">03</span></span
+                >
+                <span class="title">A Little Wider</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/one-last-scuff/play/"
+                class="pick"
+                data-id="one-last-scuff"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/one-last-scuff.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">04</span></span
+                >
+                <span class="title">One Last Scuff</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/both-ears-visible/play/"
+                class="pick"
+                data-id="both-ears-visible"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/both-ears-visible.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">05</span></span
+                >
+                <span class="title">Both Ears Visible</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/dawn-pending/play/"
+                class="pick"
+                data-id="dawn-pending"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/dawn-pending.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">06</span></span
+                >
+                <span class="title">Dawn Pending</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/just-a-dog/play/"
+                class="pick"
+                data-id="just-a-dog"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/just-a-dog.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">07</span></span
+                >
+                <span class="title">Just a Dog</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nearbycoder.github.io/were-not-live-yet/play/"
+                class="pick"
+                data-id="were-not-live-yet"
+              >
+                <span class="crop"
+                  ><img
+                    src="../assets/covers/were-not-live-yet.webp"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    alt=""
+                  /><span class="number" aria-hidden="true">08</span></span
+                >
+                <span class="title">We’re Not Live Yet</span>
+              </a>
+            </li>
+          </ol>
+          <div class="totals enhance">
+            <span id="count" role="status"></span><span aria-hidden="true" class="stamps"></span>
+          </div>
+          <p class="local enhance">
+            Mark your own wins. <span id="save-state">Saved in this browser.</span>
+          </p>
+        </section>
+      </main>
+      <section class="kit" id="kit" aria-labelledby="kit-title">
+        <div class="print" aria-hidden="true">
+          <svg><use href="#burst" /></svg>
+        </div>
+        <div>
+          <h2 id="kit-title">Make a night of it.</h2>
+          <p>
+            Eight intro cards with QR codes, transparent challenge overlays and a manual OBS counter for
+            every fall, pop and spill.
+          </p>
+        </div>
+        <a class="action" id="download" href="stream-kit.zip" download="i-had-it-stream-kit.zip"
+          ><svg aria-hidden="true"><use href="#dl" /></svg> Stream kit <span>ZIP · 12.0 MB</span></a
+        >
+      </section>
+      <footer>
+        <p>
+          Made by <a href="https://www.nearbycoder.com/games/">nearbycoder</a> with
+          <a href="https://blood-lang.org/">Blood</a>.<br />Touch, keyboard, mouse and standard
+          gamepads.
+        </p>
+        <nav aria-label="Credits and sources">
+          <a href="../?collection=blood&amp;q=I+Had+It+rage">All eight on the arcade</a>
+          <a href="https://github.com/nearbycoder/games/tree/main/i-had-it">Credits &amp; code</a>
+        </nav>
+      </footer>
+      <noscript
+        ><p>
+          Choose a cover to launch a game. The games and the interactive trailer player require
+          JavaScript.
+        </p></noscript
+      >
+    </div>
+    <dialog id="theater" aria-labelledby="now">
+      <div class="theater-head">
+        <span id="position" class="number"></span>
+        <h2 id="now" aria-live="polite"></h2>
+        <button type="button" id="close" aria-label="Close trailer">
+          <svg aria-hidden="true"><use href="#x" /></svg>
+        </button>
+      </div>
+      <video controls playsinline preload="none" crossorigin="anonymous"></video>
+      <p id="message" role="status" hidden></p>
+      <div class="rail-foot">
+        <div class="film-links"><a id="original">Full MP4</a><a id="captions">English CC</a></div>
+        <div class="steps">
+          <button id="previous" type="button" aria-label="Previous trailer">
+            <svg aria-hidden="true" class="flip"><use href="#arrow" /></svg>
+          </button>
+          <button id="next" type="button" aria-label="Next trailer">
+            <span id="next-label">Next</span> <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+          <a id="movie-play" target="_blank" rel="noopener" class="action"
+            >Play <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

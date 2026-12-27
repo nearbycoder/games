@@ -253,6 +253,13 @@
       });
       row.append(clear);
     }
+    if (matching.length === 8 && matching.every(game => game.tags?.startsWith("I Had It rage "))) {
+      const series = document.createElement("a");
+      series.className = "series-link";
+      series.href = "i-had-it/";
+      series.textContent = "I Had It. Challenges, trailers and stream kit →";
+      row.append(series);
+    }
   }
 
   function render() {
