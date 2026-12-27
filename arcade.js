@@ -209,7 +209,8 @@
   // Each game in a series starts its tags with the series name.
   const seriesPages = [
     { tag: "I Had It rage ", href: "i-had-it/", text: "I Had It. Challenges, trailers and stream kit →" },
-    { tag: "One More Upgrade incremental ", href: "one-more-upgrade/", text: "One More Upgrade. Trailer playlist, 726 upgrades and printable cards →" }
+    { tag: "One More Upgrade incremental ", href: "one-more-upgrade/", text: "One More Upgrade. Trailer playlist, 726 upgrades and printable cards →" },
+    { tag: "Eight Ways Home ", href: "eight-ways-home/", text: "Eight Ways Home. Explore the map, collect stamps and watch the films →" }
   ];
 
   function matches(game, words, genre, collection, media) {
