@@ -45,6 +45,9 @@ const runtime = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2
 assert.ok(html.includes(">" + runtime + "<"));
 for (const file of [
   "stream-kit.zip",
+  "host-sheet.pdf",
+  "fira-OFL.txt",
+  "dejavu-LICENSE.txt",
   "ticket.svg",
   "barlow.woff2",
   "barlow-OFL.txt",
@@ -55,8 +58,10 @@ for (const file of [
 ]) {
   const bytes = await readFile(new URL(file, dir));
   assert.ok(bytes.length > 100);
-  if (file.endsWith(".zip")) {
-    assert.equal(bytes.subarray(0, 2).toString(), "PK");
+  if (file.endsWith(".zip") || file.endsWith(".pdf")) {
+    const magic = file.endsWith(".pdf") ? "%PDF-" : "PK";
+    assert.equal(bytes.subarray(0, magic.length).toString(), magic);
+    assert.ok(html.includes('href="' + file + '" download="i-had-it-' + file + '"'));
     assert.ok(html.includes((bytes.length / 1e6).toFixed(1) + " MB"));
   }
   if (file === "share.png") {
@@ -64,4 +69,4 @@ for (const file of [
     assert.equal(bytes.readUInt32BE(20), 630);
   }
 }
-console.log("Checked " + lineup.length + " games, " + runtime + " of film and the stream kit.");
+console.log("Checked " + lineup.length + " games, " + runtime + " of film, the stream kit and host sheet.");

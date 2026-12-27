@@ -1,6 +1,6 @@
 # I Had It.
 
-[Play the series](https://games.nearbycoder.com/i-had-it/) · [Stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip) · [Nearby Arcade](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage)
+[Play the series](https://games.nearbycoder.com/i-had-it/) · [Stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip) · [Host sheet](https://games.nearbycoder.com/i-had-it/host-sheet.pdf) · [Nearby Arcade](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage)
 
 Eight single-player games for a crowd. Each is free to play in a browser. Pick a cover, read the challenge aloud and give the audience one thing to watch. The first dad can clear the finish line while the last one is still mid-jump.
 
@@ -32,6 +32,18 @@ Download and extract [stream-kit.zip](stream-kit.zip). The folder includes a bro
 
 In OBS, add **Counter.html** as a local browser source at 1120 × 188. Choose **Interact** in the source menu. Press **1** through **8** for a game, **+** to count a mishap, **−** to undo one and **W** to mark a win. The counter is manual and independent of the page checklist. The included README covers mouse controls, placement and resets.
 
+## Host sheet
+
+The [two-page PDF](host-sheet.pdf) is a separate download. Open a cover to play, click the time below it to watch the trailer or scan the QR code on paper. Each row has a challenge, a line to read to the audience and a keyboard guide. Fill in the count and check the box when you win. Save a copy to keep the scores. The form works offline and keeps its own counts.
+
+To rebuild the sheet, use Python with ReportLab, Pillow and pypdf. You also need Node.js, the `qrencode` command and the five TrueType faces listed in [the generator](../scripts/host-sheet.py). From the repository root, run the following command with the folder containing your fonts.
+
+```sh
+python3 scripts/host-sheet.py --fonts /path/to/fonts --output host-sheet.pdf
+```
+
+This reads the eight bundled WebP covers. For the print edition, use `--covers /path/to/originals` with each game's original `media/cover.jpg` saved as `<game-id>.jpg`. Titles, colors, challenge text, destinations, timings and order come from [lineup.js](lineup.js). The prompt and keyboard copy live in the generator. It checks the form and links before writing the PDF. When replacing the published file, update its size in [index.html](index.html) and run the check below.
+
 ## Source and credits
 
 This folder runs as a static page inside Nearby Arcade. Open [index.html](index.html) from a checkout that includes the arcade’s fonts and covers. The lineup, deep links, media URLs, challenges and hints live in [lineup.js](lineup.js). The page requests videos only after a visitor starts playback. If the web edition fails before the first frame or the server returns no movie metadata within 8.5 seconds, the player tries the original once. All eight original games were built with [Blood](https://blood-lang.org/) and WebAssembly. Each repository includes its own build and test instructions.
@@ -40,4 +52,4 @@ From the repository root, run `node scripts/check-i-had-it.mjs` to check the ord
 
 The page and stream kit code are available under the [MIT License](LICENSE.txt). Original media and writing by nearbycoder are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent of the rights held. The game illustrations include work made with OpenAI ImageGen. Music, effects and performances include original recordings generated with OpenAI Sound. The share card combines resized covers. The stream cards reframe the artwork with new layouts, challenges and QR codes. Credit each game by name and nearbycoder, include its source and license, and identify your changes. Individual credits above document third-party components and exceptions.
 
-[Barlow Condensed Bold](barlow-OFL.txt) and [Space Grotesk](../assets/fonts/space-grotesk-OFL.txt) are used under the SIL Open Font License.
+[Barlow Condensed Bold](barlow-OFL.txt) and [Space Grotesk](../assets/fonts/space-grotesk-OFL.txt) are used under the SIL Open Font License. The host sheet includes subsets of [Fira Sans and Fira Sans Condensed](fira-OFL.txt) and [DejaVu Sans Mono](dejavu-LICENSE.txt).

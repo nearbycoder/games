@@ -669,22 +669,41 @@ footer {
   height: 52px;
   transform: rotate(14deg);
 }
-#download {
+.downloads {
   margin-left: auto;
+  display: grid;
+  gap: 9px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.downloads .action {
+  min-height: 46px;
   font-size: 16px;
   color: var(--paper);
   background: var(--dark);
   box-shadow: none;
 }
-#download:hover {
+.downloads .action:hover {
   background: #393842;
 }
-#download span {
+.downloads span {
+  margin-left: auto;
   font: var(--small);
   font-size: 12px;
   color: var(--ink);
 }
-#download:focus-visible {
+#host-sheet {
+  background: var(--paper);
+  color: var(--dark);
+  border: 1px solid currentColor;
+}
+#host-sheet span {
+  color: inherit;
+}
+#host-sheet:hover {
+  background: #e8e4da;
+}
+.downloads .action:focus-visible {
   outline-color: #4124ca;
 }
 footer {
@@ -832,8 +851,10 @@ dialog video {
     align-items: flex-start;
     flex-direction: column;
   }
-  #download {
+  .downloads {
     margin-left: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
   footer {
     flex-wrap: wrap;
@@ -956,6 +977,9 @@ dialog video {
   }
   .kit p {
     font-size: 14px;
+  }
+  .downloads {
+    grid-template-columns: 1fr;
   }
   .rail-foot {
     flex-direction: column-reverse;
