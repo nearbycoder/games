@@ -8,10 +8,15 @@ globalThis.arcadeGames = [
     "play": "https://nearbycoder.github.io/while-youre-up-there/play/",
     "doorFocus": 0.765,
     "apk": "https://github.com/nearbycoder/while-youre-up-there/releases/download/v1.0.1/while-youre-up-there-1.0.1-android.apk",
-    "trailer": "https://nearbycoder.github.io/while-youre-up-there/media/trailer.mp4",
+    "trailer": "https://media.nerb.dev/videos/games/while-youre-up-there-trailer.mp4",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/while-youre-up-there-7bd99e8a79.mp3",
+      "text": "Hey, while you're up there, can you check the gutters?"
+    },
     "demo": false,
     "repo": "while-youre-up-there",
     "created": "2026-12-28",
+    "article": "/games/while-youre-up-there",
     "tags": "climbing physics rage ladder mountain dad Doug lightbulb balance 3D Unity keyboard mouse trackpad touch gamepad"
   },
   {
@@ -21,11 +26,20 @@ globalThis.arcadeGames = [
     "description": "Poke Gary, a very nervous heart, until the universe fills with cartoon blood. Pop the leeches eating your profits. Squeamish? Try Ketchup Mode.",
     "play": "https://nearbycoder.github.io/hemogoblin/play/",
     "doorFocus": 0.743,
-    "preview": "assets/previews/hemogoblin.mp4",
+    "preview": "https://media.nerb.dev/videos/games/hemogoblin-play.mp4",
+    "captions": {
+      "en": "assets/captions/hemogoblin.en.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/hemogoblin-d0ebcaa631.mp3",
+      "text": "Hi. I'm Gary. Please don't click me."
+    },
     "blood": true,
     "demo": false,
     "repo": "hemogoblin",
     "created": "2026-12-28",
+    "article": "/games/hemogoblin",
     "tags": "clicker idle Gary goblin heart cartoon gore blood ketchup mode drops leeches marrow trophies businesses upgrades offline PWA mouse touch"
   },
   {
@@ -35,11 +49,20 @@ globalThis.arcadeGames = [
     "description": "Ten asteroids are headed for Earth. The President’s called you off the oil rig to drill them to pieces. Spend the ore on a better drill and some soup.",
     "play": "https://nearbycoder.github.io/tenfall/play/",
     "doorFocus": 0.77,
-    "preview": "assets/previews/tenfall.mp4",
+    "preview": "https://media.nerb.dev/videos/games/tenfall-play.mp4",
+    "captions": {
+      "en": "assets/captions/tenfall.en.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/tenfall-c9e7cc4076.mp3",
+      "text": "Now, my scientists made a model. This meatball is the asteroid. This olive is the Earth."
+    },
     "blood": true,
     "demo": false,
     "repo": "tenfall",
     "created": "2026-12-28",
+    "article": "/games/tenfall",
     "tags": "space 3D open world asteroid mining oil rig White House drilling destruction gravity rocket space station ore soup upgrades keyboard mouse touch gamepad"
   },
   {
@@ -55,6 +78,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/clot.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think merge fruit jar matching stacking cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -70,6 +94,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/sort.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think test tubes water sort colors layers pour laboratory cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -261,6 +286,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/types.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think colors matching pop groups combos cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -276,6 +302,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/cluster.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think bubble shooter match three aim colors cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -291,6 +318,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/pour.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think draw lines flow pour bag vial gravity cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -306,6 +334,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/snip.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think cut rope threads swing timing heart cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -321,6 +350,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/chain.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think explosions pop cells timing burst cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -336,6 +366,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/swell.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games think grow fill dish germs timing cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -747,6 +778,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/flutter.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap flap flying sidescroller bones dodge cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -762,6 +794,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/flatline.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap runner jump pulse ECG spikes rhythm cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -777,6 +810,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/marrow.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap tower stack timing bone balance cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -792,6 +826,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/needle.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap throw spinning pins timing aim cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -807,6 +842,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/heartbeat.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap heartbeat rhythm timing music pulse ECG cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -822,6 +858,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/orbit.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap swing gravity timing slingshot cells cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -837,6 +874,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/drain.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap drain whirlpool dodge lanes bones cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -852,6 +890,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/leap.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap jump charge precision bones platforms cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -867,6 +906,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/artery.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap grapple swing rope valves rising flood cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -882,6 +922,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/skeleton.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games one tap bones skulls tower stack balance dropping cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1314,6 +1355,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/splatter.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim slingshot destruction tower fling vials bones cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1329,6 +1371,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/burst.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim bounce pegs ricochet pachinko aim cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1344,6 +1387,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/swish.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim basketball hoops flick aim cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1359,6 +1403,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/putt.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim mini golf putting holes bounce cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1374,6 +1419,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/pins.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim bowling strike lane spare bones cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1389,6 +1435,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/scalpel.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim slice cut swipe reflexes viruses cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1404,6 +1451,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/antibody.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim shooter defend germs heart survival cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1419,6 +1467,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/mosquito.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim swat bugs insects reflexes tapping cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1434,6 +1483,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/claw.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim crane machine grab organs prizes cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1449,6 +1499,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/juggle.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games aim juggling bounce hearts keep up cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1827,6 +1878,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/goblet.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer cup catch slosh balance drops cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1842,6 +1894,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/leech.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer snake collect grow tail cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1857,6 +1910,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/platelet.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer vertical jumper platforms rising bounce cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1872,6 +1926,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/plaque.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer brick breaker blocks paddle bounce artery cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1887,6 +1942,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/ventricle.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer pinball bumpers flippers heart cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1902,6 +1958,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/phage.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer eat grow microbe survival cells cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1917,6 +1974,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/viral.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer shooter waves viruses space invaders cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1932,6 +1990,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/faceoff.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer air hockey paddle puck rink goals cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1947,6 +2006,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/stretcher.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer rescue bounce catch hearts hospital ambulance cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1962,6 +2022,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/tilt.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer marble maze labyrinth balance holes cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1977,6 +2038,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/airlift.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer helicopter flight landing delivery hospital cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -1992,6 +2054,7 @@ globalThis.arcadeGames = [
     "repo": "blood-web-games",
     "source": "pkg/arcade/ambulance.blood",
     "created": "2026-12-28",
+    "article": "/games/blood-web-games",
     "tags": "Blood Web Games steer driving car hills fuel stunts cartoon blood liquid physics keyboard mouse touch"
   },
   {
@@ -2002,6 +2065,7 @@ globalThis.arcadeGames = [
     "play": "https://joshcartoon.com/",
     "repo": "joshcartoon",
     "created": "2026-12-22",
+    "article": "/projects/josh-cartoon",
     "tags": "animation parody satire Flash kitchen Hank hamster voice acting 2026"
   },
   {

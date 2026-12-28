@@ -55,7 +55,16 @@ for (const game of games) {
   } else if (game.trailer || game.preview) {
     checkURL(game.trailer || game.preview, "video", game.id);
   }
-  for (const url of Object.values(game.captions || {})) checkURL(url, "captions", game.id);
+  for (const [language, url] of Object.entries(game.captions || {})) {
+    if (url.startsWith("assets/")) {
+      assert.equal(url, `assets/captions/${game.id}.${language}.vtt`);
+      const track = await readFile(new URL("../" + url, import.meta.url), "utf8");
+      assert.match(track, /^WEBVTT\b[\s\S]*-->/, game.id + " needs WebVTT captions with cues");
+      checkURL("https://games.nearbycoder.com/" + url, "captions", game.id);
+    } else {
+      checkURL(url, "captions", game.id);
+    }
+  }
   if (game.sound) {
     assert.ok(game.sound.text?.trim(), game.id + " needs a transcript for its sound");
     checkURL(game.sound.src, "sound", game.id);

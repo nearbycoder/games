@@ -9,8 +9,9 @@ const NOBODY = 65535;
 const HUES = { Incremental: "#5bf4cf", Puzzle: "#b98aff", Simulation: "#5fd8ff", Arcade: "#ff6fba", Action: "#ff8060", Platformer: "#7df07a", Adventure: "#ffc05e", Racing: "#ff6b76", Sports: "#8dffa6", Strategy: "#86a8ff", Horror: "#ff5a70", Mystery: "#ffcf87", Comedy: "#ffe55e" };
 const hue = genre => HUES[genre] ?? "#ff6296";
 const fullTitle = g => g.subtitle ? g.title + ": " + g.subtitle : g.title;
-// Local clips in the catalog are relative to the arcade homepage.
-const film = g => g.trailer || (g.preview?.startsWith("assets/") ? "../" + g.preview : g.preview);
+// Local clips and captions in the catalog are relative to the arcade homepage.
+const asset = src => src?.startsWith("assets/") ? "../" + src : src;
+const film = g => g.trailer || asset(g.preview);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const coarse = matchMedia("(pointer: coarse)").matches;
 const canvas = $("#view"), hud = $("#hud"), gate = $("#gate"), map = $("#map"), theatre = $("#theatre"), card = $("#card");
@@ -281,10 +282,10 @@ function showGame(i, playing) {
     video.poster = "../assets/covers/" + g.id + ".webp";
     $("a", sorry).href = film(g);
     if (g.captions) {
-      video.crossOrigin = "anonymous";
+      if (Object.values(g.captions).some(src => src.startsWith("https://"))) video.crossOrigin = "anonymous";
       for (const [language, src] of Object.entries(g.captions)) {
         const track = document.createElement("track");
-        Object.assign(track, { kind: "captions", srclang: language, label: language === "pt-BR" ? "Português (Brasil)" : "English", src });
+        Object.assign(track, { kind: "captions", srclang: language, label: language === "pt-BR" ? "Português (Brasil)" : "English", src: asset(src) });
         video.append(track);
         if (language === g.defaultCaptions) video.onplaying = () => {
           video.onplaying = null;

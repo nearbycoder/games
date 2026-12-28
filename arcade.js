@@ -211,7 +211,7 @@
 
   // Each game in a series starts its tags with the series name.
   const seriesPages = [
-    { tag: "Blood Web Games ", href: "https://nearbycoder.github.io/blood-web-games/", text: "Blood Web Games. Physics puzzles and arcade games with cartoon blood →" },
+    { tag: "Blood Web Games ", href: "https://www.nearbycoder.com/games/blood-web-games/#project-demos-heading", text: "Blood Web Games. Watch 18 games in 35 seconds (cartoon blood) →" },
     { tag: "I Had It rage ", href: "i-had-it/", text: "I Had It. Challenges, trailers and stream kit →" },
     { tag: "One More Upgrade incremental ", href: "one-more-upgrade/", text: "One More Upgrade. Trailer playlist, 726 upgrades and printable cards →" },
     { tag: "Eight Ways Home ", href: "eight-ways-home/", text: "Eight Ways Home. Explore the map, collect stamps and watch the films →" }
@@ -406,7 +406,8 @@
     video.poster = art(game);
     $("a", error).href = source;
     if (game.captions) {
-      video.crossOrigin = "anonymous";
+      // Only remote tracks need CORS. A local track can caption a CDN video without it.
+      if (Object.values(game.captions).some(src => src.startsWith("https://"))) video.crossOrigin = "anonymous";
       for (const [language, src] of Object.entries(game.captions)) {
         const track = document.createElement("track");
         track.kind = "captions";
