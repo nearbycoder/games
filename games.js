@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "one-small-notch",
+    "title": "One Small Notch",
+    "genre": "Incremental",
+    "description": "The water stopped coming ninety years ago. You’ve got a spring, a spade and a dam. Cut one small notch, stand back and apologise to the goat.",
+    "play": "https://nearbycoder.github.io/one-small-notch/play/",
+    "trailer": "https://nearbycoder.github.io/one-small-notch/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/one-small-notch.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/one-small-notch-4f9fc9381e.mp3",
+      "text": "Take your time. I've nowhere to be."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "one-small-notch",
+    "created": "2026-12-28",
+    "article": "/games/one-small-notch",
+    "tags": "Idle Hands incremental idle water physics simulation erosion flood dam spade digging clay terraces valley desert lighthouse wheels gates buckets goat Tamsin Oke Hob Torrent Patience oaths chain reaction irrigation gardens upgrades 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "mind-the-varnish",
     "title": "Mind the Varnish",
     "genre": "Incremental",
