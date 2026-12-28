@@ -4,7 +4,32 @@ import { Host } from "./host.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const games = globalThis.arcadeGames;
+const slides = globalThis.arcadeSlides;
 const index = new Map(games.map((g, i) => [g.id, i]));
+// The portal stays on the collection unless a search or bookmark explicitly
+// picked a game. The automatic slideshow never changes where Play takes you.
+const selected = new Map();
+const target = i => selected.get(i) ?? games[i];
+function visit(id) {
+  const entry = slides.parents.get(id);
+  const i = index.get(entry?.id ?? id);
+  if (i === undefined) return false;
+  if (entry) selected.set(i, entry.slides.find(g => g.id === id));
+  else selected.delete(i);
+  if (games[i].slides) setSlides(i);
+  wasm.world_visit(at, i);
+  return true;
+}
+function setSlides(i) {
+  const g = games[i];
+  const ids = media.slides?.[g.id];
+  if (ids?.length === g.slides.length && ids.every((id, n) => id === g.slides[n].id)) {
+    wasm.world_slides?.(at, i, ids.length, Math.max(0, g.slides.indexOf(target(i))));
+  }
+}
+function onScreen(i) {
+  return games[i].slides?.[wasm.world_slide?.(at, i)] ?? target(i);
+}
 const NOBODY = 65535;
 const HUES = { Incremental: "#5bf4cf", Puzzle: "#b98aff", Simulation: "#5fd8ff", Arcade: "#ff6fba", Action: "#ff8060", Platformer: "#7df07a", Adventure: "#ffc05e", Racing: "#ff6b76", Sports: "#8dffa6", Strategy: "#86a8ff", Horror: "#ff5a70", Mystery: "#ffcf87", Comedy: "#ffe55e" };
 const hue = genre => HUES[genre] ?? "#ff6296";
@@ -119,6 +144,7 @@ async function open() {
     const t = tile.get(g.id) ?? -1;
     const flags = (sheets.has(g.id) ? 1 : 0) | (loops.has(g.id) ? 2 : 0) | (film(g) ? 4 : 0);
     wasm.world_game(at, i, genres.indexOf(g.genre), t, flags, ...(t < 0 ? [.4, .3, .6] : glow(t)), g.doorFocus ?? .5);
+    if (g.slides) setSlides(i);
   });
   host.texture(1, 0, 0, atlas);
   atlas.close();
@@ -158,7 +184,7 @@ addEventListener("keydown", e => {
   else if (key === "n") toggleSound();
   else if (key === "e" || ((key === "enter" || key === " ") && e.target === canvas)) { e.preventDefault(); act(s, true); }
   else if (key === "f" && s.near !== NOBODY) leave(s.near);
-  else if (key === "g" && s.near !== NOBODY) showGame(s.near, false);
+  else if (key === "g" && s.near !== NOBODY) browse(s.near);
 });
 addEventListener("keyup", e => keys.delete(e.code));
 addEventListener("blur", () => keys.clear());
@@ -219,25 +245,30 @@ function gamepad() {
   const dead = v => Math.abs(v) < .16 ? 0 : v, [x, y, u, v] = p.axes.map(dead);
   const edge = (name, down) => { const hit = down && !pad[name]; pad[name] = down; return hit; };
   const a = edge("a", p.buttons[0]?.pressed), b = edge("b", p.buttons[1]?.pressed), m = edge("y", p.buttons[3]?.pressed);
+  const prev = edge("left", p.buttons[14]?.pressed), next = edge("right", p.buttons[15]?.pressed);
   if (!walking) { if (a && !$("#enter").disabled) enter(); }
-  else if (dialogOpen()) { if (b) (map.open ? map : theatre).close(); }
+  else if (dialogOpen()) {
+    if (b) (map.open ? map : theatre).close();
+    else if (theatre.open && theatre.classList.contains("with-slides")) {
+      if (prev || next) pick.step(next ? 1 : -1);
+      else if (a) $("#theatre-play").click();
+    }
+  }
   else { if (a) act(read(), true); if (m) showMap(); }
   return [x, -y, u, v, Math.max(p.buttons[7]?.value ?? 0, p.buttons[10]?.pressed ? 1 : 0)];
 }
 
 // ---- Doing things ----
 function act(s, keyed) {
-  if (s.aim === 1) showGame(s.aimed, true);
-  else if (s.aim === 2) showGame(s.aimed, false);
+  if (s.aim === 1 || s.aim === 2) showGame(s.aimed, s.aim === 1, onScreen(s.aimed));
   else if (s.aim === 3) leave(s.aimed);
   else if (s.aim === 4) location.href = "../";
   else if (keyed && s.near !== NOBODY) showGame(s.near, Boolean(film(games[s.near])));
 }
-function leave(i) {
+function leave(i, g = target(i)) {
   if (leaving) return;
   leaving = true;
   freeMouse();
-  const g = games[i];
   // Come back to the door, not into the portal.
   wasm.world_visit(at, i);
   remember(read());
@@ -257,16 +288,22 @@ addEventListener("pagehide", () => { if (wasm && walking && !leaving) remember(r
 
 // ---- Trailer and details ----
 const video = $("video", theatre), gallery = $(".gallery", theatre), sorry = $(".sorry", theatre);
-let shown = null;
-function showGame(i, playing) {
-  const g = shown = games[i], name = g.trailer ? "Trailer" : "Preview";
+const pick = slides.picker(theatre, $(".notes", theatre), $(".screen", theatre), g => showGame(index.get(slides.parent(g).id), false, g));
+function browse(i) {
+  showGame(i, false, selected.get(i) ?? onScreen(i));
+}
+function showGame(i, playing, g = target(i)) {
+  if (theatre.open) stop();
+  pick.show(g);
+  const name = g.trailer ? "Trailer" : "Preview";
   freeMouse();
   quiet(true);
   theatre.style.setProperty("--hue", hue(g.genre));
   $(".notes p", theatre).textContent = g.description;
   const go = $("#theatre-play");
   go.href = g.play;
-  go.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); theatre.close(); leave(i); };
+  go.setAttribute("aria-label", "Play " + g.title);
+  go.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); theatre.close(); leave(i, g); };
   const notes = $("#theatre-notes");
   notes.hidden = !g.article;
   if (g.article) notes.href = "https://www.nearbycoder.com" + g.article + "/";
@@ -298,10 +335,10 @@ function showGame(i, playing) {
   };
   if (playing && film(g)) start();
   else {
-    $("#theatre-title").textContent = fullTitle(g);
+    $("#theatre-title").textContent = fullTitle(games[i]);
     again.hidden = !film(g);
     gallery.hidden = false;
-    const have = media.sheets.includes(g.id);
+    const have = !games[i].slides && media.sheets.includes(g.id);
     gallery.replaceChildren(...Array.from({ length: have ? 6 : 1 }, (_, n) => {
       const tile = document.createElement("i");
       tile.style.backgroundImage = `url("${have ? "media/sheets/" + g.id : "../assets/covers/" + g.id}.webp")`;
@@ -323,7 +360,7 @@ function stop() {
   video.hidden = sorry.hidden = true;
 }
 video.addEventListener("error", () => { if (video.hasAttribute("src")) { video.hidden = true; sorry.hidden = false; } });
-theatre.addEventListener("close", () => { stop(); shown = null; quiet(false); back(); });
+theatre.addEventListener("close", () => { stop(); quiet(false); back(); });
 map.addEventListener("close", () => back());
 function back() { if (walking && !leaving) { canvas.focus({ preventScroll: true }); capture(); } }
 for (const d of [map, theatre]) {
@@ -365,7 +402,7 @@ function drawMap() {
   parts.push(`<path transform="translate(${n(s.x)} ${n(s.z)}) rotate(${n(s.yaw * 180 / Math.PI)})" d="M0 -7L5 6L0 3L-5 6Z" fill="#ffda53" stroke="#060517" stroke-width="1"/>`);
   svg.innerHTML = parts.join("");
 }
-const plainText = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+const plainText = slides.normalize;
 const haystack = games.map(g => plainText([g.title, g.subtitle, g.genre, g.tags, g.description, g.id].join(" ")));
 function find() {
   const words = plainText($("#find").value).split(" ").filter(Boolean), list = $("#found");
@@ -376,13 +413,15 @@ function find() {
     b.onclick = () => { picked = picked === g ? null : g; find(); drawMap(); $(`#halls button:nth-child(${genres.slice().sort().indexOf(g) + 1})`).focus(); };
     return b;
   }));
-  const hits = games.map((g, i) => [g, i]).filter(([g, i]) => (!picked || g.genre === picked) && words.every(w => haystack[i].includes(w)));
-  list.replaceChildren(...hits.map(([g, i]) => {
+  const hits = games.map((g, i) => (!picked || g.genre === picked) && slides.match(g, words, haystack[i])).filter(Boolean);
+  list.replaceChildren(...hits.map(g => {
     const li = document.createElement("li"), b = document.createElement("button"), img = new Image(), name = document.createElement("span"), kind = document.createElement("small");
     b.type = "button"; img.loading = "lazy"; img.alt = ""; img.src = "../assets/covers/" + g.id + ".webp";
-    name.textContent = fullTitle(g); kind.textContent = g.genre;
+    const entry = slides.parent(g);
+    name.textContent = g === entry ? fullTitle(g) : entry.title + " · " + g.title;
+    kind.textContent = entry.slides ? entry.slides.length + " games" : g.genre;
     b.append(img, name, kind); li.append(b);
-    b.onclick = () => go(() => wasm.world_visit(at, i));
+    b.onclick = () => go(() => visit(g.id));
     return li;
   }));
   if (!hits.length) { const li = document.createElement("li"); li.textContent = "No game by that name."; list.append(li); }
@@ -395,7 +434,7 @@ $("#plan").addEventListener("click", e => {
 function go(move) { move(); blip("door"); map.close(); }
 $("#map-key").addEventListener("click", showMap);
 $("#watch").addEventListener("click", () => { const n = read().near; if (n !== NOBODY) showGame(n, true); });
-$("#more").addEventListener("click", () => { const n = read().near; if (n !== NOBODY) showGame(n, false); });
+$("#more").addEventListener("click", () => { const n = read().near; if (n !== NOBODY) browse(n); });
 $("#play").addEventListener("click", e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
@@ -507,12 +546,12 @@ function tell(s) {
     $("#where").textContent = genre ?? "The Atrium";
     hud.style.setProperty("--hue", genre ? hue(genre) : "#ff8fd8");
   }
-  const key = s.near + "/" + s.room + "/" + s.aim;
+  const key = s.near + "/" + s.room + "/" + s.aim + "/" + selected.get(s.near)?.id;
   if (key === seen.key) return;
   seen.key = key;
   card.hidden = s.near === NOBODY && s.aim !== 4;
   if (card.hidden) return;
-  const g = games[s.near], out = s.near === NOBODY;
+  const g = target(s.near), out = s.near === NOBODY;
   $(".acts", card).hidden = $(".genre", card).hidden = out;
   if (out) {
     $("h2", card).textContent = "Back to the website";
@@ -520,13 +559,16 @@ function tell(s) {
     $(".tip", card).textContent = coarse ? "Tap the door to leave." : "Press E or click to leave.";
     return;
   }
-  $("h2", card).textContent = fullTitle(g);
-  $(".genre", card).textContent = g.genre;
+  const entry = games[s.near];
+  $("h2", card).textContent = g === entry ? fullTitle(g) : entry.title + " · " + g.title;
+  $(".genre", card).textContent = entry.slides ? entry.slides.length + " games" : g.genre;
+  $("#more span").textContent = entry.slides ? "Slides" : "About";
   $(".about p", card).textContent = g.description;
   $("#play").href = g.play;
   $("#watch").hidden = !film(g);
   $("#watch span").textContent = g.trailer ? "Trailer" : "Preview";
   $(".tip", card).textContent = s.room === NOBODY ? "Step up to the door to go inside." : "Walk into the portal to play.";
+  if (entry.slides) $(".tip", card).textContent = coarse ? "Tap a slide to pick a game." : "Click a slide to pick a game.";
   if (!coarse) $(".tip", card).textContent += " Esc frees the mouse.";
 }
 
@@ -561,17 +603,18 @@ canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); location.
 
 try {
   await open();
-  const want = new URLSearchParams(location.search), g = index.get(want.get("game")), hall = genres.findIndex(g => g.toLowerCase() === want.get("hall")?.toLowerCase());
-  if (g !== undefined) wasm.world_visit(at, g);
-  else if (hall >= 0) wasm.world_visit_hall(at, hall);
-  else recall();
+  const want = new URLSearchParams(location.search), hall = genres.findIndex(g => g.toLowerCase() === want.get("hall")?.toLowerCase());
+  if (!visit(want.get("game"))) {
+    if (hall >= 0) wasm.world_visit_hall(at, hall);
+    else recall();
+  }
   if (coarse) quality = .45;
-  $("#pitch").textContent = `Every hall is a genre. Every door is a game. There are ${games.length} of them.`;
+  $("#pitch").textContent = `${genres.length} halls. ${games.length} doors. Pick one and play.`;
   const b = $("#enter");
   b.disabled = false;
   b.textContent = "Step inside";
   b.addEventListener("click", enter);
   b.focus({ preventScroll: true });
-  globalThis.arcadeWorld = { read, visit: id => wasm.world_visit(at, index.get(id)), stand: (x, z, yaw, hall = NOBODY) => wasm.world_restore(at, x, z, yaw, hall), pace: () => ({ slow, scale, quality }), hall: (k, what) => wasm.world_hall(at, k, what), games: games.length };
+  globalThis.arcadeWorld = { read, visit, stand: (x, z, yaw, hall = NOBODY) => wasm.world_restore(at, x, z, yaw, hall), pace: () => ({ slow, scale, quality }), hall: (k, what) => wasm.world_hall(at, k, what), games: games.length };
   requestAnimationFrame(frame);
 } catch (why) { sorryPage(why); }

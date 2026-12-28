@@ -1,0 +1,65 @@
+/* One strip in either player, with a direct jump to any title. */
+.slide-picker {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 44px;
+  align-items: center;
+  gap: 10px;
+}
+.viewer-body .slide-picker { margin-bottom: 14px; }
+.slide-picker button, .slide-picker select {
+  height: 44px;
+  background: #29244b;
+  border: 1px solid #59518c;
+  border-radius: 5px;
+  color: var(--white);
+  cursor: pointer;
+}
+.slide-picker button { display: grid; place-items: center; }
+.slide-picker svg { width: 20px; fill: currentColor; }
+.slide-picker button:last-child svg { transform: scaleX(-1); }
+.slide-picker select { width: 100%; min-width: 0; font: 700 1rem/1.2 Space, sans-serif; padding: 0 10px; }
+.slide-picker :is(button, select):hover { border-color: var(--mint); color: var(--mint); }
+.slide-picker select:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.slide-picker span { color: var(--gold); font-size: .9rem; font-weight: 700; text-align: center; min-width: 5.4em; }
+@media (max-width: 480px), (max-height: 530px) {
+  .slide-picker { gap: 6px; }
+  .slide-picker select { padding: 0 4px; }
+  .slide-picker span { min-width: 0; font-size: .8rem; }
+}
+@media (max-width: 390px), (min-width: 560px) and (max-height: 640px) {
+  .slide-picker { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .slide-picker span { display: none; }
+}
+@media (max-width: 355px) {
+  .with-slides .notes { padding: 12px; gap: 10px; }
+  .with-slides .bar h2 { font-size: 1.55rem; }
+  .with-slides .viewer-body { padding-inline: 12px; }
+}
+
+/* Leave room under the picture for the picker and the Play button. */
+@media (min-width: 560px) and (min-height: 641px) {
+  dialog.with-slides {
+    width: min(92vw, 940px, calc((100dvh - 304px) * 16 / 9));
+    max-height: calc(100dvh - 24px);
+  }
+}
+@media (min-width: 560px) and (max-height: 640px) {
+  dialog.with-slides[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(278px, 34vw, 320px);
+    width: min(96vw, 1080px);
+    max-height: 96dvh;
+  }
+  .with-slides :is(.viewer-bar, .bar) { grid-column: 1 / -1; padding: 3px 6px 3px 14px; }
+  .with-slides :is(.viewer-bar, .bar) h2 { font-size: 1.55rem; }
+  .with-slides :is(.viewer-screen, .screen) { display: grid; place-items: center; align-content: center; }
+  .with-slides :is(.screen video, .viewer-screen video, .still) { max-height: calc(96dvh - 56px); }
+  .with-slides .gallery { max-width: calc((96dvh - 56px) * 16 / 9); }
+  .with-slides :is(.viewer-body, .notes) { padding: 10px; align-self: center; gap: 10px; }
+  .with-slides :is(.summary, .notes p) { font-size: .9rem; }
+  .with-slides :is(.summary, .viewer-body .slide-picker) { margin-bottom: 10px; }
+  .with-slides :is(.viewer-actions, .acts) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .with-slides :is(.viewer-actions, .acts) .button { grid-column: auto; padding-inline: 4px; font-size: 1rem; }
+  .with-slides .viewer-actions .play { font-size: 1.25rem; }
+  .with-slides :is(.viewer-actions, .acts) a:not(.button) { margin: 0; justify-content: center; min-height: 34px; font-size: .85rem; }
+}

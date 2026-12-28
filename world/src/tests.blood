@@ -23,8 +23,38 @@ test "a portrait door stays inside its own cover even at the edges" {
     assert(w.games[2].door_focus == 1.0 - LEAF_U)
 }
 
+test "one shared door cycles each screen through every game and opens the visible slide" {
+    let w = World {}
+    sample(mut w, 2, 1)
+    world_slides(mut w, 0, 40, 0)
+    assert(world_slide(w, 1) == NOBODY)
+    assert(world_slide(w, 2) == NOBODY)
+    w.status.aimed = 0
+    for step in 0..40u32 {
+        w.status.aim = 1
+        assert(world_slide(w, 0) == step)
+        let shown: [bool; 40] = [false; 40]
+        shown[step.to_u64()] = true
+        w.status.aim = 2
+        for panel in 1..7u32 {
+            w.panel = panel
+            let hit = world_slide(w, 0)
+            assert(hit == (step + panel * 40 / 7) % 40)
+            assert(!shown[hit.to_u64()])
+            shown[hit.to_u64()] = true
+        }
+        w.games[0].advance(3.5)
+    }
+    w.status.aim = 1
+    assert(world_slide(w, 0) == 0)
+    world_slides(mut w, 0, 40, 79)
+    assert(world_slide(w, 0) == 39)
+    w.games[0].advance(3.4)
+    assert(world_slide(w, 0) == 0)
+}
+
 test "every game has a door you can stand at, enter and leave" {
-    for size in [1u32, 13, 197, 240, 640] {
+    for size in [1u32, 13, 197, 201, 240, 640] {
         let w = World {}
         sample(mut w, size, std.num.min(size, 13))
         for id in 0..size {

@@ -1,8 +1,26 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import "../games.js";
+import "../slides.js";
 
-const games = globalThis.arcadeGames;
+const entries = globalThis.arcadeGames;
+const groups = entries.filter(g => g.slides);
+const games = entries.flatMap(g => [g, ...(g.slides || []).map(s => ({ ...s, created: g.created }))]);
+const { match, normalize, parents } = globalThis.arcadeSlides;
+for (const entry of groups) {
+  const text = normalize([entry.title, entry.description, entry.tags].join(" "));
+  assert.ok(entry.slides.length > 1);
+  assert.equal(match(entry, normalize(entry.title).split(" "), text), entry);
+  for (const slide of entry.slides) {
+    assert.equal(parents.get(slide.id), entry);
+    assert.equal(match(entry, normalize(slide.title).split(" "), text), slide);
+    assert.equal(match(entry, normalize(entry.title + " " + slide.title).split(" "), text), slide);
+    assert.ok(slide.play.startsWith(entry.play) && slide.preview && slide.source, "Incomplete slide for " + slide.id);
+  }
+}
+const blood = entries.filter(g => g.repo === "blood-web-games");
+assert.equal(blood.length, 1, "Blood Web Games should have one card and door");
+assert.equal(blood[0].slides.length, 40, "One slide per Blood Web Game");
 const apks = games.filter(game => game.apk !== undefined);
 const covers = new Set(await readdir(new URL("../assets/covers/", import.meta.url)));
 const previews = new Set(await readdir(new URL("../assets/previews/", import.meta.url)));
@@ -81,7 +99,7 @@ for (const [, file] of html.matchAll(/(?:src|href)="((?:assets\/|[a-z-]+\.(?:js|
   await readFile(new URL("../" + file, import.meta.url));
 }
 
-// The 3D arcade makes a door for every game by itself. Pictures are extra, so
+// The 3D arcade makes a door for each entry. Pictures are extra, so
 // a game without them is worth a word but is not an error.
 const world = new URL("../world/", import.meta.url);
 const page = await readFile(new URL("index.html", world), "utf8");
@@ -90,10 +108,16 @@ const media = JSON.parse(await readFile(new URL("media/media.json", world), "utf
 if (!(await readFile(new URL("world.wasm", world))).subarray(0, 4).equals(Buffer.from("\0asm"))) throw new Error("world/world.wasm is not WebAssembly");
 for (const id of media.sheets) await readFile(new URL(`media/sheets/${id}.webp`, world));
 for (const id of media.loops) await readFile(new URL(`media/loops/${id}.mp4`, world));
-const bare = games.filter(g => !media.atlas.includes(g.id) || !media.sheets.includes(g.id) || ((g.trailer || g.preview) && !media.loops.includes(g.id))).map(g => g.id);
+for (const entry of groups) {
+  assert.deepEqual(media.slides[entry.id], entry.slides.map(g => g.id), "Refresh the 3D slideshow for " + entry.id);
+  assert.ok(media.atlas.includes(entry.id) && media.sheets.includes(entry.id));
+  assert.ok(!media.loops.includes(entry.id), "A video loop would obscure the slides");
+  assert.ok(entry.slides.every(g => !media.atlas.includes(g.id) && !media.sheets.includes(g.id) && !media.loops.includes(g.id)));
+}
+const bare = entries.filter(g => !media.atlas.includes(g.id) || !media.sheets.includes(g.id) || (!g.slides && (g.trailer || g.preview) && !media.loops.includes(g.id))).map(g => g.id);
 if (bare.length) console.warn("The 3D arcade has no pictures yet for " + bare.join(", ") + ". Run node world/tools/media.mjs.");
 
-console.log(games.length, "games,", apks.length, "Android APKs,", games.filter(g => g.vr).length, "VR games,", games.filter(g => g.blood).length, "in Blood,", games.filter(g => g.trailer).length, "trailers,",
+console.log(entries.length, "cards and doors,", games.length - entries.length, "games inside collections,", apks.length, "Android APKs,", entries.filter(g => g.vr).length, "VR games,", entries.filter(g => g.blood).length, "entries in Blood,", games.filter(g => g.trailer).length, "trailers,",
   games.filter(g => g.preview).length, "previews,", games.filter(g => g.captions).length, "captioned videos.");
 
 if (process.argv.includes("--live")) {

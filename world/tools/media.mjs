@@ -8,7 +8,8 @@
 //
 // Per game: a sheet of six screenshots (from its article on nearbycoder.com,
 // topped up with frames of its own video) and a six-second silent montage of
-// its trailer. For everybody: one atlas of all the covers. A game without any
+// its trailer. A shared door has one named slide per game in place of both.
+// For everybody: one atlas of all the covers. A game without any
 // of these still gets a door; the world falls back to its cover.
 // Needs ffmpeg with libx264, cwebp, and Node 22 or later.
 import { execFile } from "node:child_process";
@@ -22,6 +23,7 @@ import vm from "node:vm";
 const run = promisify(execFile);
 const root = path.resolve(import.meta.dirname, "../..");
 const out = path.join(root, "world/media");
+const previous = existsSync(path.join(out, "media.json")) ? JSON.parse(await readFile(path.join(out, "media.json"), "utf8")) : {};
 const blog = "https://www.nearbycoder.com";
 const args = process.argv.slice(2);
 const force = args.includes("--force");
@@ -81,9 +83,23 @@ const failed = [];
 await mkdir(path.join(out, "sheets"), { recursive: true });
 await mkdir(path.join(out, "loops"), { recursive: true });
 
+// Keep a single pixel format throughout or ffmpeg starts a new sheet on a change.
+async function coverGrid(list, name, cols, width, height, file) {
+  const strip = path.join(work, name);
+  await mkdir(strip, { recursive: true });
+  await pool(list.map((g, i) => [g, i]), 8, ([g, i]) => ffmpeg("-i", path.join(root, "assets/covers", g.id + ".webp"), "-vf",
+    `scale=${width}:${height}:force_original_aspect_ratio=increase:flags=lanczos,crop=${width}:${height},setsar=1,format=rgb24`, path.join(strip, String(i).padStart(4, "0") + ".png")));
+  const grid = path.join(strip, "grid.png");
+  await ffmpeg("-framerate", "1", "-i", path.join(strip, "%04d.png"), "-vf", `tile=${cols}x${Math.ceil(list.length / cols)}`, "-frames:v", "1", grid);
+  await webp(grid, file, 74);
+}
+
+const slides = Object.fromEntries(games.filter(g => g.slides).map(g => [g.id, g.slides.map(s => s.id)]));
 async function sheet(g) {
   const file = path.join(out, "sheets", g.id + ".webp");
-  if (!wants(g.id, file)) return;
+  if (!wants(g.id, file) && (!g.slides || JSON.stringify(previous.slides?.[g.id]) === JSON.stringify(slides[g.id]))) return;
+  // Five columns, in the same order as the picker. See slide_rect in draw.blood.
+  if (g.slides) return coverGrid(g.slides, g.id, 5, 384, 216, file);
   const dir = path.join(work, g.id), tiles = [];
   await mkdir(dir, { recursive: true });
   const add = async (input, before = []) => {
@@ -118,6 +134,7 @@ async function sheet(g) {
 }
 
 async function loop(g) {
+  if (g.slides) return;
   const video = film(g), file = path.join(out, "loops", g.id + ".mp4");
   if (!video || !wants(g.id, file)) return;
   const d = await length(video);
@@ -133,19 +150,13 @@ await Promise.all([
   pool(games, 4, g => loop(g).catch(e => failed.push(`${g.id} loop: ${e.message.split("\n").slice(0, 3).join(" ")}`)))
 ]);
 
-// The atlas: 16 covers a row, 256 by 144 each, in catalog order. They must share
-// one pixel format, or ffmpeg starts the sheet again where it changes.
+// The atlas: 16 covers a row, 256 by 144 each, in catalog order.
 const COLS = 16, rows = Math.ceil(games.length / COLS);
-const strip = path.join(work, "covers");
-await mkdir(strip, { recursive: true });
-await pool(games.map((g, i) => [g, i]), 8, ([g, i]) => ffmpeg("-i", path.join(root, "assets/covers", g.id + ".webp"), "-vf",
-  "scale=256:144:force_original_aspect_ratio=increase:flags=lanczos,crop=256:144,setsar=1,format=rgb24", path.join(strip, String(i).padStart(4, "0") + ".png")));
-await ffmpeg("-framerate", "1", "-i", path.join(strip, "%04d.png"), "-vf", `tile=${COLS}x${rows}`, "-frames:v", "1", path.join(work, "atlas.png"));
-await webp(path.join(work, "atlas.png"), path.join(out, "atlas.webp"), 74);
+await coverGrid(games, "covers", COLS, 256, 144, path.join(out, "atlas.webp"));
 await writeFile(path.join(out, "media.json"), JSON.stringify({
-  cols: COLS, rows, atlas: games.map(g => g.id),
+  cols: COLS, rows, atlas: games.map(g => g.id), slides,
   sheets: games.filter(g => existsSync(path.join(out, "sheets", g.id + ".webp"))).map(g => g.id),
-  loops: games.filter(g => existsSync(path.join(out, "loops", g.id + ".mp4"))).map(g => g.id)
+  loops: games.filter(g => !g.slides && existsSync(path.join(out, "loops", g.id + ".mp4"))).map(g => g.id)
 }) + "\n");
 await rm(work, { recursive: true, force: true });
 console.log(`${games.length} covers in the atlas. ${failed.length} problems.`);

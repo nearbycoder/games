@@ -25,6 +25,24 @@ pub fn world_game(mut w: World, i: u32, genre: u32, atlas: i32, media: u32, r: f
     w.games[i.to_u64()] = Game { genre: std.num.min(genre, w.genres - 1), atlas: atlas, door_focus: centre, media: media, title: i, r: r, g: g, b: b }
 }
 
+// A shared door uses one sheet for the slideshow, never a separate video loop.
+@export("world_slides")
+pub fn world_slides(mut w: World, game: u32, count: u32, first: u32) {
+    if game >= w.count || count == 0 { return }
+    w.games[game.to_u64()].slides = count
+    w.games[game.to_u64()].slide = (first % count).to_f32()
+}
+
+// A click during a dissolve picks whichever game is more visible.
+@export("world_slide")
+pub fn world_slide(w: World, game: u32) -> u32 {
+    if game >= w.count { return NOBODY }
+    let g = w.games[game.to_u64()]
+    if g.slides == 0 { return NOBODY }
+    let panel: u32 = if w.status.aimed == game && w.status.aim == 2 { w.panel } else { 0 }
+    (g.slide_at(panel) + if g.fade() > 0.5 { 1u32 } else { 0u32 }) % g.slides
+}
+
 @export("world_line")
 pub fn world_line(mut w: World, i: u32, u: f32, v: f32, wide: f32, tall: f32, shape: f32) {
     if i < 720 { w.gfx.lines[i.to_u64()] = Line { u: u, v: v, w: wide, h: tall, wide: shape } }

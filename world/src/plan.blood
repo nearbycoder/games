@@ -31,6 +31,8 @@ pub struct Game {
     pub atlas: i32 = 0           // its tile in the cover atlas, or -1
     pub door_focus: f32 = 0.5    // horizontal centre of the portrait crop
     pub media: u32 = 0           // 1 screenshots, 2 silent loop, 4 a video to watch
+    pub slides: u32 = 0          // shared door: one named picture per playable game
+    pub slide: f32 = 0.0         // whole part is the main picture, fraction is its time
     pub title: u32 = 0           // its line in the sign texture
     pub r: f32 = 0.5             // the average colour of its cover
     pub g: f32 = 0.5
@@ -114,6 +116,7 @@ pub struct World {
     pub tv: u32 = 65535          // the game whose loop is on the video texture
     pub tv_ready: u32 = 0
     pub tv_on: f32 = 0.0
+    pub panel: u32 = 0           // picture under the pointer, 0 for the big screen
     pub games: [Game; 640] = [Game {}; 640]
     pub themes: [u32; 32] = [13u32; 32]
     pub order: [u32; 640] = [0u32; 640]

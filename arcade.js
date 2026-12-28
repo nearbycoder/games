@@ -2,6 +2,7 @@
 
 (() => {
   const games = globalThis.arcadeGames;
+  const slides = globalThis.arcadeSlides;
   const $ = (selector, root = document) => root.querySelector(selector);
   const panel = $("#filter-panel");
   const genres = [...new Set(games.map(game => game.genre))].sort();
@@ -55,8 +56,8 @@
     const list = stored(savedKey, []);
     if (!Array.isArray(list)) return new Set();
     const ids = new Set(games.map(game => game.id));
-    // Carry over favorites from the original Meeting Dodger card.
-    const current = list.map(id => id === "meeting-dodger" ? "josh-cartoons" : id);
+    // Several old hearts can now belong to the same card.
+    const current = list.map(id => id === "meeting-dodger" ? "josh-cartoons" : slides.parents.get(id)?.id ?? id);
     return new Set(current.filter(id => ids.has(id)));
   }
 
@@ -155,17 +156,23 @@
   }
 
   function buildCard(game, index) {
+    const entry = slides.parent(game);
     const card = template.content.firstElementChild.cloneNode(true);
-    card.dataset.genre = game.genre;
-    card.id = "game-" + game.id;
+    card.dataset.genre = entry.genre;
+    card.id = "game-" + entry.id;
     const image = $("img", card);
     if (index < 3) image.loading = "eager";
     image.src = art(game);
-    $("h2 a", card).textContent = game.title;
+    $("h2 a", card).textContent = entry.title;
     $("h2 a", card).href = game.play;
     $(".box-art", card).href = game.play;
-    $(".genre", card).textContent = game.genre;
+    $(".genre", card).textContent = entry.slides ? entry.slides.length + " games" : game.genre;
     $(".synopsis", card).textContent = game.description;
+    if (game !== entry) {
+      const name = document.createElement("strong");
+      name.textContent = game.title + " · ";
+      $(".synopsis", card).prepend(name);
+    }
 
     setPlayLink($(".play", card), game);
     const watch = $(".watch", card);
@@ -182,18 +189,19 @@
     const heart = $(".heart", card);
     if (game.apk) heart.before(apkLink(game));
     if (game.vr) heart.before($("#vr-template").content.firstElementChild.cloneNode(true));
-    updateHeart(heart, game);
-    heart.addEventListener("click", () => toggleFavorite(game, heart));
+    updateHeart(heart, entry);
+    heart.addEventListener("click", () => toggleFavorite(entry, heart));
     return card;
   }
 
-  const normalize = text => text.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+  const { normalize } = slides;
   const searchText = new Map(games.map(game => [game, normalize([
     fullTitle(game), game.genre, game.tags, game.description, game.repo, game.id,
     game.apk ? "Android APKs" : "", game.vr ? "VR XR WebXR virtual reality headset Meta Quest" : "",
     game.blood ? "Blood lang language" : ""
   ].join(" "))]));
   const cards = new Map(games.map((game, index) => [game, buildCard(game, index)]));
+  const cardTargets = new Map();
   // Blanket Fort and Blood XR use custom domains for their GitHub Pages builds.
   const pages = game => game.play.startsWith("https://nearbycoder.github.io/") ||
     game.play.startsWith("https://blanketfort.online/") || game.play.startsWith("https://bloodxr.com/");
@@ -224,7 +232,12 @@
     if (media === "video" && !(game.trailer || game.preview)) return false;
     if (media === "trailer" && !game.trailer) return false;
     if (media === "preview" && !game.preview) return false;
-    return words.every(word => searchText.get(game).includes(word));
+    const target = slides.match(game, words, searchText.get(game));
+    if (target && target !== (cardTargets.get(game) ?? game)) {
+      cardTargets.set(game, target);
+      cards.set(game, buildCard(target, 0));
+    }
+    return Boolean(target);
   }
 
   function syncLocation() {
@@ -286,7 +299,8 @@
       case "reverse": matching.sort((a, b) => sortTitle.compare(b.title, a.title)); break;
     }
     grid.replaceChildren(...matching.map(game => cards.get(game)));
-    const countText = matching.length + (matching.length === 1 ? " game" : " games");
+    const countText = matching.length === 1 && matching[0].slides ? "1 collection" :
+      matching.length + (matching.length === 1 ? " game" : " games");
     $("#status").textContent = countText;
     $("#random").disabled = !matching.length;
     $("#all").setAttribute("aria-pressed", !onlyFavorites);
@@ -357,7 +371,7 @@
   $("#random").addEventListener("click", () => {
     if (!matching.length) return;
     const game = matching[Math.floor(Math.random() * matching.length)];
-    location.assign(game.play);
+    location.assign((cardTargets.get(game) ?? game).play);
   });
   search.addEventListener("input", () => {
     bringLibraryIntoView();
@@ -388,6 +402,7 @@
   const watchButton = $(".watch", viewer);
   const listen = $(".listen", viewer);
   const audio = $("audio", listen);
+  const pick = slides.picker(viewer, $(".viewer-body", viewer), $(".viewer-screen", viewer), game => openViewer(game, false));
   let current;
 
   // Only one of the video and the sound preview plays at a time.
@@ -438,7 +453,8 @@
     // The previous dialog's close event may still be queued on a quick switch.
     if (current) stopVideo();
     current = game;
-    $("#viewer-title").textContent = fullTitle(game);
+    pick.show(game);
+    $("#viewer-title").textContent = fullTitle(slides.parent(game));
     $(".summary", viewer).textContent = game.description;
     $(".vr-note", viewer).hidden = !game.vr;
     listen.hidden = !game.sound;
@@ -461,8 +477,10 @@
     $("span", watchButton).textContent = videoLabel(game);
     poster.hidden = startVideo;
     if (!startVideo) poster.src = art(game);
-    viewer.showModal();
-    viewer.scrollTop = 0;
+    if (!viewer.open) {
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    }
     if (startVideo) playVideo();
   }
 
@@ -532,4 +550,15 @@
   updateSound();
   toggleTopLink();
   render();
+
+  // A bookmark from before the shared card still opens the exact game.
+  function followSlide() {
+    const id = location.hash.match(/^#game-(.+)$/)?.[1];
+    const entry = slides.parents.get(id);
+    if (!entry) return;
+    cards.get(entry).scrollIntoView({ block: "center" });
+    openViewer(entry.slides.find(g => g.id === id), false);
+  }
+  window.addEventListener("hashchange", followSlide);
+  followSlide();
 })();

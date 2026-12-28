@@ -4,7 +4,7 @@
 
 [![Nearby Arcade with Bloodcraft, Forklift Uncertified and Hold My Beer](assets/share.png)](https://games.nearbycoder.com/)
 
-The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Blood Web Games](https://games.nearbycoder.com/?collection=blood-web-games), [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
+The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). [Blood Web Games](https://games.nearbycoder.com/?collection=blood-web-games) shares one card and one door. [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick) have individual entries.
 
 Tap the green Android icon on a cover to download the APK directly from the game’s GitHub release. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
 
@@ -12,7 +12,7 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 **Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language. Search that collection for [I Had It rage](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage) to play the series.
 
-**Filters → Collection → Blood Web Games** shows [40 small physics games](https://games.nearbycoder.com/?q=Blood+Web+Games) with cartoon blood. Try guiding a drop through the bones in [Flutter](https://games.nearbycoder.com/world/?game=flutter) or playing pinball inside a heart in [Ventricle](https://games.nearbycoder.com/world/?game=ventricle). Each game has its own preview and opens directly from its card or door.
+**Filters → Collection → Blood Web Games** finds [one card for 40 small physics games](https://games.nearbycoder.com/?collection=blood-web-games). **Play** opens the [collection](https://nearbycoder.github.io/blood-web-games/). Choose **Preview** for the 35-second film or **ⓘ** to browse by name. Search for a title like [Flutter](https://games.nearbycoder.com/?q=Flutter) to play it directly. Old favorites count as one heart for the collection.
 
 [I Had It.](https://games.nearbycoder.com/i-had-it/) brings the eight games together for a game night. Watch the captioned trailers in sequence, choose a challenge or [download the stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip). The [kit guide and credits](i-had-it/) include the OBS controls and links to every source repository.
 
@@ -26,7 +26,9 @@ Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview*
 
 ## Walk the arcade in 3D
 
-[games.nearbycoder.com/world](https://games.nearbycoder.com/world/) is the same catalog as a place. A round atrium opens onto one hall for every genre, and every game has its own bay with a sliding door, a screen that plays when you stand at it and three changing screenshots. Behind the door is a showroom with the full trailer, six more pictures and a portal. Walk into the portal to play the game.
+[games.nearbycoder.com/world](https://games.nearbycoder.com/world/) is the same catalog as a place. A round atrium opens onto one hall for every genre. Each card gets a bay with a sliding door, a screen and three changing pictures. Behind the door is a showroom with a big screen, six more pictures and a portal. Walk into the portal to play.
+
+At the [Blood Web Games door](https://games.nearbycoder.com/world/?game=blood-web-games) in the Arcade hall, the screens cycle through all 40 games. Tap a picture or choose **Slides** to pick a game, watch its preview or play it. Swipe, use the arrows or jump to a title in the menu. On a gamepad, use the D-pad to browse and A to launch. The portal opens the collection unless you searched for a specific game on the map or followed a direct link like [Ventricle](https://games.nearbycoder.com/world/?game=ventricle).
 
 - **Keyboard and mouse:** W A S D or the arrow keys walk, the mouse looks, Shift runs. E plays the trailer, F plays the game, G shows its details, M opens the map and N turns on the sound.
 - **Touch:** the left thumb walks, the right thumb looks, and a tap watches a screen or enters a portal.
@@ -64,7 +66,9 @@ The site is plain HTML, CSS and JavaScript. There is no build step, apart from t
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
 
-The [Blood Web Games](https://github.com/nearbycoder/blood-web-games) covers pair game screenshots with the collection’s Bagel Fat One and Figtree lettering. The individual silent clips were recorded in Chrome using the games’ [play scripts](https://github.com/nearbycoder/blood-web-games/blob/main/tools/plays.mjs) and additional runs. [Watch 18 of the games in 35 seconds](https://www.nearbycoder.com/games/blood-web-games/#project-demos-heading).
+The [Blood Web Games](https://github.com/nearbycoder/blood-web-games) card uses the [poster from Josh’s article](https://www.nearbycoder.com/images/games/blood-web-games-poster.webp). Its slides pair game screenshots with the collection’s Bagel Fat One and Figtree lettering. The individual silent clips were recorded in Chrome using the games’ [play scripts](https://github.com/nearbycoder/blood-web-games/blob/main/tools/plays.mjs) and additional runs. [Watch 18 of the games in 35 seconds](https://www.nearbycoder.com/games/blood-web-games/#project-demos-heading).
+
+Keep the individual games in the shared entry’s `slides` array in `games.js`. Each slide has a cover, preview, direct play URL and source path. Run `node world/tools/media.mjs blood-web-games` after changing the slides or artwork. It packs the covers into one five-column sheet that the 3D arcade loads near the door.
 
 The [Hemogoblin](https://www.nearbycoder.com/games/hemogoblin/) and [TENFALL](https://www.nearbycoder.com/games/tenfall/) films and voice clips come from Josh’s write-ups. The local English tracks are copies of the [Hemogoblin captions](https://www.nearbycoder.com/captions/hemogoblin.vtt) and [TENFALL captions](https://www.nearbycoder.com/captions/tenfall.vtt). [While You're Up There](https://nearbycoder.github.io/while-youre-up-there/) supplies its mountain, sign and trailer with captions in the picture.
 

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c0a20">
   <title>Walk the arcade · Nearby Arcade</title>
-  <meta name="description" content="A neon arcade you can walk around. Every hall is a genre, every door is a game, and every game is free in your browser.">
+  <meta name="description" content="Walk the neon halls, watch previews and step through a door to play free games in your browser.">
   <link rel="canonical" href="https://games.nearbycoder.com/world/">
   <meta property="og:title" content="Walk the arcade">
-  <meta property="og:description" content="Every hall is a genre. Every door is a game. Walk in and play.">
+  <meta property="og:description" content="Every hall is a genre. Pick a door and play.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://games.nearbycoder.com/world/">
   <meta property="og:image" content="https://games.nearbycoder.com/world/share.jpg">
@@ -18,7 +18,9 @@
   <link rel="preload" as="font" href="../assets/fonts/jersey-10.woff2" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="host.js">
   <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="../slides.css">
   <script src="../games.js" defer></script>
+  <script src="../slides.js" defer></script>
   <script src="app.js" type="module"></script>
 </head>
 <body>
@@ -47,7 +49,7 @@
   <main id="gate">
     <img src="../assets/wordmark.svg" alt="Nearby Arcade" width="800" height="110">
     <h1>Walk the arcade</h1>
-    <p id="pitch">Every hall is a genre. Every door is a game.</p>
+    <p id="pitch">Every hall is a genre. Pick a door and play.</p>
     <button class="button gold big" id="enter" type="button" disabled>Unlocking the doors…</button>
     <ul class="how" id="how"></ul>
     <a class="quiet" href="../">Back to the game list</a>
