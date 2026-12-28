@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "every-color-overboard",
+    "title": "Every Color Overboard",
+    "genre": "Incremental",
+    "description": "A canal city has gone white. Drop ink on the water, comb it, lift it off on paper and hang it on somebody’s house. They’ll thank you.",
+    "play": "https://nearbycoder.github.io/every-color-overboard/play/",
+    "trailer": "https://nearbycoder.github.io/every-color-overboard/media/trailer-720p.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/every-color-overboard.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/every-color-overboard-1fc597197c.mp3",
+      "text": "Morning. You'll be the niece. Go on, then. Touch the water."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "every-color-overboard",
+    "created": "2026-12-28",
+    "article": "/games/every-color-overboard",
+    "tags": "Idle Hands incremental marbling marbled paper ink water comb print paint colour canal city Lacuna Neris Vale Osk neighbours guilds apprentices machines Carnival rain upgrades 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "sweet-tether",
     "title": "Sweet Tether",
     "genre": "Incremental",
