@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "no-stuffing-left-behind",
+    "title": "No Stuffing Left Behind",
+    "genre": "Incremental",
+    "description": "Every night the attic toys go to war. They’re very brave and very bad at it. You’ve got the needle, so hold still.",
+    "play": "https://nearbycoder.github.io/no-stuffing-left-behind/play/",
+    "trailer": "https://nearbycoder.github.io/no-stuffing-left-behind/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/no-stuffing-left-behind.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/no-stuffing-left-behind-ebb94757f1.mp3",
+      "text": "Reggie! You're leaking. Hold still."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "no-stuffing-left-behind",
+    "created": "2026-12-28",
+    "article": "/games/no-stuffing-left-behind",
+    "tags": "Idle Hands incremental idle sewing mending needle thread stitch drawing shapes tent ring bow star plush stuffed toys teddy bear army attic night defense auto battler moths Thimble mouse Sir Reginald Bearington Bobbin patches embroidery Wash Day prestige upgrades 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "open-late",
     "title": "Open Late",
     "genre": "Incremental",

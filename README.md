@@ -40,6 +40,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
 
+The [original media](https://github.com/nearbycoder/no-stuffing-left-behind/blob/main/LICENSE-MEDIA.md) for [No Stuffing Left Behind](https://nearbycoder.github.io/no-stuffing-left-behind/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade resized the [cover](https://nearbycoder.github.io/no-stuffing-left-behind/media/cover.jpg) from 1600 × 900 to 800 × 450 and converted it to WebP.
+
 The [original media](https://github.com/nearbycoder/open-late/blob/main/CREDITS.md) for [Open Late](https://nearbycoder.github.io/open-late/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade resized the [cover](https://nearbycoder.github.io/open-late/media/cover.jpg) from 1280 × 720 to 800 × 450 and converted it to WebP.
 
 The [original media](https://github.com/nearbycoder/every-color-overboard/blob/main/LICENSE-MEDIA) for [Every Color Overboard](https://nearbycoder.github.io/every-color-overboard/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade’s cover repeats the [original cover](https://nearbycoder.github.io/every-color-overboard/media/cover.jpg) with a newer capture of the same scene, saved as an 800 × 450 WebP.
