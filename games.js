@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "sweet-tether",
+    "title": "Sweet Tether",
+    "genre": "Incremental",
+    "description": "The last ferry off the Moon isn’t coming, so pull taffy until it reaches Earth. That’s 384,400 kilometres. Mind the hook.",
+    "play": "https://nearbycoder.github.io/sweet-tether/play/",
+    "trailer": "https://nearbycoder.github.io/sweet-tether/media/trailer.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/sweet-tether.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/sweet-tether-8544231ce3.mp3",
+      "text": "Bea? The last ferry's not coming. So I'm making a rope."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "sweet-tether",
+    "created": "2026-12-27",
+    "article": "/games/sweet-tether",
+    "tags": "Idle Hands incremental taffy pulling candy sweet shop Odile Quince Bea Moon Earth ferry rope kettle hook mittens stretch fold double strands throw glint timing comet upgrades orders 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "i-packed-myself",
     "title": "I Packed Myself",
     "genre": "Platformer",
