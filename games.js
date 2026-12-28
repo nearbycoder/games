@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "open-late",
+    "title": "Open Late",
+    "genre": "Incremental",
+    "description": "Harrow Street has been dark for eleven years. Draw a neon fish in one wobbly line, hang it on a wall and see who turns up hungry.",
+    "play": "https://nearbycoder.github.io/open-late/play/",
+    "trailer": "https://nearbycoder.github.io/open-late/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/open-late.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/open-late-06614cee63.mp3",
+      "text": "Twenty past nine on Harrow Street. This is the Night Owl, talking to nobody. Same as every night for eleven years."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "open-late",
+    "created": "2026-12-28",
+    "article": "/games/open-late",
+    "tags": "Idle Hands incremental neon sign making glass bending drawing flame light street night city crowds umbrellas rain Harrow Street Dot Night Owl radio trams docks chases upgrades strategy 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "every-color-overboard",
     "title": "Every Color Overboard",
     "genre": "Incremental",
