@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "short-wick-long-night",
+    "title": "Short Wick, Long Night",
+    "genre": "Incremental",
+    "description": "You’re a small candle in a very dark cathedral. Everything you light stays lit. You don’t, so choose your next wax wisely.",
+    "play": "https://nearbycoder.github.io/short-wick-long-night/play/",
+    "trailer": "https://nearbycoder.github.io/short-wick-long-night/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/short-wick-long-night.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/short-wick-long-night-4228a90bad.mp3",
+      "text": "That’s all right. That’s what you’re for. Come here to me."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "short-wick-long-night",
+    "created": "2026-12-28",
+    "article": "/games/short-wick-long-night",
+    "tags": "Idle Hands incremental idle candle Tallow Mother Chandler cathedral wax dipping layers honey oxblood verdigris flame light fire flare leap congregation Snuffers dark exploration upgrades 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "hurry-hard",
     "title": "Hurry Hard",
     "genre": "Incremental",

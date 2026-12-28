@@ -40,6 +40,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
 
+The [original media](https://github.com/nearbycoder/short-wick-long-night/blob/main/LICENSE-MEDIA.md) for [Short Wick, Long Night](https://nearbycoder.github.io/short-wick-long-night/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade cropped the [cover](https://nearbycoder.github.io/short-wick-long-night/media/cover.jpg) to 16:9, resized it to 800 × 450 and converted it to WebP.
+
 The [original media](https://github.com/nearbycoder/hurry-hard/blob/main/CREDITS.md) for [Hurry Hard](https://nearbycoder.github.io/hurry-hard/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade resized the [cover](https://nearbycoder.github.io/hurry-hard/media/cover.jpg) from 1280 × 720 to 800 × 450 and converted it to WebP.
 
 The [original media](https://github.com/nearbycoder/no-stuffing-left-behind/blob/main/LICENSE-MEDIA.md) for [No Stuffing Left Behind](https://nearbycoder.github.io/no-stuffing-left-behind/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade resized the [cover](https://nearbycoder.github.io/no-stuffing-left-behind/media/cover.jpg) from 1600 × 900 to 800 × 450 and converted it to WebP.
