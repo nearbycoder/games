@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "hurry-hard",
+    "title": "Hurry Hard",
+    "genre": "Incremental",
+    "description": "Slide a curling stone down eleven kilometres of frozen fjord, then run ahead of it with a broom. One of the stones is a cheese.",
+    "play": "https://nearbycoder.github.io/hurry-hard/play/",
+    "trailer": "https://nearbycoder.github.io/hurry-hard/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/hurry-hard.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/hurry-hard-d8f8fb9859.mp3",
+      "text": "We're not speaking, Tam. We're commentating."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "hurry-hard",
+    "created": "2026-12-28",
+    "article": "/games/hurry-hard",
+    "tags": "Idle Hands incremental idle curling stone broom sweeping ice fjord winter sports sliding distance throw bells seals lanterns cheese goat Bailiff herring village Una Brack Morven Tam commentators Nether Skerry Over Skerry knitted patterns northern lights upgrades 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "no-stuffing-left-behind",
     "title": "No Stuffing Left Behind",
     "genre": "Incremental",
