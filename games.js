@@ -1,6 +1,28 @@
 // Each entry links directly to a playable build. The order here is the default shelf order.
 globalThis.arcadeGames = [
   {
+    "id": "mind-the-varnish",
+    "title": "Mind the Varnish",
+    "genre": "Incremental",
+    "description": "Every painting in the gallery has gone brown, and you’ve got one cotton swab. Clean a portrait and it climbs out to help. It also has opinions.",
+    "play": "https://nearbycoder.github.io/mind-the-varnish/play/",
+    "trailer": "https://nearbycoder.github.io/mind-the-varnish/media/trailer-720.mp4",
+    "captions": {
+      "en": "https://www.nearbycoder.com/captions/mind-the-varnish.vtt"
+    },
+    "defaultCaptions": "en",
+    "sound": {
+      "src": "https://www.nearbycoder.com/audio/games/mind-the-varnish-4f66940d17.mp3",
+      "text": "At last. Two hundred years behind other people's cigars. Don't gawp, child. There is a whole wall of us."
+    },
+    "blood": true,
+    "demo": false,
+    "repo": "mind-the-varnish",
+    "created": "2026-12-28",
+    "article": "/games/mind-the-varnish",
+    "tags": "Idle Hands incremental idle painting restoration conservator cleaning wiping cotton swab brushwork brown soot grime solvents peeling film gallery museum night portraits landscapes Dowager Duchess Halloway Collection art upgrades 3D single player keyboard mouse touch gamepad"
+  },
+  {
     "id": "short-wick-long-night",
     "title": "Short Wick, Long Night",
     "genre": "Incremental",
