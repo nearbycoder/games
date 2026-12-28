@@ -185,11 +185,11 @@ priv fn Stack.cover_set(mut s: Stack, w: World, id: u32, area: [f32; 4], leaves:
         if show > 0.02 {
             let half = DOOR_W * 0.5 * show
             let y = DOOR_H * 0.5
-            let cut: f32 = 0.23
-            let left = plainly(crop(area, 0.5 - cut + cut * gone, 0.0, cut * show, 1.0), 4.0, 1.0, glow)
+            let width = LEAF_U * show
+            let left = plainly(crop(area, g.door_focus - width, 0.0, width, 1.0), 4.0, 1.0, glow)
             left.seed = id.to_f32()
             s.hang(g.at, DOOR_X - DOOR_W + half, y, 0.06, half, y, left)
-            let right = plainly(crop(area, 0.5, 0.0, cut * show, 1.0), 4.0, 1.0, glow)
+            let right = plainly(crop(area, g.door_focus, 0.0, width, 1.0), 4.0, 1.0, glow)
             right.seed = id.to_f32()
             s.hang(g.at, DOOR_X + DOOR_W - half, y, 0.06, half, y, right)
         }

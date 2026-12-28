@@ -4,13 +4,15 @@
 
 [![Nearby Arcade with Bloodcraft, Forklift Uncertified and Hold My Beer](assets/share.png)](https://games.nearbycoder.com/)
 
-The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
+The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). It includes individual entries for [Blood Web Games](https://games.nearbycoder.com/?collection=blood-web-games), [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick).
 
 Tap the green Android icon on a cover to download the APK directly from the game’s GitHub release. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
 
 A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Thirteen of them](https://bloodxr.com/demos/), including Graveshift, Nine Pints and Kerf, come from the Blood XR engine’s demos.
 
 **Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language. Search that collection for [I Had It rage](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage) to play the series.
+
+**Filters → Collection → Blood Web Games** shows [40 small physics games](https://games.nearbycoder.com/?q=Blood+Web+Games) with cartoon blood. Try guiding a drop through the bones in [Flutter](https://games.nearbycoder.com/world/?game=flutter) or playing pinball inside a heart in [Ventricle](https://games.nearbycoder.com/world/?game=ventricle). Each game has its own preview and opens directly from its card or door.
 
 [I Had It.](https://games.nearbycoder.com/i-had-it/) brings the eight games together for a game night. Watch the captioned trailers in sequence, choose a challenge or [download the stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip). The [kit guide and credits](i-had-it/) include the OBS controls and links to every source repository.
 
@@ -49,8 +51,9 @@ The site is plain HTML, CSS and JavaScript. There is no build step, apart from t
 ## Add a game
 
 1. Confirm the game starts at a public URL in a clean browser. Use the actual player address, including any necessary launch parameters. If the browser version is a limited demo, set `demo` to `true` so both the card and the trailer show **Play demo**.
-2. Add a WebP cover to `assets/covers/` using a short, unique lowercase ID as the filename. Landscape artwork at about 800 pixels wide works well.
+2. Add a WebP cover to `assets/covers/` using a short, unique lowercase ID as the filename. Landscape artwork at about 800 pixels wide works well. Tall doors show the middle of a cover. If the subject is off to one side, set `doorFocus` in the catalog to its horizontal position from 0 (left) to 1 (right).
 3. Add a matching entry in `games.js`. The array order sets the featured lineup. The repository name is case-sensitive. Use its creation date for `created`. Use `trailer` for a full trailer or `preview` for a gameplay clip. Both are optional. The player supports WebVTT caption tracks by language. Cross-origin captioned videos and tracks must allow CORS.
+   For a locally recorded clip, put the silent H.264 video in `assets/previews/` and use a relative path such as `"preview": "assets/previews/clot.mp4"`. The filename must match the game ID.
    To start a video with captions on, set `defaultCaptions` to a language in `captions`, such as `en`. The player leaves later changes to the viewer.
    For a short sound preview, set `sound` to an object with `src`, a direct HTTPS link to the audio, and `text`, the words spoken in it. It loads only when someone presses play in the game’s dialog.
 4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.
@@ -60,6 +63,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step, apart from t
 8. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs, content types and APK download headers. Then try the game, video and any download in a browser.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
+
+The [Blood Web Games](https://github.com/nearbycoder/blood-web-games) covers pair game screenshots with the collection’s Bagel Fat One and Figtree lettering. The individual silent clips were recorded in Chrome using the games’ [play scripts](https://github.com/nearbycoder/blood-web-games/blob/main/tools/plays.mjs) and additional runs. The [Hemogoblin](https://github.com/nearbycoder/hemogoblin) clip shows a new game, and the [TENFALL](https://github.com/nearbycoder/tenfall/tree/main/site/media) preview combines eight scenes from the game’s site. [While You're Up There](https://nearbycoder.github.io/while-youre-up-there/) supplies its mountain, sign and trailer.
 
 The [original media](https://github.com/nearbycoder/one-small-notch/blob/main/CREDITS.md) for [One Small Notch](https://nearbycoder.github.io/one-small-notch/) by nearbycoder is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade cropped the [cover](https://nearbycoder.github.io/one-small-notch/media/cover.jpg) to 16:9, resized it to 800 × 450 and converted it to WebP.
 

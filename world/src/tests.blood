@@ -12,8 +12,19 @@ priv fn sample(mut w: World, games: u32, genres: u32) {
     w.start()
 }
 
+test "a portrait door stays inside its own cover even at the edges" {
+    let w = World {}
+    world_new(mut w, 3, 1, 16, 1)
+    for i in 0..3u32 {
+        world_game(mut w, i, 0, i.to_i32(), 0, 0.0, 0.0, 0.0, i.to_f32() * 0.5)
+    }
+    assert(w.games[0].door_focus == LEAF_U)
+    assert(w.games[1].door_focus == 0.5)
+    assert(w.games[2].door_focus == 1.0 - LEAF_U)
+}
+
 test "every game has a door you can stand at, enter and leave" {
-    for size in [1u32, 13, 197, 640] {
+    for size in [1u32, 13, 197, 240, 640] {
         let w = World {}
         sample(mut w, size, std.num.min(size, 13))
         for id in 0..size {

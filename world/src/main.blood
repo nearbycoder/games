@@ -18,9 +18,11 @@ pub fn world_new(mut w: World, games: u32, genres: u32, cols: u32, rows: u32) {
 pub fn world_genre(mut w: World, k: u32, name: [u8]) { if k < w.genres { w.themes[k.to_u64()] = theme_of(name) } }
 
 @export("world_game")
-pub fn world_game(mut w: World, i: u32, genre: u32, atlas: i32, media: u32, r: f32, g: f32, b: f32) {
+pub fn world_game(mut w: World, i: u32, genre: u32, atlas: i32, media: u32, r: f32, g: f32, b: f32, focus: f32) {
     if i >= w.count { return }
-    w.games[i.to_u64()] = Game { genre: std.num.min(genre, w.genres - 1), atlas: atlas, media: media, title: i, r: r, g: g, b: b }
+    // A cached older page omits focus. Keep both leaves inside this game's atlas tile.
+    let centre: f32 = if focus.is_nan() { 0.5 } else { bound(focus, LEAF_U, 1.0 - LEAF_U) }
+    w.games[i.to_u64()] = Game { genre: std.num.min(genre, w.genres - 1), atlas: atlas, door_focus: centre, media: media, title: i, r: r, g: g, b: b }
 }
 
 @export("world_line")

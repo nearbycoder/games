@@ -36,6 +36,7 @@ const webp = (from, to, q) => run("cwebp", ["-quiet", "-q", String(q), "-m", "6"
 const SHOTS = 6, W = 512, H = 288;
 const fit = `scale=${W}:${H}:force_original_aspect_ratio=increase:flags=lanczos,crop=${W}:${H},setsar=1`;
 const wants = (id, file) => force || only.has(id) || (!only.size && !existsSync(file));
+const film = g => g.trailer ?? (g.preview?.startsWith("assets/") ? path.join(root, g.preview) : g.preview);
 
 async function pool(list, n, job) {
   const left = [...list];
@@ -102,7 +103,7 @@ async function sheet(g) {
     } catch (e) { failed.push(`${g.id} picture ${url}: ${e.message.split("\n")[0]}`); }
   }
   for (const name of more.filter(f => f.startsWith(g.id + "-") && /^-\d+\.png$/.test(f.slice(g.id.length))).sort()) await add(path.join(extra, name));
-  const video = g.trailer ?? g.preview;
+  const video = film(g);
   if (tiles.length < SHOTS && video) {
     const d = await length(video), need = SHOTS - tiles.length;
     for (let i = 0; i < need; i++) await add(video, ["-ss", (d * (0.15 + 0.6 * (i + 0.5) / need)).toFixed(2)]).catch(() => {});
@@ -117,7 +118,7 @@ async function sheet(g) {
 }
 
 async function loop(g) {
-  const video = g.trailer ?? g.preview, file = path.join(out, "loops", g.id + ".mp4");
+  const video = film(g), file = path.join(out, "loops", g.id + ".mp4");
   if (!video || !wants(g.id, file)) return;
   const d = await length(video);
   const cuts = d > 14 ? [0.2, 0.41, 0.6].map(f => [d * f, 2]) : [[0, Math.min(d, 6)]];

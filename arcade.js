@@ -10,7 +10,8 @@
       ["", "All genres"], ...genres.map(genre => [genre, genre])
     ], render),
     createGameFilter("collection", "Collection", [
-      ["", "All collections"], ["android", "Android"], ["vr", "VR / XR"], ["blood", "Blood lang"], ["pages", "GitHub Pages"], ["toybox", "Toybox Games"],
+      ["", "All collections"], ["android", "Android"], ["vr", "VR / XR"], ["blood", "Blood lang"], ["pages", "GitHub Pages"],
+      ["blood-web-games", "Blood Web Games"], ["toybox", "Toybox Games"],
       ["ferravex", "Ferravex"], ["slick", "Slick"], ["other", "Other sites"]
     ], render),
     createGameFilter("media", "Video", [
@@ -200,7 +201,9 @@
     android: game => Boolean(game.apk),
     vr: game => Boolean(game.vr),
     blood: game => Boolean(game.blood),
-    pages, toybox: game => game.repo === "toybox-games",
+    pages,
+    "blood-web-games": game => game.repo === "blood-web-games",
+    toybox: game => game.repo === "toybox-games",
     ferravex: game => game.repo === "ferravex",
     slick: game => game.repo === "slick",
     other: game => !pages(game) && game.repo !== "ferravex"
@@ -208,6 +211,7 @@
 
   // Each game in a series starts its tags with the series name.
   const seriesPages = [
+    { tag: "Blood Web Games ", href: "https://nearbycoder.github.io/blood-web-games/", text: "Blood Web Games. Physics puzzles and arcade games with cartoon blood →" },
     { tag: "I Had It rage ", href: "i-had-it/", text: "I Had It. Challenges, trailers and stream kit →" },
     { tag: "One More Upgrade incremental ", href: "one-more-upgrade/", text: "One More Upgrade. Trailer playlist, 726 upgrades and printable cards →" },
     { tag: "Eight Ways Home ", href: "eight-ways-home/", text: "Eight Ways Home. Explore the map, collect stamps and watch the films →" }

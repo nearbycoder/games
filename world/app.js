@@ -9,7 +9,8 @@ const NOBODY = 65535;
 const HUES = { Incremental: "#5bf4cf", Puzzle: "#b98aff", Simulation: "#5fd8ff", Arcade: "#ff6fba", Action: "#ff8060", Platformer: "#7df07a", Adventure: "#ffc05e", Racing: "#ff6b76", Sports: "#8dffa6", Strategy: "#86a8ff", Horror: "#ff5a70", Mystery: "#ffcf87", Comedy: "#ffe55e" };
 const hue = genre => HUES[genre] ?? "#ff6296";
 const fullTitle = g => g.subtitle ? g.title + ": " + g.subtitle : g.title;
-const film = g => g.trailer || g.preview;
+// Local clips in the catalog are relative to the arcade homepage.
+const film = g => g.trailer || (g.preview?.startsWith("assets/") ? "../" + g.preview : g.preview);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const coarse = matchMedia("(pointer: coarse)").matches;
 const canvas = $("#view"), hud = $("#hud"), gate = $("#gate"), map = $("#map"), theatre = $("#theatre"), card = $("#card");
@@ -67,8 +68,7 @@ function letter() {
   const c = document.createElement("canvas"), x = c.getContext("2d");
   const small = 58, big = 118, W = 2048;
   const lines = [...games.map((g, i) => [i, fullTitle(g), small]), ...genres.map((g, k) => [650 + k, g.toUpperCase(), big]),
-    [700, "NEARBY ARCADE", big], [701, "PLAY", big], [702, "CLICK FOR THE FULL TRAILER", small], [703, "BACK TO THE WEBSITE", small], [704, "SCREENSHOTS", small]];
-  if (coarse) lines.find(l => l[0] === 702)[1] = "TAP FOR THE FULL TRAILER";
+    [700, "NEARBY ARCADE", big], [701, "PLAY", big], [702, coarse ? "TAP TO WATCH" : "CLICK TO WATCH", small], [703, "BACK TO THE WEBSITE", small], [704, "SCREENSHOTS", small]];
   const place = [];
   let left = 0, top = 0, row = 0;
   for (const [id, words, size] of lines) {
@@ -116,7 +116,8 @@ async function open() {
   const sheets = new Set(media.sheets), loops = new Set(media.loops);
   games.forEach((g, i) => {
     const t = tile.get(g.id) ?? -1;
-    wasm.world_game(at, i, genres.indexOf(g.genre), t, (sheets.has(g.id) ? 1 : 0) | (loops.has(g.id) ? 2 : 0) | (film(g) ? 4 : 0), ...(t < 0 ? [.4, .3, .6] : glow(t)));
+    const flags = (sheets.has(g.id) ? 1 : 0) | (loops.has(g.id) ? 2 : 0) | (film(g) ? 4 : 0);
+    wasm.world_game(at, i, genres.indexOf(g.genre), t, flags, ...(t < 0 ? [.4, .3, .6] : glow(t)), g.doorFocus ?? .5);
   });
   host.texture(1, 0, 0, atlas);
   atlas.close();

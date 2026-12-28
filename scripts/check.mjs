@@ -5,6 +5,7 @@ import "../games.js";
 const games = globalThis.arcadeGames;
 const apks = games.filter(game => game.apk !== undefined);
 const covers = new Set(await readdir(new URL("../assets/covers/", import.meta.url)));
+const previews = new Set(await readdir(new URL("../assets/previews/", import.meta.url)));
 const unique = key => assert.equal(new Set(games.map(g => g[key])).size, games.length, "Duplicate " + key);
 unique("id");
 unique("play");
@@ -34,6 +35,9 @@ for (const game of games) {
     checkURL("https://github.com/nearbycoder/" + game.repo + "/tree/main/" + game.source, "source", game.id);
   }
   assert.ok(covers.delete(game.id + ".webp"), "Missing cover for " + game.id);
+  if (game.doorFocus !== undefined) {
+    assert.ok(Number.isFinite(game.doorFocus) && game.doorFocus >= 0 && game.doorFocus <= 1, game.id + " has an invalid door focus");
+  }
   assert.ok(!(game.trailer && game.preview), game.id + " needs one video at most");
   assert.ok(!game.captions || game.trailer || game.preview, game.id + " has captions without video");
   if (game.defaultCaptions !== undefined) {
@@ -44,7 +48,13 @@ for (const game of games) {
     assert.match(game.apk, /\.apk$/i, game.id + " needs a direct APK URL");
     checkURL(game.apk, "apk", game.id);
   }
-  if (game.trailer || game.preview) checkURL(game.trailer || game.preview, "video", game.id);
+  if (game.preview?.startsWith("assets/")) {
+    assert.equal(game.preview, `assets/previews/${game.id}.mp4`);
+    assert.ok(previews.delete(game.id + ".mp4"), "Missing preview for " + game.id);
+    checkURL("https://games.nearbycoder.com/" + game.preview, "video", game.id);
+  } else if (game.trailer || game.preview) {
+    checkURL(game.trailer || game.preview, "video", game.id);
+  }
   for (const url of Object.values(game.captions || {})) checkURL(url, "captions", game.id);
   if (game.sound) {
     assert.ok(game.sound.text?.trim(), game.id + " needs a transcript for its sound");
@@ -56,6 +66,7 @@ for (const game of games) {
   }
 }
 assert.equal(covers.size, 0, "Unused covers: " + [...covers].join(", "));
+assert.equal(previews.size, 0, "Unused previews: " + [...previews].join(", "));
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 for (const [, file] of html.matchAll(/(?:src|href)="((?:assets\/|[a-z-]+\.(?:js|css))[^"]*)"/g)) {
   await readFile(new URL("../" + file, import.meta.url));

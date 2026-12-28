@@ -16,6 +16,7 @@ pub const ATRIUM_H: f32 = 12.0
 pub const DOOR_X: f32 = -1.95    // a door's centre within its bay
 pub const DOOR_W: f32 = 1.1      // half its width
 pub const DOOR_H: f32 = 2.75
+pub const LEAF_U: f32 = 0.23     // fraction of a widescreen cover on each sliding panel
 pub const ROOM_W: f32 = 3.2      // half a showroom's width
 pub const ROOM_D: f32 = 8.4
 pub const ROOM_H: f32 = 4.7
@@ -28,6 +29,7 @@ pub const NOBODY: u32 = 65535
 pub struct Game {
     pub genre: u32 = 0
     pub atlas: i32 = 0           // its tile in the cover atlas, or -1
+    pub door_focus: f32 = 0.5    // horizontal centre of the portrait crop
     pub media: u32 = 0           // 1 screenshots, 2 silent loop, 4 a video to watch
     pub title: u32 = 0           // its line in the sign texture
     pub r: f32 = 0.5             // the average colour of its cover
