@@ -1,0 +1,290 @@
+namespace world
+
+// A mesh under construction. Every vertex is sixteen floats: position, normal,
+// surface coordinates in metres, colour, material, its dial, and baked light.
+pub const STRIDE: u64 = 16
+
+// What a surface is made of. The shader has a branch for each.
+pub const PLAIN: f32 = 0.0
+pub const NEON: f32 = 1.0
+pub const FLOOR: f32 = 2.0
+pub const WALL: f32 = 3.0
+pub const METAL: f32 = 5.0
+pub const ROOF: f32 = 6.0
+pub const NIGHT: f32 = 7.0
+pub const PLANET: f32 = 8.0
+pub const VOXEL: f32 = 9.0
+
+@derive(Copy)
+pub struct Lamp { pub at: V3, pub glow: V3, pub reach: f32 }
+
+@derive(Copy)
+pub struct Look { pub mat: f32 = 0.0, pub dial: f32 = 0.0, pub color: V3 = V3 { x: 1.0, y: 1.0, z: 1.0 } }
+
+@repr(C) @derive(Copy)
+pub struct Part { pub first: u32 = 0, pub count: u32 = 0 }
+
+pub struct Builder {
+    pub verts: Vec<f32>
+    pub index: Vec<u32>
+    pub lamps: Vec<Lamp>
+    pub at: Frame          // where the cell stands in the world
+    pub on: Frame          // where the current piece stands in the cell
+    pub lift: f32
+    pub ambient: V3
+    pub half: f32          // shape of the cell, for soft corners
+    pub tall: f32
+    pub started: u64
+    pub u0: f32            // where surface coordinates start, so patterns run on
+    pub v0: f32
+    pub loose: bool        // made to be moved later: keep its own coordinates
+}
+
+pub fn Builder.new() -> Builder {
+    Builder {
+        verts: Vec.with_capacity<f32>(6000000), index: Vec.with_capacity<u32>(900000), lamps: Vec.with_capacity<Lamp>(600),
+        at: Frame {}, on: Frame {}, lift: 0.0, ambient: v3(0.05, 0.05, 0.09), half: 0.0, tall: 0.0, started: 0, u0: 0.0, v0: 0.0, loose: false
+    }
+}
+
+pub fn Builder.begin(mut b: Builder, at: Frame) {
+    b.at = at
+    b.on = Frame {}
+    b.lift = 0.0
+    b.started = b.index.len()
+    b.lamps.clear()
+}
+pub fn Builder.finish(b: Builder) -> Part { Part { first: b.started.to_u32(), count: (b.index.len() - b.started).to_u32() } }
+
+pub fn Builder.lamp(mut b: Builder, at: V3, glow: V3, reach: f32) {
+    let p = b.on.inner(v3(at.x, at.y + b.lift, at.z))
+    b.lamps.push(Lamp { at: p, glow: glow, reach: reach })
+}
+
+// Light falling on one point: every lamp nearby, wrapped a little around the
+// surface, with corners held back so that walls meet floors softly.
+priv fn Builder.shade(b: Builder, p: V3, n: V3) -> V3 {
+    let r = b.ambient.x
+    let g = b.ambient.y
+    let l = b.ambient.z
+    for i in 0..b.lamps.len() {
+        let lamp = b.lamps[i]
+        let dz = lamp.at.z - p.z
+        if dz > lamp.reach || dz < 0.0 - lamp.reach { continue }
+        let dx = lamp.at.x - p.x
+        let dy = lamp.at.y - p.y
+        let d2 = dx * dx + dy * dy + dz * dz
+        if d2 > lamp.reach * lamp.reach { continue }
+        let d = d2.sqrt() + 0.001
+        let facing = (dx * n.x + dy * n.y + dz * n.z) / d * 0.75 + 0.25
+        if facing <= 0.0 { continue }
+        let edge = 1.0 - d2 / (lamp.reach * lamp.reach)
+        let k = facing * edge * edge / (d2 + 0.55)
+        r += lamp.glow.x * k
+        g += lamp.glow.y * k
+        l += lamp.glow.z * k
+    }
+    let hush: f32 = 1.0
+    if b.tall > 0.0 {
+        let floor = sat(p.y / 0.9)
+        let roof = sat((b.tall - p.y) / 1.2)
+        let side = sat((b.half - p.x.abs()) / 0.9)
+        hush = mix(1.0, 0.5 + 0.5 * floor, 1.0 - n.y.abs()) * mix(1.0, 0.65 + 0.35 * roof, 1.0 - n.y.abs()) * mix(1.0, 0.45 + 0.55 * side, n.y.abs())
+    }
+    v3(r * hush, g * hush, l * hush)
+}
+
+pub fn Builder.vertex(mut b: Builder, p: V3, n: V3, u: f32, v: f32, k: Look) -> u32 {
+    let id = (b.verts.len() / STRIDE).to_u32()
+    let q = b.on.inner(v3(p.x, p.y + b.lift, p.z))
+    let m = b.on.inner_dir(n)
+    let light = if k.mat == NEON || k.mat == NIGHT { v3(1.0, 1.0, 1.0) } else { b.shade(q, m) }
+    let w = if b.loose { q } else { b.at.out(q) }
+    let o = if b.loose { m } else { b.at.dir(m) }
+    b.verts.push(w.x)
+    b.verts.push(w.y)
+    b.verts.push(w.z)
+    b.verts.push(o.x)
+    b.verts.push(o.y)
+    b.verts.push(o.z)
+    b.verts.push(u)
+    b.verts.push(v)
+    b.verts.push(k.color.x)
+    b.verts.push(k.color.y)
+    b.verts.push(k.color.z)
+    b.verts.push(k.mat)
+    b.verts.push(k.dial)
+    b.verts.push(light.x)
+    b.verts.push(light.y)
+    b.verts.push(light.z)
+    id
+}
+
+pub fn Builder.tie(mut b: Builder, x: u32, y: u32, z: u32) {
+    b.index.push(x)
+    b.index.push(y)
+    b.index.push(z)
+}
+
+// A flat sheet from corner `o` along `du` and `dv`, split finely enough to hold light.
+pub fn Builder.sheet(mut b: Builder, o: V3, du: V3, dv: V3, n: V3, cell: f32, k: Look) {
+    let lu = length(du)
+    let lv = length(dv)
+    let nu = high(round_up(lu / cell), 1.0).to_u64()
+    let nv = high(round_up(lv / cell), 1.0).to_u64()
+    let base = (b.verts.len() / STRIDE).to_u32()
+    for j in 0..(nv + 1) {
+        for i in 0..(nu + 1) {
+            let s = i.to_f32() / nu.to_f32()
+            let t = j.to_f32() / nv.to_f32()
+            let _v = b.vertex(add(o, add(mul(du, s), mul(dv, t))), n, b.u0 + s * lu, b.v0 + t * lv, k)
+        }
+    }
+    let row = (nu + 1).to_u32()
+    for j in 0..nv.to_u32() {
+        for i in 0..nu.to_u32() {
+            let a = base + j * row + i
+            b.tie(a, a + 1, a + row + 1)
+            b.tie(a, a + row + 1, a + row)
+        }
+    }
+}
+
+pub fn Builder.quad(mut b: Builder, o: V3, du: V3, dv: V3, n: V3, k: Look) { b.sheet(o, du, dv, n, 1000.0, k) }
+
+// A box by its centre and half sizes.
+pub fn Builder.box(mut b: Builder, c: V3, h: V3, k: Look) {
+    let x = v3(h.x * 2.0, 0.0, 0.0)
+    let y = v3(0.0, h.y * 2.0, 0.0)
+    let z = v3(0.0, 0.0, h.z * 2.0)
+    let a = v3(c.x - h.x, c.y - h.y, c.z - h.z)
+    let e = v3(c.x + h.x, c.y + h.y, c.z + h.z)
+    b.quad(a, x, y, v3(0.0, 0.0, -1.0), k)
+    b.quad(a, z, y, v3(-1.0, 0.0, 0.0), k)
+    b.quad(a, x, z, v3(0.0, -1.0, 0.0), k)
+    b.quad(e, mul(x, -1.0), mul(y, -1.0), v3(0.0, 0.0, 1.0), k)
+    b.quad(e, mul(z, -1.0), mul(y, -1.0), v3(1.0, 0.0, 0.0), k)
+    b.quad(e, mul(x, -1.0), mul(z, -1.0), v3(0.0, 1.0, 0.0), k)
+}
+
+// A square bar between two points, for tubes, trims and ribs.
+pub fn Builder.bar(mut b: Builder, p: V3, q: V3, r: f32, k: Look) {
+    let d = unit(sub(q, p))
+    let side = if d.y.abs() > 0.9 { v3(1.0, 0.0, 0.0) } else { unit(cross(d, v3(0.0, 1.0, 0.0))) }
+    let up = unit(cross(side, d))
+    let along = sub(q, p)
+    for i in 0..4u32 {
+        let n = if i == 0 { side } else if i == 1 { up } else if i == 2 { mul(side, -1.0) } else { mul(up, -1.0) }
+        let t = if i % 2 == 0 { up } else { side }
+        let o = add(p, sub(mul(n, r), mul(t, r)))
+        b.sheet(o, along, mul(t, 2.0 * r), n, if k.mat == NEON { 1000.0 } else { 1.6 }, k)
+    }
+    b.quad(sub(sub(p, mul(side, r)), mul(up, r)), mul(side, 2.0 * r), mul(up, 2.0 * r), mul(d, -1.0), k)
+    b.quad(sub(sub(q, mul(side, r)), mul(up, r)), mul(side, 2.0 * r), mul(up, 2.0 * r), d, k)
+}
+
+// A round wall or cone standing at (x, z), and a flat ring.
+pub fn Builder.drum(mut b: Builder, x: f32, z: f32, y0: f32, y1: f32, r0: f32, r1: f32, sides: u32, k: Look) {
+    let base = (b.verts.len() / STRIDE).to_u32()
+    let slope = (r0 - r1) / high(y1 - y0, 0.001)
+    for i in 0..(sides + 1) {
+        let a = i.to_f32() / sides.to_f32() * TAU
+        let n = unit(v3(a.cos(), slope, a.sin()))
+        let u = a * high(r0, r1)
+        let _p = b.vertex(v3(x + a.cos() * r0, y0, z + a.sin() * r0), n, u, y0, k)
+        let _q = b.vertex(v3(x + a.cos() * r1, y1, z + a.sin() * r1), n, u, y1, k)
+    }
+    for i in 0..sides {
+        let o = base + i * 2
+        b.tie(o, o + 1, o + 3)
+        b.tie(o, o + 3, o + 2)
+    }
+}
+
+pub fn Builder.ring(mut b: Builder, x: f32, z: f32, y: f32, r0: f32, r1: f32, sides: u32, up: f32, k: Look) {
+    let base = (b.verts.len() / STRIDE).to_u32()
+    for i in 0..(sides + 1) {
+        let a = i.to_f32() / sides.to_f32() * TAU
+        let _p = b.vertex(v3(x + a.cos() * r0, y, z + a.sin() * r0), v3(0.0, up, 0.0), a * r1, r0, k)
+        let _q = b.vertex(v3(x + a.cos() * r1, y, z + a.sin() * r1), v3(0.0, up, 0.0), a * r1, r1, k)
+    }
+    for i in 0..sides {
+        let o = base + i * 2
+        b.tie(o, o + 1, o + 3)
+        b.tie(o, o + 3, o + 2)
+    }
+}
+
+pub fn Builder.ball(mut b: Builder, c: V3, r: f32, sides: u32, k: Look) {
+    let base = (b.verts.len() / STRIDE).to_u32()
+    let rows = sides / 2
+    for j in 0..(rows + 1) {
+        let e = (j.to_f32() / rows.to_f32() - 0.5) * PI
+        for i in 0..(sides + 1) {
+            let a = i.to_f32() / sides.to_f32() * TAU
+            let n = v3(e.cos() * a.cos(), e.sin(), e.cos() * a.sin())
+            let _v = b.vertex(add(c, mul(n, r)), n, i.to_f32() / sides.to_f32(), j.to_f32() / rows.to_f32(), k)
+        }
+    }
+    for j in 0..rows {
+        for i in 0..sides {
+            let o = base + j * (sides + 1) + i
+            b.tie(o, o + 1, o + sides + 2)
+            b.tie(o, o + sides + 2, o + sides + 1)
+        }
+    }
+}
+
+// Read a mascot's drawing as voxels.
+pub fn voxel(art: u64, x: i64, y: i64) -> u8 {
+    if x < 0 || y < 0 { return '.' }
+    let s: [u8] = ART[art]
+    let wide: u64 = 0
+    while wide < s.len() && s[wide] != '|' { wide += 1 }
+    let i = y.to_u64() * (wide + 1) + x.to_u64()
+    if x.to_u64() >= wide || i >= s.len() { return '.' }
+    s[i]
+}
+pub fn art_wide(art: u64) -> i64 {
+    let s: [u8] = ART[art]
+    let n: u64 = 0
+    while n < s.len() && s[n] != '|' { n += 1 }
+    n.to_i64()
+}
+pub fn art_tall(art: u64) -> i64 {
+    let s: [u8] = ART[art]
+    let n: i64 = 1
+    for i in 0..s.len() { if s[i] == '|' { n += 1 } }
+    n
+}
+priv fn paint(c: u8) -> V3 {
+    let all: [u8] = LETTERS
+    for i in 0..all.len() { if all[i] == c { return ink(PAINT[i]) } }
+    v3(1.0, 0.0, 1.0)
+}
+
+// Stand a mascot at the origin, centred, its feet at y = 0. Only faces that
+// touch air are made. `deep` is how many voxels thick it is.
+pub fn Builder.mascot(mut b: Builder, art: u64, size: f32, deep: f32) {
+    let w = art_wide(art)
+    let h = art_tall(art)
+    let z = size * deep * 0.5
+    for y in 0..h {
+        for x in 0..w {
+            let c = voxel(art, x, y)
+            if c == '.' { continue }
+            let k = Look { mat: VOXEL, dial: 0.0, color: paint(c) }
+            let px = (x.to_f32() - w.to_f32() * 0.5) * size
+            let py = (h - y - 1).to_f32() * size
+            let r = v3(size, 0.0, 0.0)
+            let u = v3(0.0, size, 0.0)
+            let d = v3(0.0, 0.0, z * 2.0)
+            b.quad(v3(px, py, 0.0 - z), r, u, v3(0.0, 0.0, -1.0), k)
+            b.quad(v3(px, py, z), r, u, v3(0.0, 0.0, 1.0), k)
+            if voxel(art, x - 1, y) == '.' { b.quad(v3(px, py, 0.0 - z), d, u, v3(-1.0, 0.0, 0.0), k) }
+            if voxel(art, x + 1, y) == '.' { b.quad(v3(px + size, py, 0.0 - z), d, u, v3(1.0, 0.0, 0.0), k) }
+            if voxel(art, x, y - 1) == '.' { b.quad(v3(px, py + size, 0.0 - z), r, d, v3(0.0, 1.0, 0.0), k) }
+            if voxel(art, x, y + 1) == '.' { b.quad(v3(px, py, 0.0 - z), r, d, v3(0.0, -1.0, 0.0), k) }
+        }
+    }
+}

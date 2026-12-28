@@ -1,0 +1,260 @@
+namespace world
+
+// Getting about: steps, doors, what you are looking at and what is playing.
+pub const WALK: f32 = 5.4
+pub const RUN: f32 = 10.5
+
+pub fn World.start(mut w: World) {
+    w.status.x = 0.0
+    w.status.z = w.apothem - 3.2
+    w.status.yaw = 0.0
+    w.status.pitch = 0.05
+    w.status.hall = NOBODY
+    w.status.room = NOBODY
+}
+
+// Stand in front of a game's door, facing it.
+pub fn World.visit(mut w: World, id: u32) {
+    if id >= w.count { return }
+    let g = w.games[id.to_u64()]
+    let p = g.at.out(v3(-0.3, 0.0, -5.0))
+    w.status.x = p.x
+    w.status.z = p.z
+    w.status.yaw = g.at.s.atan2(g.at.c)
+    w.status.pitch = 0.05
+    w.status.hall = g.hall
+    w.status.room = NOBODY
+    w.vx = 0.0
+    w.vz = 0.0
+    w.warp = 0.0
+    w.status.enter = NOBODY
+}
+// Stand at the mouth of a hall, looking down it.
+pub fn World.visit_hall(mut w: World, k: u32) {
+    if k >= w.genres { return }
+    let h = w.halls[k.to_u64()]
+    let p = h.at.out(v3(0.0, 0.0, w.apothem - 5.0))
+    w.status.x = p.x
+    w.status.z = p.z
+    w.status.yaw = h.yaw
+    w.status.pitch = 0.04
+    w.status.hall = NOBODY
+    w.status.room = NOBODY
+    w.vx = 0.0
+    w.vz = 0.0
+}
+// Put somebody back where they were, if that is somewhere you can stand.
+pub fn World.restore(mut w: World, x: f32, z: f32, yaw: f32, hall: u32) -> bool {
+    if x.is_nan() || z.is_nan() || yaw.is_nan() || x.abs() > 1000.0 || z.abs() > 1000.0 { return false }
+    if hall != NOBODY && hall >= w.genres { return false }
+    let s = stand(w, v3(x, 0.0, z), hall)
+    if !s.ok { return false }
+    w.status.x = x
+    w.status.z = z
+    w.status.yaw = yaw
+    w.status.pitch = 0.0
+    w.status.hall = s.hall
+    w.status.room = s.room
+    true
+}
+
+priv fn World.step(mut w: World, dx: f32, dz: f32) -> bool {
+    let p = v3(w.status.x + dx, 0.0, w.status.z + dz)
+    let s = stand(w, p, w.status.hall)
+    if !s.ok { return false }
+    w.status.x = p.x
+    w.status.z = p.z
+    w.status.hall = s.hall
+    w.status.room = s.room
+    true
+}
+
+// Walk at the wall beside a door and you are shown to the door. Walk at the
+// far wall of a showroom and you are shown to the portal.
+priv fn World.usher(mut w: World, dx: f32, dz: f32) -> bool {
+    if w.status.hall == NOBODY { return false }
+    let h = w.halls[w.status.hall.to_u64()]
+    let here = v3(w.status.x, 0.0, w.status.z)
+    for i in h.first.to_u64()..(h.first + h.count).to_u64() {
+        let id = w.order[i]
+        let g = w.games[id.to_u64()]
+        let r = g.at.back(here)
+        let to: f32 = 0.0
+        if w.status.room == id { if r.z < ROOM_D - 1.6 { continue } } else {
+            if w.status.room != NOBODY || r.z < -1.2 || r.z > 0.4 || r.x < DOOR_X - 1.3 || r.x > BAY * 0.5 { continue }
+            to = DOOR_X
+        }
+        // How hard you are pushing at it.
+        let push = dx * g.at.dir(v3(0.0, 0.0, 1.0)).x + dz * g.at.dir(v3(0.0, 0.0, 1.0)).z
+        let all = (dx * dx + dz * dz).sqrt()
+        if push < all * 0.75 || (to - r.x).abs() < 0.05 { continue }
+        let side = g.at.dir(v3(if to > r.x { 1.0 } else { -1.0 }, 0.0, 0.0))
+        return w.step(side.x * push, side.z * push)
+    }
+    false
+}
+
+// Try to go there; failing that, slide along whatever is in the way.
+pub fn World.travel(mut w: World, dx: f32, dz: f32) {
+    if w.step(dx, dz) { return }
+    if w.usher(dx, dz) { return }
+    let f = Frame {}
+    if w.status.hall != NOBODY { f = w.halls[w.status.hall.to_u64()].at } else {
+        // In the atrium the nearest wall decides which way is along.
+        let step = TAU / w.sides.to_f32()
+        let a = w.status.x.atan2(0.0 - w.status.z)
+        f = frame(0.0, 0.0, ((a - PI) / step).round() * step + PI)
+    }
+    let q = v3(dx * f.c + dz * f.s, 0.0, dx * f.s - dz * f.c)
+    if q.x.abs() > 0.00001 && w.step(q.x * f.c, q.x * f.s) { return }
+    if q.z.abs() > 0.00001 && w.step(q.z * f.s, 0.0 - q.z * f.c) { return }
+    // Round things: lean off to either side of them.
+    for i in 1..5u32 {
+        for sign in 0..2u32 {
+            let t = i.to_f32() * 0.35 * if sign == 0 { 1.0 } else { -1.0 }
+            let x = dx * t.cos() - dz * t.sin()
+            let z = dx * t.sin() + dz * t.cos()
+            if w.step(x * t.cos(), z * t.cos()) { return }
+        }
+    }
+    w.vx *= 0.6
+    w.vz *= 0.6
+}
+
+// Where a ray meets an upright rectangle, or a big number if it does not.
+priv fn hit(o: V3, d: V3, c: V3, r: V3, u: V3) -> f32 {
+    let n = cross(r, u)
+    let k = dot(n, d)
+    if k.abs() < 0.0001 { return 999.0 }
+    let t = dot(n, sub(c, o)) / k
+    if t < 0.05 { return 999.0 }
+    let p = sub(add(o, mul(d, t)), c)
+    if (dot(p, r) / dot(r, r)).abs() > 1.0 || (dot(p, u) / dot(u, u)).abs() > 1.0 { return 999.0 }
+    t
+}
+
+priv fn World.look(mut w: World) {
+    let wide = w.input.width
+    let tall = w.input.height
+    let fov: f32 = if wide > tall { 1.12 } else { 1.32 }
+    let k = (fov * 0.5).tan()
+    let f = ahead(w.status.yaw, w.status.pitch)
+    let r = v3(w.status.yaw.cos(), 0.0, w.status.yaw.sin())
+    let u = cross(r, f)
+    let d = unit(add(f, add(mul(r, w.input.aim_x * k * wide / tall), mul(u, w.input.aim_y * k))))
+    let o = v3(w.status.x, 1.68, w.status.z)
+    w.status.aim = 0
+    w.status.aimed = NOBODY
+    w.status.near = NOBODY
+    if w.status.hall == NOBODY {
+        let out = sub(v3(0.0, 1.5, w.apothem), o)
+        if length(out) < 3.4 && dot(unit(out), f) > 0.5 { w.status.aim = 4 }
+        return
+    }
+    let h = w.halls[w.status.hall.to_u64()]
+    let best: f32 = 0.35
+    if w.status.room != NOBODY { w.status.near = w.status.room } else {
+        for i in h.first.to_u64()..(h.first + h.count).to_u64() {
+            let id = w.order[i]
+            let g = w.games[id.to_u64()]
+            let q = g.at.back(o)
+            if q.x.abs() > BAY * 0.62 { continue }
+            // The one you face, not the one behind you.
+            let to = unit(sub(g.at.out(v3(0.0, 1.68, 0.0)), o))
+            let score = dot(to, f) - q.x.abs() * 0.05
+            if score > best { best = score; w.status.near = id }
+        }
+    }
+    let id = w.status.near
+    if id == NOBODY { return }
+    let g = w.games[id.to_u64()]
+    let up = v3(0.0, 1.0, 0.0)
+    let watch = g.media / 4 % 2 == 1
+    if w.status.room == NOBODY {
+        if watch && hit(o, d, g.at.out(v3(1.3, 1.95, -0.1)), g.at.dir(v3(1.6, 0.0, 0.0)), mul(up, 0.9)) < 8.0 { w.status.aim = 1 }
+        else {
+            for i in 0..3u32 { if hit(o, d, g.at.out(v3((i.to_f32() - 1.0) * 2.12, 4.28, -0.1)), g.at.dir(v3(0.91, 0.0, 0.0)), mul(up, 0.51)) < 8.0 { w.status.aim = 2 } }
+        }
+    } else {
+        let near: f32 = 20.0
+        let t = hit(o, d, g.at.out(v3(0.0 - ROOM_W + 0.14, 2.4, 4.0)), g.at.dir(v3(0.0, 0.0, 2.66)), mul(up, 1.5))
+        if watch && t < near { near = t; w.status.aim = 1 }
+        for i in 0..6u32 {
+            let p = g.at.out(picture(i))
+            if hit(o, d, p, g.at.dir(v3(0.0, 0.0, 0.98)), mul(up, 0.55)) < near { w.status.aim = 2 }
+        }
+        if hit(o, d, g.at.out(v3(0.0, 2.05, ROOM_D - 0.5)), g.at.dir(v3(1.6, 0.0, 0.0)), mul(up, 1.6)) < near { w.status.aim = 3 }
+    }
+    if w.status.aim != 0 { w.status.aimed = id }
+}
+
+pub fn World.step_time(mut w: World, dt: f32) needs { Host } {
+    w.time += dt
+    if w.time > 7200.0 { w.time -= 7200.0 }
+    let i = w.input
+    let busy = i.hold > 0.5 || w.status.enter != NOBODY
+    if !busy {
+        w.status.yaw = turn(0.0, w.status.yaw + i.yaw)
+        w.status.pitch = bound(w.status.pitch + i.pitch, -1.25, 1.35)
+    }
+    let speed = mix(WALK, RUN, sat(i.run))
+    let ix = if busy { 0.0 } else { bound(i.strafe, -1.0, 1.0) }
+    let iz = if busy { 0.0 } else { bound(i.walk, -1.0, 1.0) }
+    let size = high(1.0, (ix * ix + iz * iz).sqrt())
+    let s = w.status.yaw.sin()
+    let c = w.status.yaw.cos()
+    let gx = (ix * c + iz * s) / size * speed
+    let gz = (ix * s - iz * c) / size * speed
+    w.vx = ease(w.vx, gx, 11.0, dt)
+    w.vz = ease(w.vz, gz, 11.0, dt)
+    let ox = w.status.x
+    let oz = w.status.z
+    let far = (w.vx * w.vx + w.vz * w.vz).sqrt() * dt
+    let parts = round_up(far / 0.12).to_u32()
+    for _k in 0..parts { w.travel(w.vx * dt / parts.to_f32(), w.vz * dt / parts.to_f32()) }
+    let mx = w.status.x - ox
+    let mz = w.status.z - oz
+    let gone = (mx * mx + mz * mz).sqrt()
+    w.status.speed = gone / high(dt, 0.0001)
+    let was = w.stride
+    w.stride += gone / 1.45
+    if (w.stride * 1.0).floor() > (was * 1.0).floor() { w.status.steps += 1 }
+    if w.stride > 4096.0 { w.stride -= 4096.0 }
+    w.bob = ease(w.bob, (w.stride * TAU).sin() * 0.028 * sat(w.status.speed / 4.0), 14.0, dt)
+    w.lean = ease(w.lean, (ix * 0.012), 6.0, dt)
+
+    let here = v3(w.status.x, 0.0, w.status.z)
+    for n in 0..w.count.to_u64() {
+        let g = w.games[n]
+        let q = g.at.back(here)
+        let same = g.hall == w.status.hall
+        w.games[n].near = length(v3(q.x, 0.0, q.z)) + if same || w.status.hall == NOBODY { 0.0 } else { 40.0 }
+        // Doors know you are coming, and stay open for as long as you are inside.
+        let dx = q.x - DOOR_X
+        let close = same && q.z > -2.9 && q.z < 0.2 && dx.abs() < 1.7
+        let want: f32 = if (close && w.status.enter == NOBODY) || w.status.room == n.to_u32() { 1.0 } else { 0.0 }
+        if want > 0.5 && g.open < 0.01 { w.status.doors += 1 }
+        w.games[n].open = if i.calm > 0.5 { ease(g.open, want, 30.0, dt) } else { ease(g.open, want, if want > 0.5 { 6.5 } else { 4.0 }, dt) }
+        if w.games[n].open < 0.002 { w.games[n].open = 0.0 }
+    }
+    if !busy { w.look() }
+
+    // The screen you are standing at comes on.
+    let show = if w.status.near != NOBODY && w.games[w.status.near.to_u64()].media / 2 % 2 == 1 { w.status.near } else { NOBODY }
+    if show != w.tv {
+        w.tv_on = ease(w.tv_on, 0.0, 12.0, dt)
+        if w.tv_on < 0.05 {
+            w.tv = show
+            w.tv_ready = 0
+            w.tv_on = 0.0
+            Host.tv(show)
+        }
+    } else if w.tv != NOBODY && w.tv_ready == 1 { w.tv_on = low(1.0, w.tv_on + dt * 1.8) }
+
+    // Through the portal.
+    if w.status.room != NOBODY && w.status.enter == NOBODY {
+        let q = w.games[w.status.room.to_u64()].at.back(here)
+        if q.z > ROOM_D - 1.25 && q.x.abs() < 1.35 { w.status.enter = w.status.room }
+    }
+    w.warp = if w.status.enter == NOBODY { ease(w.warp, 0.0, 6.0, dt) } else { low(1.0, w.warp + dt * 1.35) }
+}

@@ -61,6 +61,18 @@ for (const [, file] of html.matchAll(/(?:src|href)="((?:assets\/|[a-z-]+\.(?:js|
   await readFile(new URL("../" + file, import.meta.url));
 }
 
+// The 3D arcade makes a door for every game by itself. Pictures are extra, so
+// a game without them is worth a word but is not an error.
+const world = new URL("../world/", import.meta.url);
+const page = await readFile(new URL("index.html", world), "utf8");
+for (const [, file] of page.matchAll(/(?:src|href)="((?!https?:|#)[^"]+\.[a-z0-9]+)"/g)) await readFile(new URL(file, world));
+const media = JSON.parse(await readFile(new URL("media/media.json", world), "utf8"));
+if (!(await readFile(new URL("world.wasm", world))).subarray(0, 4).equals(Buffer.from("\0asm"))) throw new Error("world/world.wasm is not WebAssembly");
+for (const id of media.sheets) await readFile(new URL(`media/sheets/${id}.webp`, world));
+for (const id of media.loops) await readFile(new URL(`media/loops/${id}.mp4`, world));
+const bare = games.filter(g => !media.atlas.includes(g.id) || !media.sheets.includes(g.id) || ((g.trailer || g.preview) && !media.loops.includes(g.id))).map(g => g.id);
+if (bare.length) console.warn("The 3D arcade has no pictures yet for " + bare.join(", ") + ". Run node world/tools/media.mjs.");
+
 console.log(games.length, "games,", apks.length, "Android APKs,", games.filter(g => g.vr).length, "VR games,", games.filter(g => g.blood).length, "in Blood,", games.filter(g => g.trailer).length, "trailers,",
   games.filter(g => g.preview).length, "previews,", games.filter(g => g.captions).length, "captioned videos.");
 

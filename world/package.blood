@@ -1,0 +1,11 @@
+Package {
+    name: "world"
+    src: "src"
+    caps: []
+    test_caps: []
+    ffi: Ffi {
+        symbols: ["world_*", "host_*"]
+        common: Link { ld_flags: ["--allow-undefined"] }
+    }
+    toolchain: "0.0.24"
+}

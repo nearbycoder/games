@@ -1,0 +1,86 @@
+namespace world
+
+// A catalog of `games` spread unevenly over `genres`, as the real one is.
+priv fn sample(mut w: World, games: u32, genres: u32) {
+    w.count = games
+    w.genres = genres
+    for i in 0..games.to_u64() {
+        let a = chance(i.to_u32())
+        w.games[i] = Game { genre: if i.to_u32() < genres { i.to_u32() } else { (a * a * genres.to_f32()).to_u32() }, title: i.to_u32() }
+    }
+    plan(mut w)
+    w.start()
+}
+
+test "every game has a door you can stand at, enter and leave" {
+    for size in [1u32, 13, 197, 640] {
+        let w = World {}
+        sample(mut w, size, std.num.min(size, 13))
+        for id in 0..size {
+            w.visit(id)
+            let s = stand(w, v3(w.status.x, 0.0, w.status.z), w.status.hall)
+            assert(s.ok && s.room == NOBODY)
+            // Shut, the door is a wall. Open, it leads to this game and no other.
+            let g = w.games[id.to_u64()]
+            let sill = g.at.out(v3(DOOR_X, 0.0, 0.2))
+            assert(!stand(w, sill, g.hall).ok)
+            w.games[id.to_u64()].open = 1.0
+            assert(stand(w, sill, g.hall).room == id)
+            assert(stand(w, g.at.out(v3(0.0, 0.0, 5.0)), g.hall).room == id)
+            assert(!stand(w, g.at.out(v3(2.5, 0.0, 0.1)), g.hall).ok)
+            w.games[id.to_u64()].open = 0.0
+        }
+    }
+}
+
+test "walking straight at any bay takes you through its door to the portal" {
+    let w = World {}
+    sample(mut w, 197, 13)
+    for id in 0..197u32 {
+        w.visit(id)
+        w.games[id.to_u64()].open = 1.0
+        let d = w.games[id.to_u64()].at.dir(v3(0.0, 0.0, 1.0))
+        for _i in 0..260u32 { w.travel(d.x * 0.1, d.z * 0.1) }
+        assert(w.status.room == id)
+        let q = w.games[id.to_u64()].at.back(v3(w.status.x, 0.0, w.status.z))
+        assert(q.z > ROOM_D - 1.25 && q.x.abs() < 1.35)
+    }
+}
+
+test "every hall can be reached from the atrium and nothing traps you" {
+    let w = World {}
+    sample(mut w, 197, 13)
+    for k in 0..13u32 {
+        w.visit_hall(k)
+        assert(stand(w, v3(w.status.x, 0.0, w.status.z), NOBODY).ok)
+        let d = ahead(w.halls[k.to_u64()].yaw, 0.0)
+        for _i in 0..80u32 { w.travel(d.x * 0.1, d.z * 0.1) }
+        assert(w.status.hall == k)
+        for _i in 0..90u32 { w.travel(0.0 - d.x * 0.1, 0.0 - d.z * 0.1) }
+        assert(w.status.hall == NOBODY)
+    }
+}
+
+test "a remembered place is only used if you can stand there" {
+    let w = World {}
+    sample(mut w, 197, 13)
+    w.visit(20)
+    let x = w.status.x
+    let z = w.status.z
+    w.start()
+    assert(w.restore(x, z, 1.0, w.games[20].hall))
+    assert(!w.restore(0.0, 0.0, 0.0, NOBODY))
+    assert(!w.restore(5000.0, 0.0, 0.0, NOBODY))
+    assert(!w.restore(x, z, 0.0, 900))
+}
+
+test "sounds are finite, in range and not silent" {
+    for kind in 0..5u32 {
+        let out: Vec<f32> = Vec.with_capacity<f32>(sound_length(kind))
+        for _i in 0..sound_length(kind) { out.push(9.0) }
+        sound(kind, mut out)
+        let peak: f32 = 0.0
+        for x in out { assert(!x.is_nan()); peak = high(peak, x.abs()) }
+        assert(peak > 0.05 && peak < 1.0)
+    }
+}

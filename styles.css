@@ -166,6 +166,36 @@ h2 { font: 400 2rem/.96 var(--display); }
   font-size: clamp(.8rem, 1.1vw, .95rem);
   font-weight: 600;
 }
+/* The way into the 3D arcade */
+.walk-key {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  max-width: max-content;
+  min-height: 46px;
+  margin: 0 20% 4px;
+  padding: 0 20px 2px;
+  color: #2c1c00;
+  background: #ffcf3d;
+  border: 2px solid #ffe88c;
+  border-radius: 6px;
+  box-shadow: inset 0 2px #fff0a8, 0 3px 0 #8a5a00, 0 0 26px #ffb52e55;
+  font: 400 1.65rem/1 var(--display);
+  white-space: nowrap;
+}
+.walk-key .icon { width: 18px; height: 20px; }
+.walk-key:hover { filter: brightness(1.1); }
+.walk-key:active { transform: translateY(2px); }
+/* Short windows keep the first row of games in view, so it joins the line below. */
+@media (min-width: 1011px) and (max-height: 880px) {
+  .marquee { min-height: 192px; }
+  .keys { align-items: center; }
+  .walk-key { flex-basis: auto; margin: 0; min-height: 40px; font-size: 1.45rem; padding-inline: 15px; }
+}
+@media (max-width: 1240px) and (min-height: 881px), (max-width: 1010px) { .mark { padding-block: 26px 14px; } .marquee.marquee { height: auto; } }
+@media (max-width: 680px) { .mark { padding-block: 34px 6px; } .walk-key { font-size: 1.5rem; min-height: 44px; } }
 .android-key .icon { color: var(--android); width: 21px; height: 14px; }
 .vr-key { position: relative; }
 .vr-key::after { content: ""; position: absolute; inset: -5px 0; }

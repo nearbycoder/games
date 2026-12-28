@@ -1,0 +1,491 @@
+namespace world
+
+// Builders for the parts of the arcade. Halls and the atrium are built in
+// place; the showroom, mascots and planet are built once and moved about.
+priv fn look(mat: f32, dial: f32, color: V3) -> Look { Look { mat: mat, dial: dial, color: color } }
+priv fn neon(color: V3, k: f32) -> Look { Look { mat: NEON, dial: 0.0, color: mul(color, k) } }
+priv fn dark() -> V3 { v3(0.035, 0.03, 0.07) }
+priv fn steel() -> V3 { v3(0.16, 0.15, 0.27) }
+
+// The outline of a hall from the foot of the left wall, over, and down again.
+pub fn outline(roof: u32, i: u64) -> V3 {
+    if i == 0 { return v3(0.0 - HALL_W, 0.0, 0.0) }
+    if i == 11 { return v3(HALL_W, 0.0, 0.0) }
+    let t = (i - 1).to_f32() / 9.0
+    let x = mix(0.0 - HALL_W, HALL_W, t)
+    match roof {
+        1 => v3(0.0 - (t * PI).cos() * HALL_W, WALL_H + (t * PI).sin() * 1.7, 0.0)
+        2 => v3(x, WALL_H + low(1.05, (HALL_W - x.abs()) * 0.8), 0.0)
+        3 => v3(x, WALL_H + (HALL_W - x.abs()) * 0.55, 0.0)
+        _ => v3(x, WALL_H + if i == 1 || i == 10 { 0.0 } else { 0.45 }, 0.0)
+    }
+}
+
+
+// A point on the outline, drawn a little into the hall.
+priv fn inset(p: V3, by: f32, z: f32) -> V3 { v3(p.x * (1.0 - by / HALL_W), if p.y < 0.1 { 0.0 } else { p.y - by }, z) }
+
+// A lit frame around a picture on a wall, facing you.
+priv fn mount(mut b: Builder, x: f32, y: f32, w: f32, h: f32, rim: V3) {
+    b.box(v3(x, y, -0.045), v3(w + 0.09, h + 0.09, 0.045), look(METAL, 0.2, dark()))
+    b.box(v3(x, y - h - 0.115, -0.07), v3(w + 0.09, 0.018, 0.05), neon(rim, 1.5))
+}
+
+priv fn doorway(mut b: Builder, glow: V3, spark: V3) {
+    let k = look(METAL, 0.5, steel())
+    let y = DOOR_H * 0.5
+    b.box(v3(DOOR_X - DOOR_W - 0.13, y, 0.05), v3(0.13, y, 0.27), k)
+    b.box(v3(DOOR_X + DOOR_W + 0.13, y, 0.05), v3(0.13, y, 0.27), k)
+    b.box(v3(DOOR_X, DOOR_H + 0.11, 0.05), v3(DOOR_W + 0.26, 0.11, 0.27), k)
+    let e = DOOR_W + 0.05
+    b.box(v3(DOOR_X - e, y, -0.235), v3(0.028, y, 0.028), neon(glow, 3.2))
+    b.box(v3(DOOR_X + e, y, -0.235), v3(0.028, y, 0.028), neon(glow, 3.2))
+    b.box(v3(DOOR_X, DOOR_H + 0.03, -0.235), v3(e, 0.028, 0.028), neon(glow, 3.2))
+    b.box(v3(DOOR_X, 0.012, -0.2), v3(DOOR_W, 0.012, 0.035), neon(spark, 1.6))
+}
+
+// Wall with a rectangular hole: x0..x1 wide, 0..top tall, hole a..z up to h.
+priv fn pierced(mut b: Builder, x0: f32, x1: f32, top: f32, a: f32, z: f32, h: f32, n: f32, at: f32, cell: f32, u: f32, k: Look) {
+    let up = v3(0.0, 0.0, n)
+    b.u0 = u
+    b.v0 = 0.0
+    b.sheet(v3(x0, 0.0, at), v3(a - x0, 0.0, 0.0), v3(0.0, top, 0.0), up, cell, k)
+    b.u0 = u + z - x0
+    b.sheet(v3(z, 0.0, at), v3(x1 - z, 0.0, 0.0), v3(0.0, top, 0.0), up, cell, k)
+    b.u0 = u + a - x0
+    b.v0 = h
+    b.sheet(v3(a, h, at), v3(z - a, 0.0, 0.0), v3(0.0, top - h, 0.0), up, cell, k)
+    b.u0 = 0.0
+    b.v0 = 0.0
+}
+
+pub fn build_hall(mut b: Builder, w: World, k: u64) -> Part {
+    let h = w.halls[k]
+    let t = THEMES[h.theme.to_u64()]
+    let glow = ink(t.glow)
+    let spark = ink(t.spark)
+    let wall = ink(t.wall)
+    let a = w.apothem
+    let far = a + h.length
+    b.begin(h.at)
+    b.half = HALL_W
+    b.tall = 6.6
+    b.ambient = add(mul(wall, 0.32), mul(glow, 0.022))
+
+    // Light first, so that everything built afterwards can stand in it.
+    for i in 0..(h.bays + 2) {
+        let z = a + LOBBY + (i.to_f32() - 0.5) * BAY
+        b.lamp(v3(-2.7, 4.7, z), mul(glow, 2.5), 8.5)
+        b.lamp(v3(2.7, 4.7, z), mul(glow, 2.5), 8.5)
+        b.lamp(v3(-3.5, 0.3, z), mul(spark, 0.55), 4.0)
+        b.lamp(v3(3.5, 0.3, z), mul(spark, 0.55), 4.0)
+    }
+    b.lamp(v3(0.0, 2.8, far - 1.6), v3(1.5, 0.5, 2.6), 9.0)
+    for i in h.first.to_u64()..(h.first + h.count).to_u64() {
+        let g = w.games[w.order[i].to_u64()]
+        let sign: f32 = if g.side == 0 { -1.0 } else { 1.0 }
+        b.on = frame(sign * HALL_W, a + LOBBY + (g.bay.to_f32() + 0.5) * BAY, sign * PI * 0.5)
+        let shine = mul(v3(g.r + 0.05, g.g + 0.05, g.b + 0.05), 2.6 / high(0.25, (g.r + g.g + g.b) / 3.0 + 0.1))
+        b.lamp(v3(1.3, 1.9, -0.95), shine, 6.5)
+        b.lamp(v3(1.0, 4.2, -0.8), mul(shine, 0.35), 5.0)
+        b.lamp(v3(DOOR_X, 1.7, -0.75), mul(glow, 1.7), 5.0)
+    }
+    b.on = Frame {}
+
+    b.sheet(v3(0.0 - HALL_W, 0.0, a), v3(HALL_W * 2.0, 0.0, 0.0), v3(0.0, 0.0, h.length), v3(0.0, 1.0, 0.0), 0.62, look(FLOOR, t.floor.to_f32(), v3(1.0, 1.0, 1.0)))
+    // Ceiling, in strips along the outline.
+    for i in 1..10u64 {
+        let p = outline(t.roof, i)
+        let q = outline(t.roof, i + 1)
+        let d = sub(q, p)
+        let n = unit(v3(d.y, 0.0 - d.x, 0.0))
+        b.u0 = i.to_f32()
+        b.sheet(v3(p.x, p.y, a), d, v3(0.0, 0.0, h.length), n, 1.1, look(ROOF, t.roof.to_f32(), mul(wall, 0.85)))
+    }
+    b.u0 = 0.0
+
+    let skin = look(WALL, t.panel.to_f32(), wall)
+    for side in 0..2u32 {
+        let sign: f32 = if side == 0 { -1.0 } else { 1.0 }
+        for lobby in 0..2u32 {
+            let z = if lobby == 0 { a + LOBBY * 0.5 } else { far - LOBBY * 0.5 }
+            b.on = frame(sign * HALL_W, z, sign * PI * 0.5)
+            b.sheet(v3(LOBBY * -0.5, 0.0, 0.0), v3(LOBBY, 0.0, 0.0), v3(0.0, WALL_H, 0.0), v3(0.0, 0.0, -1.0), 0.7, skin)
+            b.box(v3(0.0, 0.16, -0.05), v3(LOBBY * 0.5, 0.16, 0.05), look(METAL, 0.3, steel()))
+            b.box(v3(0.0, 0.35, -0.05), v3(LOBBY * 0.5, 0.022, 0.04), neon(spark, 2.2))
+        }
+        for bay in 0..h.bays {
+            b.on = frame(sign * HALL_W, a + LOBBY + (bay.to_f32() + 0.5) * BAY, sign * PI * 0.5)
+            let e = BAY * 0.5
+            if bay * 2 + side < h.count {
+                pierced(mut b, 0.0 - e, e, WALL_H, DOOR_X - DOOR_W, DOOR_X + DOOR_W, DOOR_H, -1.0, 0.0, 0.66, 0.0, skin)
+                doorway(mut b, glow, spark)
+                mount(mut b, 1.3, 1.95, 1.65, 0.928, spark)
+                for s in 0..3u32 { mount(mut b, (s.to_f32() - 1.0) * 2.12, 4.28, 0.95, 0.534, glow) }
+                let left = DOOR_X - DOOR_W - 0.27
+                let right = DOOR_X + DOOR_W + 0.27
+                b.box(v3((left - e) * 0.5, 0.16, -0.05), v3((left + e) * 0.5, 0.16, 0.05), look(METAL, 0.3, steel()))
+                b.box(v3((right + e) * 0.5, 0.16, -0.05), v3((e - right) * 0.5, 0.16, 0.05), look(METAL, 0.3, steel()))
+                b.box(v3((left - e) * 0.5, 0.35, -0.05), v3((left + e) * 0.5, 0.022, 0.04), neon(spark, 2.2))
+                b.box(v3((right + e) * 0.5, 0.35, -0.05), v3((e - right) * 0.5, 0.022, 0.04), neon(spark, 2.2))
+            } else {
+                b.sheet(v3(0.0 - e, 0.0, 0.0), v3(BAY, 0.0, 0.0), v3(0.0, WALL_H, 0.0), v3(0.0, 0.0, -1.0), 0.7, skin)
+                b.box(v3(0.0, 0.16, -0.05), v3(e, 0.16, 0.05), look(METAL, 0.3, steel()))
+                b.box(v3(0.0, 0.35, -0.05), v3(e, 0.022, 0.04), neon(spark, 2.2))
+                b.lift = 0.9
+                b.mascot(t.art.to_u64(), 0.25, 1.2)
+                b.lift = 0.0
+            }
+        }
+    }
+    b.on = Frame {}
+
+    // Ribs, each with a line of light on it.
+    for i in 0..(h.bays + 1) {
+        let z = a + LOBBY + i.to_f32() * BAY
+        for j in 0..11u64 {
+            let p = outline(t.roof, j)
+            let q = outline(t.roof, j + 1)
+            b.bar(inset(p, 0.08, z), inset(q, 0.08, z), 0.13, look(METAL, 0.4, steel()))
+            b.bar(inset(p, 0.215, z), inset(q, 0.215, z), 0.026, neon(if i % 2 == 0 { glow } else { spark }, 2.6))
+        }
+    }
+    // Long tubes where the walls meet the roof.
+    b.bar(v3(-3.8, WALL_H - 0.12, a + 0.4), v3(-3.8, WALL_H - 0.12, far), 0.03, neon(glow, 2.6))
+    b.bar(v3(3.8, WALL_H - 0.12, a + 0.4), v3(3.8, WALL_H - 0.12, far), 0.03, neon(glow, 2.6))
+
+    // Behind you as you walk in: the way back out.
+    let jamb = look(WALL, t.panel.to_f32(), wall)
+    b.box(v3(0.0 - (MOUTH_W + 0.6), 3.7, a + 0.22), v3(0.6, 3.7, 0.2), jamb)
+    b.box(v3(MOUTH_W + 0.6, 3.7, a + 0.22), v3(0.6, 3.7, 0.2), jamb)
+    b.box(v3(0.0, MOUTH_H + 1.5, a + 0.22), v3(MOUTH_W, 1.5, 0.2), jamb)
+    b.box(v3(0.0, MOUTH_H, a + 0.45), v3(MOUTH_W, 0.03, 0.03), neon(spark, 2.6))
+
+    // The far end is a window on the city, with somewhere to sit.
+    b.sheet(v3(0.0 - HALL_W, 0.0, far), v3(HALL_W * 2.0, 0.0, 0.0), v3(0.0, 7.6, 0.0), v3(0.0, 0.0, -1.0), 0.8, skin)
+    b.quad(v3(-3.1, 0.95, far - 0.04), v3(6.2, 0.0, 0.0), v3(0.0, 3.6, 0.0), v3(0.0, 0.0, -1.0), look(NIGHT, 1.0, glow))
+    for i in 0..5u32 { b.box(v3(-3.1 + i.to_f32() * 1.55, 2.75, far - 0.09), v3(0.05, 1.8, 0.06), look(METAL, 0.4, steel())) }
+    b.box(v3(0.0, 0.9, far - 0.14), v3(3.25, 0.07, 0.14), look(METAL, 0.4, steel()))
+    b.box(v3(0.0, 4.6, far - 0.09), v3(3.25, 0.07, 0.09), look(METAL, 0.4, steel()))
+    b.box(v3(0.0, 4.72, far - 0.12), v3(3.25, 0.03, 0.03), neon(glow, 2.8))
+    b.box(v3(0.0, 0.42, far - 0.55), v3(2.2, 0.07, 0.3), look(PLAIN, 0.0, mul(glow, 0.5)))
+    b.box(v3(-1.9, 0.18, far - 0.55), v3(0.08, 0.18, 0.26), look(METAL, 0.3, steel()))
+    b.box(v3(1.9, 0.18, far - 0.55), v3(0.08, 0.18, 0.26), look(METAL, 0.3, steel()))
+
+    for i in 0..h.plinths() {
+        let z = plinth_z(w, i)
+        b.drum(0.0, z, 0.0, 0.22, 0.82, 0.82, 24, look(METAL, 0.3, steel()))
+        b.ring(0.0, z, 0.22, 0.0, 0.82, 24, 1.0, look(METAL, 0.3, steel()))
+        b.drum(0.0, z, 0.22, 0.27, 0.8, 0.8, 24, neon(spark, 2.4))
+        b.drum(0.0, z, 0.22, 0.75, 0.55, 0.45, 24, look(METAL, 0.5, mul(wall, 1.2)))
+        b.drum(0.0, z, 0.75, 0.8, 0.5, 0.5, 24, neon(glow, 2.6))
+        b.ring(0.0, z, 0.8, 0.0, 0.5, 24, 1.0, look(METAL, 0.5, steel()))
+    }
+    b.finish()
+}
+
+// Palms with fairy lights wound up them.
+priv fn palm(mut b: Builder, x: f32, z: f32, seed: u32) {
+    b.on = frame(x, z, chance(seed) * TAU)
+    let cool = ink(if seed % 2 == 0 { 0xff62d0 } else { 0x5bf4cf })
+    let warm = ink(if seed % 2 == 0 { 0xffda53 } else { 0xff8fd8 })
+    b.drum(0.0, 0.0, 0.0, 0.5, 0.86, 0.98, 16, look(METAL, 0.4, steel()))
+    b.drum(0.0, 0.0, 0.5, 0.56, 0.99, 0.99, 16, neon(cool, 2.4))
+    b.ring(0.0, 0.0, 0.52, 0.0, 0.98, 16, 1.0, look(PLAIN, 0.0, v3(0.05, 0.03, 0.06)))
+    let tall = 3.7 + chance(seed + 9) * 0.9
+    let bend = 0.7
+    for i in 0..9u32 {
+        let t = i.to_f32() / 9.0
+        let wide = 0.16 - t * 0.05
+        let y = 0.5 + (t + 0.055) * tall
+        b.box(v3(t * t * bend, y, 0.0), v3(wide, tall / 18.0, wide), look(PLAIN, 0.0, if i % 2 == 0 { v3(0.62, 0.34, 0.3) } else { v3(0.42, 0.2, 0.24) }))
+        for n in 0..3u32 {
+            let a = (i * 3 + n).to_f32() * 0.9
+            b.box(v3(t * t * bend + a.sin() * (wide + 0.05), y + (n.to_f32() - 1.0) * tall / 27.0, a.cos() * (wide + 0.05)), v3(0.026, 0.026, 0.026), neon(if n % 2 == 0 { warm } else { cool }, 2.6))
+        }
+    }
+    for leaf in 0..9u32 {
+        let yaw = leaf.to_f32() * TAU / 9.0
+        for i in 0..8u32 {
+            let t = i.to_f32() / 7.0
+            let r = 0.12 + t * 1.9
+            let drop = t * t * 1.35 - t * 0.6
+            let p = v3(bend + yaw.sin() * r, 0.55 + tall - drop, yaw.cos() * r)
+            let wide = 0.21 * (1.0 - t) + 0.07
+            // Lit from below by the room, so they are given light of their own.
+            b.box(p, v3(wide, 0.045, wide), look(PLAIN, 0.0, if (i + leaf) % 2 == 0 { v3(0.22, 1.25, 0.82) } else { v3(0.14, 0.86, 0.86) }))
+            if i == 7 || i == 4 { b.box(v3(p.x, p.y - 0.09, p.z), v3(0.028, 0.028, 0.028), neon(if i == 7 { cool } else { warm }, 2.8)) }
+        }
+    }
+    b.on = Frame {}
+}
+
+priv fn machine(mut b: Builder, color: V3, glow: V3) {
+    let side = look(PLAIN, 0.0, color)
+    let k = look(METAL, 0.3, dark())
+    b.box(v3(-0.42, 0.95, 0.05), v3(0.035, 0.95, 0.38), side)
+    b.box(v3(0.42, 0.95, 0.05), v3(0.035, 0.95, 0.38), side)
+    b.box(v3(0.0, 0.45, 0.05), v3(0.39, 0.45, 0.3), k)
+    b.box(v3(0.0, 1.35, 0.22), v3(0.39, 0.55, 0.16), k)
+    b.box(v3(0.0, 0.93, -0.2), v3(0.42, 0.045, 0.24), side)
+    b.box(v3(-0.17, 1.06, -0.24), v3(0.018, 0.09, 0.018), look(METAL, 0.3, steel()))
+    b.box(v3(-0.17, 1.17, -0.24), v3(0.045, 0.045, 0.045), neon(glow, 1.4))
+    for i in 0..3u32 { b.box(v3(0.06 + i.to_f32() * 0.12, 0.99, -0.24), v3(0.035, 0.022, 0.035), neon(ink(PAINT[(i + 4).to_u64()]), 1.1)) }
+    b.box(v3(0.0, 1.83, -0.08), v3(0.39, 0.09, 0.28), k)
+    b.box(v3(0.0, 1.83, -0.37), v3(0.38, 0.085, 0.012), neon(glow, 1.6))
+    b.box(v3(0.0, 0.4, -0.262), v3(0.07, 0.11, 0.012), neon(ink(0xffda53), 0.7))
+}
+
+pub fn build_atrium(mut b: Builder, w: World) -> Part {
+    let a = w.apothem
+    let half = w.side_half()
+    let step = TAU / w.sides.to_f32()
+    let wall = ink(0x231c4c)
+    b.begin(Frame {})
+    b.half = 0.0
+    b.tall = 0.0
+    b.ambient = v3(0.032, 0.026, 0.075)
+    for k in 0..w.sides {
+        b.on = frame(0.0, 0.0, PI + k.to_f32() * step)
+        let c = side_theme(w, k)
+        b.lamp(v3(-2.6, 3.4, a - 1.2), mul(ink(c.glow), 3.0), 10.0)
+        b.lamp(v3(2.6, 3.4, a - 1.2), mul(ink(c.glow), 3.0), 10.0)
+        b.lamp(v3(0.0, 0.6, a - 0.8), mul(ink(c.glow), 1.6), 7.0)
+        b.lamp(v3(0.0, 8.6, a - 1.6), v3(1.7, 1.4, 2.4), 9.0)
+    }
+    b.on = Frame {}
+    b.lamp(v3(0.0, 5.0, 0.0), v3(14.0, 5.0, 16.0), 17.0)
+    for i in 0..8u32 { let y = i.to_f32() * TAU / 8.0; b.lamp(v3(y.sin() * 5.4, 0.7, y.cos() * 5.4), if i % 2 == 0 { v3(1.6, 0.35, 1.1) } else { v3(0.25, 1.4, 1.3) }, 7.0) }
+
+    // The floor follows the walls round.
+    let spokes = w.sides * 8
+    let base = (b.verts.len() / STRIDE).to_u32()
+    let rows: u32 = 24
+    for i in 0..(spokes + 1) {
+        let y = PI + (i.to_f32() / 8.0 - 0.5) * step
+        let into = (i.to_f32() / 8.0).fract() - 0.5
+        let reach = a / (into * step).cos()
+        for j in 0..(rows + 1) {
+            let r = reach * j.to_f32() / rows.to_f32()
+            let p = v3(y.sin() * r, 0.0, y.cos() * r)
+            let _v = b.vertex(p, v3(0.0, 1.0, 0.0), p.x, 0.0 - p.z, look(FLOOR, 20.0, v3(1.0, 1.0, 1.0)))
+        }
+    }
+    for i in 0..spokes { for j in 0..rows {
+        let o = base + i * (rows + 1) + j
+        b.tie(o, o + 1, o + rows + 2)
+        b.tie(o, o + rows + 2, o + rows + 1)
+    } }
+
+    for k in 0..w.sides {
+        b.on = frame(0.0, 0.0, PI + k.to_f32() * step)
+        let c = side_theme(w, k)
+        let glow = ink(c.glow)
+        let spark = ink(c.spark)
+        let skin = look(WALL, 9.0, wall)
+        let metal = look(METAL, 0.45, steel())
+        if side_hall(w, k) != NOBODY {
+            pierced(mut b, 0.0 - half, half, ATRIUM_H, 0.0 - MOUTH_W, MOUTH_W, MOUTH_H, -1.0, a, 0.9, 0.0, skin)
+        } else {
+            b.sheet(v3(0.0 - half, 0.0, a), v3(half * 2.0, 0.0, 0.0), v3(0.0, ATRIUM_H, 0.0), v3(0.0, 0.0, -1.0), 0.9, skin)
+        }
+        // A gate of light.
+        if side_hall(w, k) != NOBODY || k == 0 {
+            let top = MOUTH_H
+            let e = if k == 0 { 1.5 } else { MOUTH_W }
+            let roof = if k == 0 { 3.0 } else { top }
+            b.box(v3(0.0 - e - 0.2, roof * 0.5, a - 0.05), v3(0.2, roof * 0.5, 0.4), metal)
+            b.box(v3(e + 0.2, roof * 0.5, a - 0.05), v3(0.2, roof * 0.5, 0.4), metal)
+            b.box(v3(0.0, roof + 0.2, a - 0.05), v3(e + 0.4, 0.2, 0.4), metal)
+            for ring in 0..2u32 {
+                let d = 0.06 + ring.to_f32() * 0.24
+                let ink2 = if ring == 0 { glow } else { spark }
+                b.box(v3(0.0 - e - d, (roof + d) * 0.5, a - 0.48), v3(0.035, (roof + d) * 0.5, 0.035), neon(ink2, 3.4))
+                b.box(v3(e + d, (roof + d) * 0.5, a - 0.48), v3(0.035, (roof + d) * 0.5, 0.035), neon(ink2, 3.4))
+                b.box(v3(0.0, roof + d, a - 0.48), v3(e + d, 0.035, 0.035), neon(ink2, 3.4))
+            }
+        }
+        if side_hall(w, k) != NOBODY { b.box(v3(0.0, 5.78, a - 0.12), v3(4.0, 0.56, 0.12), look(METAL, 0.2, dark())) }
+        // Rails either side of the wall of covers.
+        b.box(v3(0.0, 6.72, a - 0.12), v3(half, 0.1, 0.16), metal)
+        b.box(v3(0.0, 6.72, a - 0.29), v3(half, 0.025, 0.02), neon(ink(0xff62d0), 2.6))
+        b.box(v3(0.0, 8.83, a - 0.05), v3(half - 0.45, 2.0, 0.06), look(PLAIN, 0.0, v3(0.012, 0.01, 0.03)))
+        b.box(v3(0.0, 11.0, a - 0.14), v3(half, 0.14, 0.2), metal)
+        b.box(v3(0.0, 11.0, a - 0.36), v3(half, 0.03, 0.02), neon(ink(0x5bf4cf), 2.6))
+        b.box(v3(0.0, 11.75, a - 0.2), v3(half, 0.28, 0.32), metal)
+        // Corner columns.
+        b.drum(half, a, 0.0, ATRIUM_H, 0.62, 0.62, 12, metal)
+        b.drum(half, a, 0.0, 0.5, 0.82, 0.76, 12, metal)
+        b.on = frame(0.0, 0.0, PI + (k.to_f32() + 0.5) * step)
+        let corner = a / (step * 0.5).cos()
+        b.box(v3(-0.2, 3.5, corner - 0.64), v3(0.035, 2.9, 0.035), neon(ink(0xff62d0), 3.0))
+        b.box(v3(0.2, 3.5, corner - 0.64), v3(0.035, 2.9, 0.035), neon(ink(0x5bf4cf), 3.0))
+        // Ribs of the open dome.
+        for i in 0..7u32 {
+            let t0 = i.to_f32() / 7.0 * PI * 0.5
+            let t1 = (i + 1).to_f32() / 7.0 * PI * 0.5
+            let p = v3(0.0, ATRIUM_H + t0.sin() * 8.5, 5.0 + (corner - 5.0) * t0.cos())
+            let q = v3(0.0, ATRIUM_H + t1.sin() * 8.5, 5.0 + (corner - 5.0) * t1.cos())
+            b.bar(p, q, 0.16, metal)
+            b.bar(v3(0.0, p.y - 0.2, p.z - 0.1), v3(0.0, q.y - 0.2, q.z - 0.1), 0.03, neon(ink(0xb06bff), 1.7))
+        }
+        let turn = step * 0.5
+        for i in 0..3u32 {
+            let t = (i.to_f32() + 1.0) / 7.0 * 2.0 * PI * 0.5
+            let r = 5.0 + (corner - 5.0) * t.cos()
+            let y = ATRIUM_H + t.sin() * 8.5
+            b.bar(v3(0.0, y, r), v3((turn * 2.0).sin() * r, y, (turn * 2.0).cos() * r), 0.07, metal)
+        }
+    }
+    b.on = Frame {}
+    b.drum(0.0, 0.0, 20.3, 20.7, 5.0, 5.0, 40, look(METAL, 0.4, steel()))
+    b.drum(0.0, 0.0, 20.2, 20.3, 4.95, 4.95, 40, neon(ink(0xff62d0), 2.0))
+
+    // The platform under the planet.
+    let deck = look(METAL, 0.6, v3(0.08, 0.06, 0.16))
+    for i in 0..3u32 {
+        let r = 4.9 - i.to_f32() * 0.7
+        let y = i.to_f32() * 0.22
+        b.drum(0.0, 0.0, y, y + 0.17, r, r, 56, deck)
+        b.drum(0.0, 0.0, y + 0.17, y + 0.22, r, r, 56, neon(ink(if i % 2 == 0 { 0xff62d0 } else { 0x5bf4cf }), 2.8))
+        b.ring(0.0, 0.0, y + 0.22, 0.0, r, 56, 1.0, deck)
+    }
+    b.drum(0.0, 0.0, 0.66, 1.0, 1.3, 1.0, 32, deck)
+    b.drum(0.0, 0.0, 1.0, 1.05, 1.0, 1.0, 32, neon(ink(0xb06bff), 4.0))
+    b.ring(0.0, 0.0, 1.04, 0.0, 1.0, 32, 1.0, neon(ink(0xb06bff), 1.8))
+
+    for i in 0..w.sides {
+        let p = planter(w, i)
+        palm(mut b, p.x, 0.0 - p.z, i)
+        for s in 0..2u32 {
+            let c = cabinet(w, i, s)
+            b.on = Frame { ox: c.ox, oz: 0.0 - c.oz, s: c.s, c: c.c }
+            let hue = THEMES[((i * 2 + s) % 13).to_u64()]
+            machine(mut b, mul(ink(hue.glow), 0.35), ink(hue.spark))
+            b.on = Frame {}
+        }
+    }
+    b.finish()
+}
+
+// Which hall opens in this side of the atrium? Side 0 is the front door.
+pub fn side_hall(w: World, side: u32) -> u32 {
+    for k in 0..w.genres { if slot_of(k, w.genres) == side { return k } }
+    NOBODY
+}
+pub fn side_theme(w: World, side: u32) -> Theme {
+    let h = side_hall(w, side)
+    if h == NOBODY { THEMES[13] } else { THEMES[w.halls[h.to_u64()].theme.to_u64()] }
+}
+
+// The room behind every door. Its light comes in three channels the shader
+// colours in for each game: red is the hall's neon, green the portal and blue
+// the screens, so one room serves them all.
+pub fn build_room(mut b: Builder) -> Part {
+    b.begin(Frame {})
+    b.loose = true
+    b.half = ROOM_W
+    b.tall = ROOM_H + 0.8
+    b.ambient = v3(0.055, 0.03, 0.045)
+    let red = v3(1.0, 0.0, 0.0)
+    let green = v3(0.0, 1.0, 0.0)
+    b.lamp(v3(-2.0, 2.4, 2.8), v3(0.0, 0.0, 2.3), 7.5)
+    b.lamp(v3(-2.0, 2.4, 5.4), v3(0.0, 0.0, 2.3), 7.5)
+    b.lamp(v3(2.3, 2.4, 2.8), v3(0.0, 0.0, 1.0), 6.0)
+    b.lamp(v3(2.3, 2.4, 5.4), v3(0.0, 0.0, 1.0), 6.0)
+    b.lamp(v3(0.0, 2.0, ROOM_D - 1.4), v3(0.0, 4.2, 0.0), 8.0)
+    for i in 0..3u32 {
+        let z = 1.6 + i.to_f32() * 2.6
+        b.lamp(v3(-2.4, 4.2, z), v3(1.7, 0.0, 0.0), 6.0)
+        b.lamp(v3(2.4, 4.2, z), v3(1.7, 0.0, 0.0), 6.0)
+    }
+    let skin = look(WALL, 8.0, v3(0.055, 0.045, 0.12))
+    let front: f32 = 0.32
+    let deep = ROOM_D - front
+    b.sheet(v3(0.0 - ROOM_W, 0.0, front), v3(ROOM_W * 2.0, 0.0, 0.0), v3(0.0, 0.0, deep), v3(0.0, 1.0, 0.0), 0.5, look(FLOOR, 21.0, v3(1.0, 1.0, 1.0)))
+    b.sheet(v3(DOOR_X - DOOR_W, 0.0, 0.0), v3(DOOR_W * 2.0, 0.0, 0.0), v3(0.0, 0.0, front), v3(0.0, 1.0, 0.0), 0.5, look(FLOOR, 21.0, v3(1.0, 1.0, 1.0)))
+    b.sheet(v3(0.0 - ROOM_W, ROOM_H, front), v3(ROOM_W * 2.0, 0.0, 0.0), v3(0.0, 0.0, deep), v3(0.0, -1.0, 0.0), 0.7, look(ROOF, 4.0, v3(0.05, 0.04, 0.11)))
+    b.sheet(v3(0.0 - ROOM_W, 0.0, front), v3(0.0, 0.0, deep), v3(0.0, ROOM_H, 0.0), v3(1.0, 0.0, 0.0), 0.5, skin)
+    b.sheet(v3(ROOM_W, 0.0, front), v3(0.0, 0.0, deep), v3(0.0, ROOM_H, 0.0), v3(-1.0, 0.0, 0.0), 0.5, skin)
+    b.sheet(v3(0.0 - ROOM_W, 0.0, ROOM_D), v3(ROOM_W * 2.0, 0.0, 0.0), v3(0.0, ROOM_H, 0.0), v3(0.0, 0.0, -1.0), 0.5, skin)
+    pierced(mut b, 0.0 - ROOM_W, ROOM_W, ROOM_H, DOOR_X - DOOR_W, DOOR_X + DOOR_W, DOOR_H, 1.0, front, 0.5, 0.0, skin)
+    let metal = look(METAL, 0.45, steel())
+    // Tubes round the ceiling and along the skirting.
+    for y in 0..2u32 {
+        let h = if y == 0 { ROOM_H - 0.12 } else { 0.1 }
+        let k = Look { mat: NEON, dial: 0.0, color: mul(red, if y == 0 { 2.8 } else { 1.8 }) }
+        b.box(v3(0.0 - ROOM_W + 0.05, h, ROOM_D * 0.5), v3(0.028, 0.028, deep * 0.5), k)
+        b.box(v3(ROOM_W - 0.05, h, ROOM_D * 0.5), v3(0.028, 0.028, deep * 0.5), k)
+        b.box(v3(0.0, h, ROOM_D - 0.05), v3(ROOM_W, 0.028, 0.028), k)
+        if y == 0 { b.box(v3(0.0, h, front + 0.05), v3(ROOM_W, 0.028, 0.028), k) }
+    }
+    // The big screen on the left, pictures on the right.
+    b.box(v3(0.0 - ROOM_W + 0.06, 2.4, 4.0), v3(0.07, 1.6, 2.78), look(METAL, 0.2, dark()))
+    b.box(v3(0.0 - ROOM_W + 0.12, 0.72, 4.0), v3(0.05, 0.02, 2.78), Look { mat: NEON, dial: 0.0, color: mul(red, 2.6) })
+    b.box(v3(0.0 - ROOM_W + 0.12, 4.08, 4.0), v3(0.05, 0.02, 2.78), Look { mat: NEON, dial: 0.0, color: mul(red, 2.6) })
+    b.box(v3(0.0 - ROOM_W + 0.5, 0.2, 4.0), v3(0.3, 0.2, 2.5), metal)
+    b.box(v3(0.0 - ROOM_W + 0.8, 0.38, 4.0), v3(0.015, 0.015, 2.5), Look { mat: NEON, dial: 0.0, color: mul(green, 1.8) })
+    for i in 0..6u32 {
+        let p = picture(i)
+        b.box(v3(ROOM_W - 0.03, p.y, p.z), v3(0.04, 0.6, 1.02), look(METAL, 0.2, dark()))
+        b.box(v3(ROOM_W - 0.06, p.y - 0.63, p.z), v3(0.04, 0.014, 1.02), Look { mat: NEON, dial: 0.0, color: mul(red, 1.6) })
+    }
+    // The portal stands on two steps under an arch.
+    let z = ROOM_D - 0.5
+    b.box(v3(0.0, 0.06, z - 0.15), v3(2.1, 0.06, 0.75), metal)
+    b.box(v3(0.0, 0.125, z - 0.88), v3(2.1, 0.012, 0.02), Look { mat: NEON, dial: 0.0, color: mul(green, 2.6) })
+    let n: u32 = 20
+    for i in 0..n {
+        let t0 = i.to_f32() / n.to_f32() * TAU
+        let t1 = (i + 1).to_f32() / n.to_f32() * TAU
+        let c = v3(0.0, 2.05, z)
+        let p = add(c, v3(t0.sin() * 1.78, t0.cos() * 1.78, 0.0))
+        let q = add(c, v3(t1.sin() * 1.78, t1.cos() * 1.78, 0.0))
+        b.bar(p, q, 0.14, metal)
+        let p2 = add(c, v3(t0.sin() * 1.6, t0.cos() * 1.6, -0.12))
+        let q2 = add(c, v3(t1.sin() * 1.6, t1.cos() * 1.6, -0.12))
+        b.bar(p2, q2, 0.035, Look { mat: NEON, dial: 0.0, color: mul(green, 4.0) })
+    }
+    b.loose = false
+    b.finish()
+}
+
+// Where the six pictures hang on a showroom's right-hand wall.
+pub fn picture(i: u32) -> V3 { v3(ROOM_W - 0.08, 3.12 - (i / 3).to_f32() * 1.42, 1.75 + (i % 3).to_f32() * 2.2) }
+
+pub fn build_mascot(mut b: Builder, art: u64) -> Part {
+    b.begin(Frame {})
+    b.loose = true
+    b.half = 0.0
+    b.tall = 0.0
+    b.ambient = v3(0.35, 0.33, 0.45)
+    b.lamp(v3(-2.0, 3.0, -2.5), v3(5.0, 4.6, 5.0), 12.0)
+    b.lamp(v3(2.5, 2.5, 2.0), v3(3.0, 3.2, 4.5), 12.0)
+    b.lamp(v3(0.0, -1.0, 0.0), v3(0.5, 0.3, 0.8), 6.0)
+    b.mascot(art, 0.1, 2.0)
+    b.loose = false
+    b.finish()
+}
+
+pub fn build_planet(mut b: Builder) -> Part {
+    b.begin(Frame {})
+    b.loose = true
+    b.half = 0.0
+    b.tall = 0.0
+    b.ambient = v3(0.25, 0.2, 0.4)
+    b.lamp(v3(-5.0, 4.0, -5.0), v3(40.0, 34.0, 44.0), 20.0)
+    b.lamp(v3(5.0, -3.0, 3.0), v3(26.0, 6.0, 20.0), 20.0)
+    b.ball(v3(0.0, 0.0, 0.0), 2.0, 48, look(PLANET, 0.0, v3(1.0, 1.0, 1.0)))
+    b.ring(0.0, 0.0, 0.0, 2.6, 3.7, 72, 1.0, look(PLANET, 1.0, v3(1.0, 1.0, 1.0)))
+    b.loose = false
+    b.finish()
+}
+
+// The night, seen from everywhere.
+pub fn build_sky(mut b: Builder) -> Part {
+    b.begin(Frame {})
+    b.loose = true
+    b.ball(v3(0.0, 0.0, 0.0), 180.0, 24, look(NIGHT, 0.0, v3(1.0, 1.0, 1.0)))
+    b.loose = false
+    b.finish()
+}

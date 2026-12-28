@@ -1,0 +1,271 @@
+namespace world
+
+// The floor plan. Halls leave a many-sided atrium like spokes, one per genre,
+// and every game gets a bay with a door in it. It is all worked out from the
+// catalog, so a new game gets a new door without anybody drawing one.
+pub const MOST_GAMES: u64 = 640
+pub const MOST_HALLS: u64 = 32
+
+pub const HALL_W: f32 = 4.0      // half the width of a hall
+pub const WALL_H: f32 = 5.15     // where walls turn into ceiling
+pub const BAY: f32 = 6.6         // one game's stretch of wall
+pub const LOBBY: f32 = 3.4       // plain wall before the first bay and after the last
+pub const MOUTH_W: f32 = 3.3     // half the opening into a hall
+pub const MOUTH_H: f32 = 4.7
+pub const ATRIUM_H: f32 = 12.0
+pub const DOOR_X: f32 = -1.95    // a door's centre within its bay
+pub const DOOR_W: f32 = 1.1      // half its width
+pub const DOOR_H: f32 = 2.75
+pub const ROOM_W: f32 = 3.2      // half a showroom's width
+pub const ROOM_D: f32 = 8.4
+pub const ROOM_H: f32 = 4.7
+pub const HEART: f32 = 5.0       // the round platform in the middle of the atrium
+pub const BODY: f32 = 0.36       // how much room you take up
+pub const NOBODY: u32 = 65535
+
+// What the catalog says about a game (written by the page), then what we made of it.
+@repr(C) @derive(Copy)
+pub struct Game {
+    pub genre: u32 = 0
+    pub atlas: i32 = 0           // its tile in the cover atlas, or -1
+    pub media: u32 = 0           // 1 screenshots, 2 silent loop, 4 a video to watch
+    pub title: u32 = 0           // its line in the sign texture
+    pub r: f32 = 0.5             // the average colour of its cover
+    pub g: f32 = 0.5
+    pub b: f32 = 0.5
+    pub hall: u32 = 0
+    pub bay: u32 = 0
+    pub side: u32 = 0
+    pub at: Frame = Frame {}     // stands on the wall at the bay's centre, looking in
+    pub open: f32 = 0.0
+    pub shots: i32 = -1          // which texture slot holds its screenshots
+    pub cover: i32 = -1
+    pub near: f32 = 999.0
+}
+
+@repr(C) @derive(Copy)
+pub struct Hall {
+    pub genre: u32 = 0
+    pub theme: u32 = 0
+    pub name: u32 = 0            // line in the sign texture
+    pub first: u32 = 0           // its games are order[first .. first + count]
+    pub count: u32 = 0
+    pub bays: u32 = 0
+    pub length: f32 = 0.0
+    pub yaw: f32 = 0.0
+    pub at: Frame = Frame {}
+    pub seen: u32 = 0
+}
+
+// The first record the page reads after every frame.
+@repr(C) @derive(Copy)
+pub struct Status {
+    pub x: f32 = 0.0
+    pub z: f32 = 0.0
+    pub yaw: f32 = 0.0
+    pub pitch: f32 = 0.0
+    pub hall: u32 = 65535        // the hall you are in, or NOBODY in the atrium
+    pub room: u32 = 65535        // the showroom you are in
+    pub near: u32 = 65535        // the game whose bay you stand at
+    pub aim: u32 = 0             // what the crosshair is on: 1 trailer, 2 gallery, 3 portal, 4 way out
+    pub aimed: u32 = 65535
+    pub enter: u32 = 65535       // you just walked through this game's portal
+    pub steps: u32 = 0
+    pub doors: u32 = 0           // how many doors have started to open, ever
+    pub halls: u32 = 0
+    pub watts: f32 = 0.0
+    pub speed: f32 = 0.0
+    pub radius: f32 = 0.0
+}
+
+@repr(C) @derive(Copy)
+pub struct Input {
+    pub walk: f32 = 0.0          // -1 back .. 1 ahead
+    pub strafe: f32 = 0.0
+    pub run: f32 = 0.0
+    pub yaw: f32 = 0.0           // look, in radians since the last frame
+    pub pitch: f32 = 0.0
+    pub aim_x: f32 = 0.0         // where the pointer is, -1..1 from the middle
+    pub aim_y: f32 = 0.0
+    pub calm: f32 = 0.0          // 1 when the visitor prefers less motion
+    pub width: f32 = 1280.0
+    pub height: f32 = 720.0
+    pub quality: f32 = 1.0       // 0 phone .. 1 full
+    pub hold: f32 = 0.0          // 1 while a dialog is open
+}
+
+@repr(C) @derive(Copy)
+pub struct World {
+    pub status: Status = Status {}
+    pub input: Input = Input {}
+    pub count: u32 = 0
+    pub genres: u32 = 0
+    pub sides: u32 = 0
+    pub apothem: f32 = 24.0
+    pub time: f32 = 0.0
+    pub vx: f32 = 0.0
+    pub vz: f32 = 0.0
+    pub bob: f32 = 0.0
+    pub stride: f32 = 0.0
+    pub warp: f32 = 0.0
+    pub lean: f32 = 0.0
+    pub tv: u32 = 65535          // the game whose loop is on the video texture
+    pub tv_ready: u32 = 0
+    pub tv_on: f32 = 0.0
+    pub games: [Game; 640] = [Game {}; 640]
+    pub themes: [u32; 32] = [13u32; 32]
+    pub order: [u32; 640] = [0u32; 640]
+    pub halls: [Hall; 32] = [Hall {}; 32]
+    pub gfx: Gfx = Gfx {}
+}
+
+pub fn World.side_half(w: World) -> f32 { w.apothem * (PI / w.sides.to_f32()).tan() }
+
+// Rank 0 is straight ahead of the entrance, then alternately left and right.
+pub fn slot_of(rank: u32, halls: u32) -> u32 {
+    let mid = (halls + 1) / 2
+    let step = (rank + 1) / 2
+    if rank % 2 == 1 { mid - step } else { mid + step }
+}
+
+pub fn plan(mut w: World) {
+    let g = w.genres.to_u64()
+    let n = w.count.to_u64()
+    w.sides = w.genres + 1
+    if w.sides < 6 { w.sides = 6 }
+    let half = PI / w.sides.to_f32()
+    w.apothem = high(18.0, 5.6 / half.tan())
+    let tally: [u32; 32] = [0u32; 32]
+    for i in 0..n { tally[w.games[i].genre.to_u64()] += 1 }
+    // Biggest halls first, so that the longest view is the first one you get.
+    let rank: [u32; 32] = [0u32; 32]
+    for i in 0..g { rank[i] = i.to_u32() }
+    for i in 1..g {
+        let j = i
+        while j > 0 && tally[rank[j].to_u64()] > tally[rank[j - 1].to_u64()] {
+            let t = rank[j]
+            rank[j] = rank[j - 1]
+            rank[j - 1] = t
+            j -= 1
+        }
+    }
+    let at: u32 = 0
+    for k in 0..g {
+        let genre = rank[k]
+        let h = w.halls[k]
+        h.genre = genre
+        h.theme = w.themes[genre.to_u64()]
+        h.name = 650 + genre
+        h.first = at
+        h.count = 0
+        h.yaw = PI + slot_of(k.to_u32(), w.genres).to_f32() * 2.0 * half
+        h.at = frame(0.0, 0.0, h.yaw)
+        for i in 0..n {
+            if w.games[i].genre == genre {
+                w.order[at.to_u64()] = i.to_u32()
+                let bay = h.count / 2
+                let side = h.count % 2
+                w.games[i].hall = k.to_u32()
+                w.games[i].bay = bay
+                w.games[i].side = side
+                let sign: f32 = if side == 0 { -1.0 } else { 1.0 }
+                let o = h.at.out(v3(sign * HALL_W, 0.0, w.apothem + LOBBY + (bay.to_f32() + 0.5) * BAY))
+                w.games[i].at = frame(o.x, o.z, h.yaw + sign * PI * 0.5)
+                h.count += 1
+                at += 1
+            }
+        }
+        h.bays = (h.count + 1) / 2
+        h.length = LOBBY * 2.0 + h.bays.to_f32() * BAY
+        w.halls[k] = h
+    }
+    w.status.halls = w.genres
+    w.status.radius = w.apothem
+}
+
+// Showpieces that stand in the middle of the halls, one every third bay.
+pub fn Hall.plinths(h: Hall) -> u32 { h.bays / 3 }
+pub fn plinth_z(w: World, i: u32) -> f32 { w.apothem + LOBBY + (i.to_f32() * 3.0 + 2.0) * BAY }
+
+// Planters stand on every other corner of the atrium.
+pub fn planter(w: World, i: u32) -> V3 {
+    let yaw = PI + (i.to_f32() + 0.5) * TAU / w.sides.to_f32()
+    let r = w.apothem * 0.74
+    v3(yaw.sin() * r, 0.0, 0.0 - yaw.cos() * r)
+}
+
+@derive(Copy)
+pub struct Spot { pub ok: bool, pub hall: u32, pub room: u32 }
+
+// Which hall is this point in, if it has left the atrium?
+pub fn hall_at(w: World, p: V3) -> u32 {
+    for k in 0..w.genres.to_u64() {
+        let q = w.halls[k].at.back(p)
+        if q.z > w.apothem && q.x.abs() < HALL_W + ROOM_D + 1.0 && q.z < w.apothem + w.halls[k].length + 1.0 { return k.to_u32() }
+    }
+    NOBODY
+}
+
+priv fn free_of(p: V3, x: f32, z: f32, r: f32) -> bool {
+    let dx = p.x - x
+    let dz = p.z - z
+    dx * dx + dz * dz > (r + BODY) * (r + BODY)
+}
+
+// May you stand here? `from` is the hall you were in: rooms overlap the next
+// hall along, so where you came from decides which one you are in.
+pub fn stand(w: World, p: V3, from: u32) -> Spot {
+    let no = Spot { ok: false, hall: from, room: NOBODY }
+    let inside = true
+    for k in 0..w.sides.to_u64() {
+        let yaw = PI + k.to_f32() * TAU / w.sides.to_f32()
+        if p.x * yaw.sin() - p.z * yaw.cos() > w.apothem - BODY - 0.25 { inside = false }
+    }
+    if inside {
+        if !free_of(p, 0.0, 0.0, HEART) { return no }
+        for i in 0..w.sides { if !free_of(p, planter(w, i).x, planter(w, i).z, 1.15) { return no } }
+        for i in 0..w.sides { for s in 0..2u32 {
+            let c = cabinet(w, i, s)
+            if !free_of(p, c.ox, c.oz, 0.62) { return no }
+        } }
+        return Spot { ok: true, hall: NOBODY, room: NOBODY }
+    }
+    // The way in: only through a mouth.
+    let first: u64 = if from == NOBODY { 0 } else { from.to_u64() }
+    let last: u64 = if from == NOBODY { w.genres.to_u64() } else { from.to_u64() + 1 }
+    for k in first..last {
+        let h = w.halls[k]
+        let q = h.at.back(p)
+        if q.z < w.apothem - BODY - 0.3 || q.z > w.apothem + h.length - BODY - 0.9 { continue }
+        if q.z < w.apothem + 0.45 {
+            if q.x.abs() < MOUTH_W - BODY { return Spot { ok: true, hall: if q.z > w.apothem { k.to_u32() } else { NOBODY }, room: NOBODY } }
+            continue
+        }
+        if q.x.abs() < HALL_W - BODY {
+            for i in 0..h.plinths() { if !free_of(q, 0.0, plinth_z(w, i), 0.85) { return no } }
+            return Spot { ok: true, hall: k.to_u32(), room: NOBODY }
+        }
+        // Through a door that has opened, or already in the room behind it.
+        for i in h.first.to_u64()..(h.first + h.count).to_u64() {
+            let g = w.order[i]
+            let r = w.games[g.to_u64()].at.back(p)
+            if r.z < 0.0 - BODY - 0.1 || r.z > ROOM_D - 0.3 || r.x.abs() > ROOM_W { continue }
+            if r.z < BODY + 0.22 {
+                if (r.x - DOOR_X).abs() < DOOR_W - BODY + 0.08 && w.games[g.to_u64()].open > 0.45 {
+                    return Spot { ok: true, hall: k.to_u32(), room: if r.z > 0.0 { g } else { NOBODY } }
+                }
+                continue
+            }
+            if r.x.abs() < ROOM_W - BODY { return Spot { ok: true, hall: k.to_u32(), room: g } }
+        }
+    }
+    no
+}
+
+// Two arcade cabinets lean on each corner of the atrium.
+pub fn cabinet(w: World, side: u32, which: u32) -> Frame {
+    let yaw = PI + side.to_f32() * TAU / w.sides.to_f32()
+    let sign: f32 = if which == 0 { -1.0 } else { 1.0 }
+    let o = frame(0.0, 0.0, yaw).out(v3(sign * (w.side_half() - 1.15), 0.0, w.apothem - 0.75))
+    frame(o.x, o.z, yaw)
+}

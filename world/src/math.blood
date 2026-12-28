@@ -1,0 +1,177 @@
+namespace world
+
+// Small vector and matrix maths. Metres, seconds, radians; y is up.
+pub const PI: f32 = 3.1415927
+pub const TAU: f32 = 6.2831855
+
+@repr(C) @derive(Copy)
+pub struct V3 {
+    pub x: f32 = 0.0
+    pub y: f32 = 0.0
+    pub z: f32 = 0.0
+}
+
+@inline
+pub fn v3(x: f32, y: f32, z: f32) -> V3 { V3 { x: x, y: y, z: z } }
+@inline
+pub fn add(a: V3, b: V3) -> V3 { v3(a.x + b.x, a.y + b.y, a.z + b.z) }
+@inline
+pub fn sub(a: V3, b: V3) -> V3 { v3(a.x - b.x, a.y - b.y, a.z - b.z) }
+@inline
+pub fn mul(a: V3, k: f32) -> V3 { v3(a.x * k, a.y * k, a.z * k) }
+@inline
+pub fn dot(a: V3, b: V3) -> f32 { a.x * b.x + a.y * b.y + a.z * b.z }
+@inline
+pub fn cross(a: V3, b: V3) -> V3 { v3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x) }
+pub fn length(a: V3) -> f32 { dot(a, a).sqrt() }
+pub fn unit(a: V3) -> V3 { mul(a, 1.0 / high(length(a), 0.000001)) }
+
+@inline
+pub fn low(a: f32, b: f32) -> f32 { if a < b { a } else { b } }
+@inline
+pub fn high(a: f32, b: f32) -> f32 { if a > b { a } else { b } }
+@inline
+pub fn bound(x: f32, a: f32, b: f32) -> f32 { low(high(x, a), b) }
+@inline
+pub fn sat(x: f32) -> f32 { bound(x, 0.0, 1.0) }
+@inline
+pub fn mix(a: f32, b: f32, t: f32) -> f32 { a + (b - a) * t }
+pub fn smooth(a: f32, b: f32, x: f32) -> f32 {
+    let t = sat((x - a) / (b - a))
+    t * t * (3.0 - 2.0 * t)
+}
+// Move x toward goal, closing the gap at the same rate at any frame rate.
+pub fn ease(x: f32, goal: f32, rate: f32, dt: f32) -> f32 { goal + (x - goal) * (0.0 - rate * dt).exp() }
+
+// The shortest signed turn from a to b.
+pub fn turn(a: f32, b: f32) -> f32 {
+    let d = (b - a) / TAU
+    (d - (d + 0.5).floor()) * TAU
+}
+
+// A repeatable number in 0..1 for any whole number.
+@overflow(wrap)
+pub fn chance(n: u32) -> f32 {
+    let h: u32 = n * 747796405 + 2891336453
+    h = ((h >> ((h >> 28) + 4)) ^ h) * 277803737
+    h = (h >> 22) ^ h
+    (h >> 8).to_f32() / 16777216.0
+}
+
+// Where a hall, a wall or a room stands: an origin on the floor and a heading.
+// Local x runs right, y up and z straight ahead when you face `yaw`.
+@repr(C) @derive(Copy)
+pub struct Frame {
+    pub ox: f32 = 0.0
+    pub oz: f32 = 0.0
+    pub s: f32 = 0.0
+    pub c: f32 = 1.0
+}
+
+pub fn frame(ox: f32, oz: f32, yaw: f32) -> Frame { Frame { ox: ox, oz: oz, s: yaw.sin(), c: yaw.cos() } }
+// The same thing in a hall's own coordinates, where z already runs ahead.
+@inline
+pub fn Frame.out(f: Frame, p: V3) -> V3 { v3(f.ox + p.x * f.c + p.z * f.s, p.y, f.oz + p.x * f.s - p.z * f.c) }
+@inline
+pub fn Frame.dir(f: Frame, p: V3) -> V3 { v3(p.x * f.c + p.z * f.s, p.y, p.x * f.s - p.z * f.c) }
+@inline
+pub fn Frame.back(f: Frame, p: V3) -> V3 {
+    let x = p.x - f.ox
+    let z = p.z - f.oz
+    v3(x * f.c + z * f.s, p.y, x * f.s - z * f.c)
+}
+
+// Turn within a left-handed local space (z ahead), used for things fixed to walls.
+@inline
+pub fn Frame.inner(f: Frame, p: V3) -> V3 { v3(f.ox + p.x * f.c + p.z * f.s, p.y, f.oz - p.x * f.s + p.z * f.c) }
+@inline
+pub fn Frame.inner_dir(f: Frame, p: V3) -> V3 { v3(p.x * f.c + p.z * f.s, p.y, p.z * f.c - p.x * f.s) }
+
+// Column-major, as WebGL wants them.
+pub fn identity() -> [f32; 16] {
+    let m: [f32; 16] = [0.0f32; 16]
+    m[0] = 1.0
+    m[5] = 1.0
+    m[10] = 1.0
+    m[15] = 1.0
+    m
+}
+
+pub fn times(a: [f32; 16], b: [f32; 16]) -> [f32; 16] {
+    let m: [f32; 16] = [0.0f32; 16]
+    for c in 0..4u64 {
+        for r in 0..4u64 {
+            m[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]
+        }
+    }
+    m
+}
+
+pub fn perspective(fov: f32, aspect: f32, near: f32, far: f32) -> [f32; 16] {
+    let f = 1.0 / (fov * 0.5).tan()
+    let m: [f32; 16] = [0.0f32; 16]
+    m[0] = f / aspect
+    m[5] = f
+    m[10] = (far + near) / (near - far)
+    m[11] = 0.0 - 1.0
+    m[14] = 2.0 * far * near / (near - far)
+    m
+}
+
+pub fn ahead(yaw: f32, pitch: f32) -> V3 { v3(yaw.sin() * pitch.cos(), pitch.sin(), 0.0 - yaw.cos() * pitch.cos()) }
+
+pub fn view(eye: V3, yaw: f32, pitch: f32, roll: f32) -> [f32; 16] {
+    let f = ahead(yaw, pitch)
+    let flat = v3(yaw.cos(), 0.0, yaw.sin())
+    let up0 = cross(flat, f)
+    let r = add(mul(flat, roll.cos()), mul(up0, roll.sin()))
+    let u = cross(r, f)
+    let m: [f32; 16] = [0.0f32; 16]
+    m[0] = r.x
+    m[4] = r.y
+    m[8] = r.z
+    m[1] = u.x
+    m[5] = u.y
+    m[9] = u.z
+    m[2] = 0.0 - f.x
+    m[6] = 0.0 - f.y
+    m[10] = 0.0 - f.z
+    m[12] = 0.0 - dot(r, eye)
+    m[13] = 0.0 - dot(u, eye)
+    m[14] = dot(f, eye)
+    m[15] = 1.0
+    m
+}
+
+// The model matrix of a frame, lifted by y, scaled by k and spun by `spin`.
+pub fn Frame.matrix(f: Frame, y: f32) -> [f32; 16] {
+    let m = identity()
+    m[0] = f.c
+    m[2] = f.s
+    m[8] = f.s
+    m[10] = 0.0 - f.c
+    m[12] = f.ox
+    m[13] = y
+    m[14] = f.oz
+    m
+}
+
+// Is any of a box's eight corners possibly on screen?
+pub fn seen(m: [f32; 16], f: Frame, a: V3, b: V3) -> bool {
+    let out: [u32; 5] = [0u32; 5]
+    for i in 0..8u64 {
+        let p = f.out(v3(if i % 2 == 0 { a.x } else { b.x }, if i / 2 % 2 == 0 { a.y } else { b.y }, if i / 4 == 0 { a.z } else { b.z }))
+        let x = m[0] * p.x + m[4] * p.y + m[8] * p.z + m[12]
+        let y = m[1] * p.x + m[5] * p.y + m[9] * p.z + m[13]
+        let w = m[3] * p.x + m[7] * p.y + m[11] * p.z + m[15]
+        if x < 0.0 - w { out[0] += 1 }
+        if x > w { out[1] += 1 }
+        if y < 0.0 - w { out[2] += 1 }
+        if y > w { out[3] += 1 }
+        if w < 0.0 { out[4] += 1 }
+    }
+    for k in 0..5u64 { if out[k] == 8 { return false } }
+    true
+}
+
+pub fn round_up(x: f32) -> f32 { 0.0 - (0.0 - x).floor() }

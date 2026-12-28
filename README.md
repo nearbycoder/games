@@ -22,9 +22,29 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview** open the game’s video. The **i** button shows the game’s source and any accompanying blog post. Press **/** to search and **Esc** to dismiss the player. Filters are part of the URL, so you can bookmark a selection. Hearts and optional sound effects are saved in this browser.
 
+## Walk the arcade in 3D
+
+[games.nearbycoder.com/world](https://games.nearbycoder.com/world/) is the same catalog as a place. A round atrium opens onto one hall for every genre, and every game has its own bay with a sliding door, a screen that plays when you stand at it and three changing screenshots. Behind the door is a showroom with the full trailer, six more pictures and a portal. Walk into the portal to play the game.
+
+- **Keyboard and mouse:** W A S D or the arrow keys walk, the mouse looks, Shift runs. E plays the trailer, F plays the game, G shows its details, M opens the map and N turns on the sound.
+- **Touch:** the left thumb walks, the right thumb looks, and a tap watches a screen or enters a portal.
+- **Gamepad:** sticks to walk and look, A to use what you are looking at, Y for the map.
+
+Link straight to a door with `world/?game=kerf` or to a hall with `world/?hall=horror`.
+
+The world is written in [Blood](https://blood-lang.org/) and compiled to WebAssembly. `world/src/` holds the floor plan, geometry, baked light, shaders, renderer, movement, doors and synthesised sound. `world/host.js` hands its calls to WebGL 2, and `world/app.js` runs the page around it. Halls and doors are laid out from `games.js` each time the page loads, so a new game or genre needs no change to the code.
+
+```sh
+node world/tools/media.mjs   # pictures and clips for games that have none yet (needs ffmpeg and cwebp)
+world/tools/build.sh         # rebuild world.wasm (needs Blood 0.0.24)
+world/tools/build.sh check   # the same, after its checks and tests
+```
+
+The pictures in `world/media/` are smaller copies made for the walls. They come from the games’ covers, their articles on [nearbycoder.com](https://www.nearbycoder.com/games/), frames and short silent cuts of their own trailers and previews, and screenshots of the games running. Each belongs to its game and keeps that game’s license.
+
 ## Run and publish
 
-The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.html` in a browser or serve the repository root with any static file server. GitHub Pages publishes the root of `main`. The custom domain is set in `CNAME`.
+The site is plain HTML, CSS and JavaScript. There is no build step, apart from the 3D arcade’s WebAssembly, which is committed ready to use. Open `index.html` in a browser or serve the repository root with any static file server. GitHub Pages publishes the root of `main`. The custom domain is set in `CNAME`.
 
 ## Add a game
 
@@ -36,7 +56,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step. Open `index.
 4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.
 5. If there’s a public Android build, add `apk` with the direct HTTPS link to its `.apk` file. For a stable filename, use `https://github.com/nearbycoder/REPO/releases/latest/download/FILE.apk`. For versioned filenames, copy the specific release asset URL and update it with each release.
 6. If the game has a WebXR mode with an **Enter VR** button, set `vr` to `true`. If it’s written in Blood, set `blood` to `true` to list it in the **Blood lang** collection. If its code is in a subfolder of the repository, set `source` to that path.
-7. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs, content types and APK download headers. Then try the game, video and any download in a browser.
+7. Run `node world/tools/media.mjs` to make the game’s pictures for the [3D arcade](#walk-the-arcade-in-3d), and commit the changes in `world/media/`. It only makes what is missing. If the article has few pictures, `world/tools/shoot.mjs` can take some. Without them the game’s door shows its cover.
+8. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs, content types and APK download headers. Then try the game, video and any download in a browser.
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
 

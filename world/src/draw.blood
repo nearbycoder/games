@@ -1,0 +1,685 @@
+namespace world
+
+// Everything the browser has to do for us. The page implements these few calls
+// with WebGL 2; what to draw, and how, is decided here.
+pub extern service Host {
+    fn program(vs: [u8], fs: [u8]) -> u32 = "host_program"
+    fn use_program(p: u32) = "host_use"
+    fn floats(name: u32, v: [f32]) = "host_floats"       // 0 VP, 1 F, 2 D, 3 H
+    fn mesh(verts: [f32], index: [u32]) = "host_mesh"
+    fn draw(first: u32, count: u32) = "host_draw"
+    fn panels(v: [f32]) = "host_panels"
+    fn draw_panels(first: u32, count: u32) = "host_draw_panels"
+    fn texture(unit: u32, id: u32) = "host_texture"
+    fn target(id: u32, w: u32, h: u32, kind: u32) = "host_target"  // 1 depth, 2 smooth edges, 4 mipmaps
+    fn into(id: u32) = "host_into"
+    fn resolve(from: u32, to: u32) = "host_resolve"
+    fn mips(id: u32) = "host_mips"
+    fn clear(r: f32, g: f32, b: f32) = "host_clear"
+    fn mode(depth: u32, write: u32, blend: u32) = "host_mode"
+    fn screen() = "host_screen"
+    fn fetch(kind: u32, game: u32, slot: u32) = "host_fetch"  // 0 screenshots, 1 cover
+    fn tv(game: u32) = "host_tv"
+}
+
+pub const ATLAS: u32 = 1
+pub const SIGNS: u32 = 2
+pub const TV: u32 = 3
+pub const SHOTS_AT: u32 = 10
+pub const COVERS_AT: u32 = 40
+pub const SCENE: u32 = 60
+pub const FLATTENED: u32 = 61
+pub const MIRROR: u32 = 62
+pub const SPILL: u32 = 70
+pub const LEVELS: u32 = 5
+
+@repr(C) @derive(Copy)
+pub struct Slot { pub game: u32 = 65535, pub ready: u32 = 0, pub used: f32 = 0.0 }
+
+// A line of lettering in the sign texture (written by the page).
+@repr(C) @derive(Copy)
+pub struct Line { pub u: f32 = 0.0, pub v: f32 = 0.0, pub w: f32 = 0.0, pub h: f32 = 0.0, pub wide: f32 = 1.0 }
+
+@repr(C) @derive(Copy)
+pub struct Gfx {
+    pub world: u32 = 0
+    pub panel: u32 = 0
+    pub down: u32 = 0
+    pub up: u32 = 0
+    pub last: u32 = 0
+    pub wide: u32 = 0
+    pub tall: u32 = 0
+    pub cols: u32 = 16
+    pub rows: u32 = 13
+    pub waiting: u32 = 0
+    pub scale: f32 = 1.0
+    pub drawn: u32 = 0
+    pub cells: [Part; 40] = [Part {}; 40]     // halls, then the atrium at 32
+    pub room: Part = Part {}
+    pub mascots: [Part; 16] = [Part {}; 16]
+    pub planet: Part = Part {}
+    pub sky: Part = Part {}
+    pub shots: [Slot; 28] = [Slot {}; 28]
+    pub covers: [Slot; 14] = [Slot {}; 14]
+    pub lines: [Line; 720] = [Line {}; 720]
+}
+
+// Lines the page always writes, after one per game and one per genre.
+pub const L_NAME: u64 = 700
+pub const L_PLAY: u64 = 701
+pub const L_WATCH: u64 = 702
+pub const L_OUT: u64 = 703
+pub const L_SHOTS: u64 = 704
+
+priv fn joined(a: str, b: str) -> str {
+    let s = a.clone()
+    s.push(b)
+    s
+}
+
+pub fn World.build(mut w: World) needs { Host } {
+    w.gfx.world = Host.program(joined(HEAD, WORLD_VS), joined(HEAD, WORLD_FS))
+    w.gfx.panel = Host.program(joined(HEAD, PANEL_VS), joined(HEAD, PANEL_FS))
+    w.gfx.down = Host.program(FLAT_VS, DOWN_FS)
+    w.gfx.up = Host.program(FLAT_VS, UP_FS)
+    w.gfx.last = Host.program(FLAT_VS, FINAL_FS)
+    let b = Builder.new()
+    for k in 0..w.genres.to_u64() { w.gfx.cells[k] = build_hall(mut b, w, k) }
+    w.gfx.cells[32] = build_atrium(mut b, w)
+    w.gfx.room = build_room(mut b)
+    for i in 0..15u64 { w.gfx.mascots[i] = build_mascot(mut b, i) }
+    w.gfx.planet = build_planet(mut b)
+    w.gfx.sky = build_sky(mut b)
+    w.status.watts = b.index.len().to_f32() / 3.0
+    Host.mesh(b.verts.view_of(), b.index.view_of())
+}
+
+// Panels waiting to be drawn, and which texture each run of them wants.
+@derive(Copy)
+priv struct Run { tex: u32, first: u32, count: u32, blend: u32 }
+
+pub struct Stack {
+    pub list: Vec<f32>
+    pub runs: Vec<Run>
+    pub from: u32
+}
+
+priv struct Skin { a: [f32; 4], b: [f32; 4], mix: f32, style: f32, gain: f32, seed: f32, color: V3, alpha: f32 }
+
+const WHOLE: [f32; 4] = [0.0, 0.0, 1.0, 1.0]
+
+priv fn Stack.close(mut s: Stack, tex: u32, blend: u32) {
+    let n = (s.list.len() / 24).to_u32()
+    if n > s.from { s.runs.push(Run { tex: tex, first: s.from, count: n - s.from, blend: blend }) }
+    s.from = n
+}
+
+priv fn Stack.put(mut s: Stack, c: V3, r: V3, u: V3, k: Skin) {
+    let l: [f32; 24] = [
+        c.x, c.y, c.z, r.x, r.y, r.z, u.x, u.y, u.z,
+        k.a[0], k.a[1], k.a[2], k.a[3], k.b[0], k.b[1], k.b[2], k.b[3],
+        k.mix, k.style, k.gain, k.seed, k.color.x, k.color.y, k.color.z
+    ]
+    for i in 0..24u64 { s.list.push(l[i]) }
+}
+
+priv fn plainly(a: [f32; 4], style: f32, gain: f32, color: V3) -> Skin {
+    Skin { a: a, b: a, mix: 0.0, style: style, gain: gain, seed: 0.0, color: color, alpha: 1.0 }
+}
+priv fn white() -> V3 { v3(1.0, 1.0, 1.0) }
+
+// The same rectangle of a wall, in the world: x right and y up as you face it.
+priv fn Stack.hang(mut s: Stack, f: Frame, x: f32, y: f32, z: f32, hw: f32, hh: f32, k: Skin) {
+    s.put(f.out(v3(x, y, z)), f.dir(v3(hw, 0.0, 0.0)), v3(0.0, hh, 0.0), k)
+}
+priv fn Stack.hang_side(mut s: Stack, f: Frame, x: f32, y: f32, z: f32, hw: f32, hh: f32, k: Skin) {
+    s.put(f.out(v3(x, y, z)), f.dir(v3(0.0, 0.0, if x < 0.0 { hw } else { 0.0 - hw })), v3(0.0, hh, 0.0), k)
+}
+
+priv fn Stack.sign_side(mut s: Stack, w: World, line: u64, f: Frame, x: f32, y: f32, z: f32, h: f32, color: V3, gain: f32) {
+    let l = w.gfx.lines[line]
+    let a: [f32; 4] = [l.u, l.v, l.w, l.h]
+    s.hang_side(f, x, y, z, h * l.wide * 0.5, h * 0.5, plainly(a, 1.0, gain, color))
+}
+
+pub fn World.tile(w: World, g: u32) -> [f32; 4] {
+    let i = w.games[g.to_u64()].atlas
+    let n = if i < 0 { 0u32 } else { i.to_u32() }
+    let cw = 1.0 / w.gfx.cols.to_f32()
+    let ch = 1.0 / w.gfx.rows.to_f32()
+    let a: [f32; 4] = [(n % w.gfx.cols).to_f32() * cw + cw * 0.006, (n / w.gfx.cols).to_f32() * ch + ch * 0.01, cw * 0.988, ch * 0.98]
+    a
+}
+// One of six pictures in a sheet two wide and three tall.
+priv fn sixth(i: u32) -> [f32; 4] {
+    let a: [f32; 4] = [(i % 2).to_f32() * 0.5 + 0.002, (i / 2 % 3).to_f32() / 3.0 + 0.002, 0.496, 0.3293]
+    a
+}
+priv fn crop(a: [f32; 4], x: f32, y: f32, w: f32, h: f32) -> [f32; 4] {
+    let r: [f32; 4] = [a[0] + a[2] * x, a[1] + a[3] * y, a[2] * w, a[3] * h]
+    r
+}
+
+priv fn Stack.sign(mut s: Stack, w: World, line: u64, f: Frame, x: f32, y: f32, z: f32, h: f32, most: f32, color: V3, gain: f32, seed: f32) {
+    let l = w.gfx.lines[line]
+    let tall = low(h, most / high(l.wide, 0.1))
+    let a: [f32; 4] = [l.u, l.v, l.w, l.h]
+    let k = plainly(a, 1.0, gain, color)
+    k.seed = seed
+    s.hang(f, x, y, z, tall * l.wide * 0.5, tall * 0.5, k)
+}
+
+priv fn shot_ready(w: World, g: Game) -> bool { g.shots >= 0 && w.gfx.shots[g.shots.to_u64()].ready == 1 }
+priv fn cover_ready(w: World, g: Game) -> bool { g.cover >= 0 && w.gfx.covers[g.cover.to_u64()].ready == 1 }
+
+// Things that use a game's cover, wherever that happens to be.
+priv fn Stack.cover_set(mut s: Stack, w: World, id: u32, area: [f32; 4], leaves: bool) {
+    let g = w.games[id.to_u64()]
+    let glow = ink(THEMES[w.halls[g.hall.to_u64()].theme.to_u64()].glow)
+    if g.atlas < 0 && !cover_ready(w, g) { return }
+    s.hang(g.at, 1.3, 1.95, -0.1, 1.6, 0.9, plainly(area, 0.0, 1.0, white()))
+    if leaves {
+        // Two leaves that slide into the wall, each keeping its half of the picture.
+        let gone = g.open
+        let show = 1.0 - gone
+        if show > 0.02 {
+            let half = DOOR_W * 0.5 * show
+            let y = DOOR_H * 0.5
+            let cut: f32 = 0.23
+            let left = plainly(crop(area, 0.5 - cut + cut * gone, 0.0, cut * show, 1.0), 4.0, 1.0, glow)
+            left.seed = id.to_f32()
+            s.hang(g.at, DOOR_X - DOOR_W + half, y, 0.06, half, y, left)
+            let right = plainly(crop(area, 0.5, 0.0, cut * show, 1.0), 4.0, 1.0, glow)
+            right.seed = id.to_f32()
+            s.hang(g.at, DOOR_X + DOOR_W - half, y, 0.06, half, y, right)
+        }
+    }
+}
+
+priv fn World.shown(w: World, id: u32, vp: [f32; 16]) -> bool {
+    let g = w.games[id.to_u64()]
+    if w.halls[g.hall.to_u64()].seen == 0 { return false }
+    // With its door open, the room behind counts too.
+    seen(vp, g.at, v3(BAY * -0.5, 0.0, -0.4), v3(BAY * 0.5, 5.0, if g.open > 0.01 { ROOM_D } else { 0.3 }))
+}
+
+// Which halls can be seen from here? From inside one, only what its own mouth
+// frames: that is what keeps rooms and halls from showing through each other.
+priv fn World.look_about(mut w: World, eye: V3, vp: [f32; 16]) {
+    let home = w.status.hall
+    let from: f32 = 0.0
+    let to: f32 = 0.0
+    if home != NOBODY {
+        let h = w.halls[home.to_u64()]
+        let a = sub(h.at.out(v3(0.0 - MOUTH_W, 0.0, w.apothem)), eye)
+        let b = sub(h.at.out(v3(MOUTH_W, 0.0, w.apothem)), eye)
+        let mid = sub(h.at.out(v3(0.0, 0.0, w.apothem)), eye)
+        let c = mid.x.atan2(0.0 - mid.z)
+        let p = turn(c, a.x.atan2(0.0 - a.z))
+        let q = turn(c, b.x.atan2(0.0 - b.z))
+        from = low(p, q)
+        to = high(p, q)
+        for k in 0..w.genres.to_u64() {
+            if k == home.to_u64() { w.halls[k].seen = 1; continue }
+            let o = w.halls[k]
+            let l = sub(o.at.out(v3(0.0 - MOUTH_W, 0.0, w.apothem)), eye)
+            let r = sub(o.at.out(v3(MOUTH_W, 0.0, w.apothem)), eye)
+            let x = turn(c, l.x.atan2(0.0 - l.z))
+            let y = turn(c, r.x.atan2(0.0 - r.z))
+            let yes = high(x, y) > from && low(x, y) < to && (x - y).abs() < 2.0 && w.status.room == NOBODY
+            w.halls[k].seen = if yes && seen(vp, o.at, v3(0.0 - MOUTH_W, 0.0, w.apothem), v3(MOUTH_W, MOUTH_H, w.apothem + 1.0)) { 1 } else { 0 }
+        }
+        return
+    }
+    for k in 0..w.genres.to_u64() {
+        let h = w.halls[k]
+        let q = h.at.back(eye)
+        w.halls[k].seen = if q.z > w.apothem - 2.0 || seen(vp, h.at, v3(0.0 - MOUTH_W, 0.0, w.apothem), v3(MOUTH_W, MOUTH_H, w.apothem + 1.0)) { 1 } else { 0 }
+    }
+}
+
+priv fn World.atrium_seen(w: World, eye: V3, vp: [f32; 16]) -> bool {
+    if w.status.hall == NOBODY { return true }
+    let h = w.halls[w.status.hall.to_u64()]
+    seen(vp, h.at, v3(0.0 - MOUTH_W, 0.0, w.apothem - 1.0), v3(MOUTH_W, MOUTH_H, w.apothem + 0.5))
+}
+
+// Ask for the pictures of whatever is near, and let go of what is far.
+priv fn World.stock(mut w: World) needs { Host } {
+    let rooms: u64 = if w.input.quality < 0.5 { 10 } else { 28 }
+    let covers: u64 = if w.input.quality < 0.5 { 6 } else { 14 }
+    for kind in 0..2u32 {
+        if w.gfx.waiting >= 4 { return }
+        let reach: f32 = if kind == 0 { 24.0 } else { 13.0 }
+        let best = NOBODY
+        let dist = reach
+        for i in 0..w.count.to_u64() {
+            let g = w.games[i]
+            let has = if kind == 0 { g.shots } else { g.cover }
+            if has >= 0 || (kind == 0 && g.media % 2 == 0) { continue }
+            if g.near < dist { dist = g.near; best = i.to_u32() }
+        }
+        if best == NOBODY { continue }
+        let n = if kind == 0 { rooms } else { covers }
+        let pick: u64 = 99
+        let far = dist + 3.0
+        for i in 0..n {
+            let s = if kind == 0 { w.gfx.shots[i] } else { w.gfx.covers[i] }
+            if s.game == NOBODY { pick = i; break }
+            if s.ready == 0 { continue }
+            let d = w.games[s.game.to_u64()].near
+            if d > far { far = d; pick = i }
+        }
+        if pick == 99 { continue }
+        let old = if kind == 0 { w.gfx.shots[pick].game } else { w.gfx.covers[pick].game }
+        let fresh = Slot { game: best, ready: 0, used: 0.0 }
+        if kind == 0 {
+            if old != NOBODY { w.games[old.to_u64()].shots = -1 }
+            w.gfx.shots[pick] = fresh
+            w.games[best.to_u64()].shots = pick.to_i32()
+        } else {
+            if old != NOBODY { w.games[old.to_u64()].cover = -1 }
+            w.gfx.covers[pick] = fresh
+            w.games[best.to_u64()].cover = pick.to_i32()
+        }
+        w.gfx.waiting += 1
+        Host.fetch(kind, best, pick.to_u32())
+    }
+}
+
+// The page has finished with a picture. A failed one stays quiet, not retried.
+pub fn World.arrived(mut w: World, kind: u32, game: u32, slot: u32, good: bool) {
+    if w.gfx.waiting > 0 { w.gfx.waiting -= 1 }
+    if slot >= 28 || (kind == 1 && slot >= 14) || game >= w.count { return }
+    let i = slot.to_u64()
+    if kind == 0 && w.gfx.shots[i].game == game { w.gfx.shots[i].ready = if good { 1 } else { 2 } }
+    if kind == 1 && w.gfx.covers[i].game == game { w.gfx.covers[i].ready = if good { 1 } else { 2 } }
+}
+
+priv fn World.collect(w: World, eye: V3, vp: [f32; 16], mut s: Stack) {
+    let t = w.time
+    let atrium = w.atrium_seen(eye, vp)
+    let shown: Vec<u32> = Vec.with_capacity<u32>(256)
+    for i in 0..w.count { if w.shown(i, vp) { shown.push(i) } }
+    // From the atlas: covers from afar, the wall of every game, the cabinets.
+    for id in shown {
+        let g = w.games[id.to_u64()]
+        let area = w.tile(id)
+        if !cover_ready(w, g) { s.cover_set(w, id, area, true) }
+        if !shot_ready(w, g) && g.atlas >= 0 {
+            for i in 0..3u32 { s.hang(g.at, (i.to_f32() - 1.0) * 2.12, 4.28, -0.1, 0.91, 0.512, plainly(area, 0.0, 0.8, white())) }
+        }
+        if g.open > 0.01 && g.atlas >= 0 && !shot_ready(w, g) {
+            s.hang_side(g.at, 0.0 - ROOM_W + 0.14, 2.4, 4.0, 2.66, 1.5, plainly(area, 0.0, 0.95, white()))
+            for i in 0..6u32 { let p = picture(i); s.hang_side(g.at, p.x, p.y, p.z, 0.98, 0.551, plainly(area, 0.0, 0.8, white())) }
+        }
+    }
+    if atrium && w.count > 0 {
+        let half = w.side_half() - 0.65
+        let across = (half * 2.0 / 1.86).floor().to_u32()
+        let pitch = half * 2.0 / across.to_f32()
+        let hw = pitch * 0.5 - 0.05
+        let hh = hw * 0.5625
+        for side in 0..w.sides {
+            let f = frame(0.0, 0.0, PI + side.to_f32() * TAU / w.sides.to_f32())
+            if !seen(vp, f, v3(0.0 - half, 6.8, w.apothem - 0.5), v3(half, 11.0, w.apothem)) { continue }
+            for row in 0..3u32 { for i in 0..across {
+                let n = side * across * 3 + row * across + i
+                let beat = t / (7.0 + chance(n) * 6.0) + chance(n + 77)
+                let k = beat.floor()
+                let flip = smooth(0.93, 1.0, beat - k) * (1.0 - w.input.calm)
+                let one = (n + k.to_u32() * 53) % w.count
+                let two = (n + (k.to_u32() + 1) * 53) % w.count
+                if w.games[one.to_u64()].atlas < 0 || w.games[two.to_u64()].atlas < 0 { continue }
+                let skin = plainly(w.tile(one), 0.0, 0.92, white())
+                skin.b = w.tile(two)
+                skin.mix = flip
+                s.hang(f, 0.0 - half + (i.to_f32() + 0.5) * pitch, 8.83 + (1.0 - row.to_f32()) * (hh * 2.0 + 0.1), w.apothem - 0.14, hw, hh, skin)
+            } }
+            for c in 0..2u32 {
+                let m = cabinet(w, side, c)
+                let id = (side * 2 + c + (t / 9.0 + chance(side + c * 40)).floor().to_u32() * 29) % w.count
+                if w.games[id.to_u64()].atlas >= 0 { s.hang(m, 0.0, 1.4, 0.045, 0.37, 0.29, plainly(crop(w.tile(id), 0.14, 0.0, 0.72, 1.0), 0.0, 1.1, white())) }
+            }
+        }
+    }
+    s.close(ATLAS, 0)
+    // Full-size covers.
+    for id in shown {
+        let g = w.games[id.to_u64()]
+        if !cover_ready(w, g) { continue }
+        s.cover_set(w, id, WHOLE, true)
+        s.close(COVERS_AT + g.cover.to_u32(), 0)
+    }
+    // Screenshots, changing every few seconds.
+    for id in shown {
+        let g = w.games[id.to_u64()]
+        if !shot_ready(w, g) { continue }
+        let beat = t / 4.5 + chance(id) * 6.0
+        let k = beat.floor().to_u32()
+        let fade = if w.input.calm > 0.5 { 0.0 } else { smooth(0.86, 1.0, beat.fract()) }
+        for i in 0..3u32 {
+            let skin = plainly(sixth((k + i * 2) % 6), 0.0, 0.95, white())
+            skin.b = sixth((k + 1 + i * 2) % 6)
+            skin.mix = fade
+            s.hang(g.at, (i.to_f32() - 1.0) * 2.12, 4.28, -0.1, 0.91, 0.512, skin)
+        }
+        if g.open > 0.01 {
+            for i in 0..6u32 {
+                let p = picture(i)
+                let hot: f32 = if w.status.aim == 2 && w.status.aimed == id { 1.12 } else { 0.95 }
+                s.hang_side(g.at, p.x, p.y, p.z, 0.98, 0.551, plainly(sixth(i), 0.0, hot, white()))
+            }
+            if !(w.tv == id && w.tv_on > 0.98) {
+                let skin = plainly(sixth(k % 6), 0.0, 0.95, white())
+                skin.b = sixth((k + 1) % 6)
+                skin.mix = fade
+                s.hang_side(g.at, 0.0 - ROOM_W + 0.14, 2.4, 4.0, 2.66, 1.5, skin)
+            }
+        }
+        s.close(SHOTS_AT + g.shots.to_u32(), 0)
+    }
+    // Whatever is playing.
+    if w.tv != NOBODY && w.tv_on > 0.01 {
+        let g = w.games[w.tv.to_u64()]
+        if w.halls[g.hall.to_u64()].seen == 1 {
+            let skin = plainly(WHOLE, 6.0, 1.0, white())
+            skin.mix = w.tv_on
+            s.hang(g.at, 1.3, 1.95, -0.115, 1.6, 0.9, skin)
+            if g.open > 0.01 { s.hang_side(g.at, 0.0 - ROOM_W + 0.155, 2.4, 4.0, 2.66, 1.5, skin) }
+        }
+        s.close(TV, 0)
+    }
+    // Portals, seen through a door that is open.
+    for id in shown {
+        let g = w.games[id.to_u64()]
+        if g.open < 0.01 { continue }
+        let spark = ink(THEMES[w.halls[g.hall.to_u64()].theme.to_u64()].spark)
+        let big = cover_ready(w, g)
+        if big || g.atlas >= 0 {
+            s.hang(g.at, 0.0, 2.05, ROOM_D - 0.52, 1.58, 1.58, plainly(if big { WHOLE } else { w.tile(id) }, 2.0, 1.0, spark))
+            s.close(if big { COVERS_AT + g.cover.to_u32() } else { ATLAS }, 1)
+        }
+    }
+    // Lettering.
+    for id in shown {
+        let g = w.games[id.to_u64()]
+        let th = THEMES[w.halls[g.hall.to_u64()].theme.to_u64()]
+        let glow = ink(th.glow)
+        let spark = ink(th.spark)
+        let hot: f32 = if w.status.near == id { 2.1 } else { 1.5 }
+        s.sign(w, g.title.to_u64(), g.at, 0.0, 3.34, -0.12, 0.62, 6.2, glow, hot, if th.art == 10 { id.to_f32() + 1.0 } else { 0.0 })
+        if g.open > 0.01 {
+            s.sign(w, g.title.to_u64(), g.at, 0.0, 4.2, ROOM_D - 0.25, 0.6, 5.6, spark, 2.4, 0.0)
+            if g.media / 4 % 2 == 1 { s.sign_side(w, L_WATCH, g.at, 0.0 - ROOM_W + 0.16, 0.56, 4.0, 0.26, glow, 1.6) }
+        }
+    }
+    if atrium {
+        for side in 0..w.sides {
+            let f = frame(0.0, 0.0, PI + side.to_f32() * TAU / w.sides.to_f32())
+            let th = side_theme(w, side)
+            let h = side_hall(w, side)
+            if h != NOBODY { s.sign(w, w.halls[h.to_u64()].name.to_u64(), f, 0.0, 5.76, w.apothem - 0.27, 1.12, 7.6, ink(th.glow), 1.9, if th.art == 10 { 7.0 } else { 0.0 }) }
+            if side == 0 { s.sign(w, L_OUT, f, 0.0, 3.75, w.apothem - 0.12, 0.6, 5.0, ink(0x5bf4cf), 2.2, 0.0) }
+        }
+        for i in 0..3u32 {
+            let f = frame(0.0, 0.0, PI + i.to_f32() * TAU / 3.0)
+            s.sign(w, L_NAME, f.turned(), 0.0, 2.35, 0.0 - 3.9, 1.35, 7.4, ink(if i == 0 { 0xff62b0 } else if i == 1 { 0x5bf4cf } else { 0xffda53 }), 1.6, 0.0)
+        }
+    }
+    s.close(SIGNS, 1)
+    // Light in the air.
+    if atrium {
+        s.put(v3(0.0, 3.2, 0.0), v3(eye.z / 8.0, 0.0, 0.0 - eye.x / 8.0), v3(0.0, 2.6, 0.0), plainly(WHOLE, 3.0, 0.10, ink(0xb06bff)))
+        let u = w.saucer()
+        let away = unit(v3(eye.z - u.oz, 0.0, u.ox - eye.x))
+        s.put(v3(u.ox, 6.35, u.oz), mul(away, 1.7), v3(0.0, 2.5, 0.0), plainly(WHOLE, 8.0, 0.4, ink(0x5bf4cf)))
+    }
+    for id in shown {
+        let g = w.games[id.to_u64()]
+        if g.open < 0.01 { continue }
+        let spark = ink(THEMES[w.halls[g.hall.to_u64()].theme.to_u64()].spark)
+        s.hang(g.at, 0.0, 2.05, ROOM_D - 1.0, 3.0, 3.0, plainly(WHOLE, 3.0, 0.32, spark))
+        if g.media / 4 % 2 == 1 {
+            let hot = w.status.aim == 1 && w.status.aimed == id
+            s.put(g.at.out(v3(0.0 - ROOM_W + 0.2, 2.4, 4.0)), g.at.dir(v3(0.0, 0.0, if hot { 0.44 } else { 0.36 })), v3(0.0, if hot { 0.44 } else { 0.36 }, 0.0), plainly(WHOLE, 7.0, if hot { 1.5 } else { 0.9 }, ink(if hot { 0xffda53 } else { 0xffffff })))
+        }
+    }
+    if w.status.near != NOBODY && w.status.room == NOBODY {
+        let id = w.status.near
+        let g = w.games[id.to_u64()]
+        if g.media / 4 % 2 == 1 && w.status.aim == 1 { s.hang(g.at, 1.3, 1.95, -0.14, 0.32, 0.32, plainly(WHOLE, 7.0, 1.4, ink(0xffda53))) }
+    }
+    if w.input.calm < 0.5 {
+        let n: u32 = if w.input.quality < 0.5 { 40 } else { 110 }
+        for i in 0..n {
+            let span: f32 = 15.0
+            let x = (chance(i) + t * 0.006 * (chance(i + 900) - 0.5) - eye.x / span).fract()
+            let y = (chance(i + 300) + t * 0.008 * chance(i + 500)).fract()
+            let z = (chance(i + 600) + t * 0.006 * (chance(i + 1200) - 0.5) - eye.z / span).fract()
+            let p = v3(eye.x + ((if x < 0.0 { x + 1.0 } else { x }) - 0.5) * span, y * 4.6 + 0.1, eye.z + ((if z < 0.0 { z + 1.0 } else { z }) - 0.5) * span)
+            let r = 0.008 + 0.01 * chance(i + 44)
+            let f = unit(v3(eye.z - p.z, 0.0, p.x - eye.x))
+            s.put(p, mul(f, r), v3(0.0, r, 0.0), plainly(WHOLE, 5.0, 0.5 + 0.4 * (t * 1.3 + i.to_f32()).sin(), if i % 2 == 0 { v3(1.0, 0.55, 0.9) } else { v3(0.5, 1.0, 0.95) }))
+        }
+    }
+    s.close(0, 1)
+}
+
+// The same frame, facing the other way.
+pub fn Frame.turned(f: Frame) -> Frame { Frame { ox: f.ox, oz: f.oz, s: 0.0 - f.s, c: 0.0 - f.c } }
+
+pub fn World.saucer(w: World) -> Frame {
+    let a = if w.input.calm > 0.5 { 0.6 } else { w.time * 0.16 }
+    frame(a.sin() * 9.5, a.cos() * 9.5, w.time * 0.7)
+}
+
+// Model and light matrices, then the two colours of the place.
+priv fn dress(m: [f32; 16], a: V3, b: V3, c: V3, glow: V3, spark: V3) needs { Host } {
+    let d: [f32; 36] = [0.0f32; 36]
+    for i in 0..16u64 { d[i] = m[i] }
+    d[16] = a.x
+    d[17] = a.y
+    d[18] = a.z
+    d[20] = b.x
+    d[21] = b.y
+    d[22] = b.z
+    d[24] = c.x
+    d[25] = c.y
+    d[26] = c.z
+    d[28] = glow.x
+    d[29] = glow.y
+    d[30] = glow.z
+    d[32] = spark.x
+    d[33] = spark.y
+    d[34] = spark.z
+    Host.floats(2, d)
+}
+
+priv fn World.model(w: World, m: [f32; 16], p: Part, glow: V3, spark: V3) needs { Host } {
+    dress(m, v3(1.0, 0.0, 0.0), v3(0.0, 1.0, 0.0), v3(0.0, 0.0, 1.0), glow, spark)
+    Host.draw(p.first, p.count)
+}
+
+priv fn World.scene(w: World, eye: V3, vp: [f32; 16], mirror: bool, s: Stack, wide: f32, tall: f32) needs { Host } {
+    let home = w.status.hall
+    let haze = v3(0.030, 0.012, 0.065)
+    let fear: f32 = 1.0
+    if home != NOBODY {
+        let th = THEMES[w.halls[home.to_u64()].theme.to_u64()]
+        haze = add(mul(haze, 0.6), mul(ink(th.glow), 0.025))
+        if th.art == 10 && w.input.calm < 0.5 && chance((w.time * 13.0).floor().to_u32()) > 0.95 { fear = 0.35 }
+    }
+    let f: [f32; 16] = [
+        eye.x, eye.y, eye.z, w.time, wide, tall, if mirror { 1.0 } else { 0.0 }, if w.input.quality < 0.25 { 2.0 } else { w.input.calm },
+        haze.x, haze.y, haze.z, 0.0105, fear, w.apothem, w.sides.to_f32(), 0.0
+    ]
+    Host.mode(1, 1, 0)
+    Host.use_program(w.gfx.world)
+    Host.floats(0, vp)
+    Host.floats(1, f)
+    let hue: [f32; 128] = [0.0f32; 128]
+    for i in 0..w.sides.to_u64() {
+        let c = ink(side_theme(w, i.to_u32()).glow)
+        hue[i * 4] = c.x
+        hue[i * 4 + 1] = c.y
+        hue[i * 4 + 2] = c.z
+    }
+    Host.floats(3, hue)
+    if !mirror { Host.texture(0, MIRROR) }
+    let pink = ink(0xff62d0)
+    let mint = ink(0x5bf4cf)
+    for k in 0..w.genres.to_u64() {
+        if w.halls[k].seen == 0 { continue }
+        let h = w.halls[k]
+        let th = THEMES[h.theme.to_u64()]
+        w.model(identity(), w.gfx.cells[k], ink(th.glow), ink(th.spark))
+        for i in 0..h.plinths() {
+            let o = h.at.out(v3(0.0, 0.0, plinth_z(w, i)))
+            if (o.x - eye.x) * (o.x - eye.x) + (o.z - eye.z) * (o.z - eye.z) > 2500.0 { continue }
+            let art = w.gfx.mascots[th.art.to_u64()]
+            let spin = if w.input.calm > 0.5 { h.yaw } else { w.time * 0.8 + i.to_f32() }
+            w.model(frame(o.x, o.z, spin).matrix(1.02 + 0.07 * (w.time * 1.4 + i.to_f32()).sin()), art, ink(th.glow), ink(th.spark))
+        }
+        for i in h.first.to_u64()..(h.first + h.count).to_u64() {
+            let g = w.games[w.order[i].to_u64()]
+            if g.open < 0.01 { continue }
+            let sum = high(0.12, (g.r + g.g + g.b) / 3.0)
+            let shine = mul(v3(g.r + 0.12, g.g + 0.12, g.b + 0.12), 1.2 / (sum + 0.2))
+            dress(g.at.matrix(0.0), ink(th.glow), ink(th.spark), shine, ink(th.glow), ink(th.spark))
+            Host.draw(w.gfx.room.first, w.gfx.room.count)
+        }
+    }
+    if w.atrium_seen(eye, vp) {
+        w.model(identity(), w.gfx.cells[32], pink, mint)
+        let planet = frame(0.0, 0.0, if w.input.calm > 0.5 { 0.3 } else { w.time * 0.12 }).matrix(6.3 + 0.12 * (w.time * 0.6).sin())
+        // Tip the ringed planet over a little.
+        let tip = identity()
+        tip[0] = 0.94
+        tip[1] = 0.34
+        tip[4] = -0.34
+        tip[5] = 0.94
+        w.model(times(planet, tip), w.gfx.planet, pink, mint)
+        let u = w.saucer()
+        w.model(u.matrix(8.6 + 0.2 * (w.time * 0.9).sin()), w.gfx.mascots[14], pink, mint)
+        for side in 0..w.sides {
+            let h = side_hall(w, side)
+            if h == NOBODY { continue }
+            let hall = w.halls[h.to_u64()]
+            let th = THEMES[hall.theme.to_u64()]
+            for e in 0..2u32 {
+                let sign: f32 = if e == 0 { -1.0 } else { 1.0 }
+                let o = hall.at.out(v3(sign * (MOUTH_W + 1.25), 0.0, w.apothem - 0.95))
+                let spin = if w.input.calm > 0.5 { hall.yaw } else { hall.yaw + (w.time * 0.7 + side.to_f32()).sin() * 0.7 }
+                w.model(frame(o.x, o.z, spin).matrix(3.55), w.gfx.mascots[th.art.to_u64()], ink(th.glow), ink(th.spark))
+            }
+        }
+        let far = identity()
+        far[12] = eye.x
+        far[14] = eye.z
+        w.model(far, w.gfx.sky, pink, mint)
+    }
+    Host.use_program(w.gfx.panel)
+    Host.floats(0, vp)
+    Host.floats(1, f)
+    let blend: u32 = 9
+    for r in s.runs {
+        if r.blend != blend {
+            blend = r.blend
+            Host.mode(1, if blend == 0 { 1 } else { 0 }, blend)
+        }
+        Host.texture(1, r.tex)
+        Host.draw_panels(r.first, r.count)
+    }
+    Host.mode(1, 1, 0)
+}
+
+pub fn World.size(mut w: World) needs { Host } {
+    let wide = high(16.0, w.input.width * w.gfx.scale).to_u32()
+    let tall = high(16.0, w.input.height * w.gfx.scale).to_u32()
+    if wide == w.gfx.wide && tall == w.gfx.tall { return }
+    w.gfx.wide = wide
+    w.gfx.tall = tall
+    Host.target(SCENE, wide, tall, if w.input.quality < 0.25 { 1 } else { 3 })
+    Host.target(FLATTENED, wide, tall, 0)
+    let k: u32 = if w.input.quality < 0.5 { 3 } else { 2 }
+    Host.target(MIRROR, wide / k + 1, tall / k + 1, 5)
+    let a = wide / 2 + 1
+    let b = tall / 2 + 1
+    for i in 0..LEVELS {
+        Host.target(SPILL + i, a, b, 0)
+        a = a / 2 + 1
+        b = b / 2 + 1
+    }
+}
+
+priv fn World.pass(w: World, program: u32, from: u32, into: u32, rw: f32, rh: f32, p: f32, q: f32) needs { Host } {
+    Host.into(into)
+    Host.use_program(program)
+    let f: [f32; 16] = [0.0f32; 16]
+    f[3] = w.time
+    f[4] = rw
+    f[5] = rh
+    f[6] = p
+    f[7] = q
+    Host.floats(1, f)
+    Host.texture(1, from)
+    Host.screen()
+}
+
+pub fn World.render(mut w: World) needs { Host } {
+    w.size()
+    w.stock()
+    let wide = w.gfx.wide.to_f32()
+    let tall = w.gfx.tall.to_f32()
+    let still = w.input.calm > 0.5
+    let eye = v3(w.status.x, 1.68 + if still { 0.0 } else { w.bob }, w.status.z)
+    let fov = (if wide > tall { 1.12 } else { 1.32 }) + w.warp * 0.5 + if still { 0.0 } else { sat((w.status.speed - 7.0) / 6.0) * 0.1 }
+    let lens = perspective(fov, wide / tall, 0.06, 420.0)
+    let vp = times(lens, view(eye, w.status.yaw, w.status.pitch, if still { 0.0 } else { w.lean }))
+    w.look_about(eye, vp)
+    let s = Stack { list: Vec.with_capacity<f32>(60000), runs: Vec.with_capacity<Run>(120), from: 0 }
+    w.collect(eye, vp, mut s)
+    Host.panels(s.list.view_of())
+    w.gfx.drawn = (s.list.len() / 24).to_u32()
+    if w.input.quality >= 0.25 {
+        let flip = identity()
+        flip[5] = -1.0
+        Host.into(MIRROR)
+        Host.clear(0.01, 0.005, 0.03)
+        w.scene(eye, times(vp, flip), true, s, wide, tall)
+        Host.mips(MIRROR)
+    }
+    Host.into(SCENE)
+    Host.clear(0.01, 0.005, 0.03)
+    w.scene(eye, vp, false, s, wide, tall)
+    Host.resolve(SCENE, FLATTENED)
+    Host.mode(0, 0, 0)
+    let sw = wide
+    let sh = tall
+    for i in 0..LEVELS {
+        w.pass(w.gfx.down, if i == 0 { FLATTENED } else { SPILL + i - 1 }, SPILL + i, sw, sh, if i == 0 { 1.0 } else { 0.0 }, 1.0)
+        sw = sw * 0.5
+        sh = sh * 0.5
+    }
+    Host.mode(0, 0, 2)
+    for j in 1..LEVELS {
+        let i = LEVELS - j
+        sw = sw * 2.0
+        sh = sh * 2.0
+        w.pass(w.gfx.up, SPILL + i, SPILL + i - 1, sw * 0.5, sh * 0.5, 0.0, 0.85)
+    }
+    Host.mode(0, 0, 0)
+    Host.into(0)
+    Host.use_program(w.gfx.last)
+    let f: [f32; 16] = [0.0f32; 16]
+    f[3] = w.time
+    f[8] = 0.17
+    f[9] = if still { 0.0 } else { w.warp }
+    f[10] = smooth(0.35, 1.0, w.warp)
+    f[11] = 1.0
+    Host.floats(1, f)
+    Host.texture(1, FLATTENED)
+    Host.texture(2, SPILL)
+    Host.screen()
+}

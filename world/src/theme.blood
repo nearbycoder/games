@@ -1,0 +1,97 @@
+namespace world
+
+// Every genre has its own light, floor, ceiling and mascot. Colours are sRGB
+// hex, the way a designer would write them; ink() makes them light.
+@derive(Copy)
+pub struct Theme {
+    pub glow: u32        // the main neon
+    pub spark: u32       // the second neon
+    pub wall: u32
+    pub floor: u32       // which floor pattern, see the floor() shader
+    pub roof: u32        // 0 flat, 1 barrel vault, 2 chamfered, 3 pitched
+    pub panel: u32       // which wall pattern
+    pub art: u32         // which mascot
+}
+
+pub const THEMES: [Theme; 14] = [
+    Theme { glow: 0x5bf4cf, spark: 0xffda53, wall: 0x2a2352, floor: 0, roof: 0, panel: 0, art: 0 },   // Incremental
+    Theme { glow: 0xb06bff, spark: 0x39e6ff, wall: 0x2b1f5c, floor: 1, roof: 2, panel: 1, art: 1 },   // Puzzle
+    Theme { glow: 0x3fd0ff, spark: 0x9dff6b, wall: 0x182c55, floor: 2, roof: 2, panel: 2, art: 2 },   // Simulation
+    Theme { glow: 0xff3fa4, spark: 0x35f0ff, wall: 0x35174f, floor: 3, roof: 1, panel: 3, art: 3 },   // Arcade
+    Theme { glow: 0xff5a36, spark: 0xffc93f, wall: 0x3a1a33, floor: 4, roof: 2, panel: 4, art: 4 },   // Action
+    Theme { glow: 0x62e85f, spark: 0x58c8ff, wall: 0x1d3350, floor: 5, roof: 0, panel: 5, art: 5 },   // Platformer
+    Theme { glow: 0xffb547, spark: 0x3fe0b0, wall: 0x2c2a45, floor: 6, roof: 3, panel: 6, art: 6 },   // Adventure
+    Theme { glow: 0xff4350, spark: 0xf4f6ff, wall: 0x26223f, floor: 7, roof: 1, panel: 4, art: 7 },   // Racing
+    Theme { glow: 0x7dff9a, spark: 0xffa24a, wall: 0x1c3048, floor: 8, roof: 1, panel: 0, art: 8 },   // Sports
+    Theme { glow: 0x5c8cff, spark: 0xffd35a, wall: 0x1e2656, floor: 9, roof: 3, panel: 6, art: 9 },   // Strategy
+    Theme { glow: 0xff2440, spark: 0x86ff5a, wall: 0x2a1424, floor: 10, roof: 3, panel: 7, art: 10 }, // Horror
+    Theme { glow: 0xffc36b, spark: 0x9a6bff, wall: 0x231d38, floor: 11, roof: 0, panel: 7, art: 11 }, // Mystery
+    Theme { glow: 0xffe14a, spark: 0xff5fae, wall: 0x3a1c44, floor: 12, roof: 1, panel: 3, art: 12 }, // Comedy
+    Theme { glow: 0xff6296, spark: 0x5bf4cf, wall: 0x2a2352, floor: 3, roof: 0, panel: 1, art: 13 }   // anything new
+]
+pub const NAMES: str = "Incremental|Puzzle|Simulation|Arcade|Action|Platformer|Adventure|Racing|Sports|Strategy|Horror|Mystery|Comedy|"
+
+// Find a genre by name. A genre nobody has met yet gets the last theme.
+pub fn theme_of(name: [u8]) -> u32 {
+    let all: [u8] = NAMES
+    let at: u64 = 0
+    let which: u32 = 0
+    while at < all.len() {
+        let n: u64 = 0
+        let same = true
+        while all[at + n] != '|' {
+            if n >= name.len() || name[n] != all[at + n] { same = false }
+            n += 1
+        }
+        if same && n == name.len() { return which }
+        at += n + 1
+        which += 1
+    }
+    13
+}
+
+priv fn channel(x: u32) -> f32 { (((x & 255).to_f32() / 255.0) + 0.0001).pow(2.2) }
+pub fn ink(hex: u32) -> V3 { v3(channel(hex >> 16), channel(hex >> 8), channel(hex)) }
+
+// Mascots, one character a voxel. '.' is air; PAINT says what the rest are.
+pub const PAINT: [u32; 16] = [
+    0xffffff, 0x14102a, 0xff4d6d, 0xff9a3c, 0xffda53, 0x62e85f, 0x5bf4cf, 0x3fa9ff,
+    0x5b4bdb, 0xb06bff, 0xff6ec7, 0x8a4b2d, 0xe8b27a, 0x9aa3c4, 0x4a4f78, 0xc4202f
+]
+// w k r o y g m b i v p n t s d x, in that order.
+pub const LETTERS: str = "wkroygmbivpntsdx"
+pub const ARTS: u64 = 16
+pub const ART: [str; 16] = [
+    // coin
+    "....oooo....|..ooyyyyoo..|.oyyywwyyyo.|.oyywyyyyyo.|oyyyoooyyyyo|oyyyoyyoyyyo|oyyyoooyyyyo|oyyyoyyyyyyo|oyyyoyyyyyyo|.oyyyyyyyyo.|.oyyyyyyyyo.|..ooyyyyoo..|....oooo....",
+    // jigsaw piece
+    "....vvv.....|...vpvvv....|...vvvvv....|vvvvvvvvvvv.|vpvvvvvvvvv.|vvvvvvvvvvvv|vvvvvvvvvvvv|vvvvvvvvvvvv|vvvvvvvvvvv.|vvvv...vvvv.|vvvv...vvvv.|vvvvv.vvvvv.",
+    // rocket
+    ".....rr.....|....rrrr....|....wwww....|...wwwwww...|...wbbbbw...|...wbmbbw...|...wbbbbw...|...wwwwww...|..rwwwwwwr..|.rrwwwwwwrr.|.rr.wwww.rr.|.r..ssss..r.|....oyyo....|.....yy.....",
+    // invader
+    "..m.....m...|...m...m....|..mmmmmmm...|.mmkmmmkmm..|mmmkmmmkmmm.|mmmmmmmmmmm.|m.mmmmmmm.m.|m.m.....m.m.|...mm.mm....",
+    // crossed-guard sword
+    ".........ww.|........wsw.|.......wsw..|......wsw...|.....wsw....|....wsw.....|.r.wsw......|.rrsw.......|..rrr.......|.nn.rr......|nyn..r......|.n..........",
+    // heart
+    "..rr...rr...|.rrrr.rrrr..|rrwwrrrrrrr.|rrwrrrrrrrr.|rrrrrrrrrrr.|rrrrrrrrrrr.|.rrrrrrrrr..|..rrrrrrr...|...rrrrr....|....rrr.....|.....r......",
+    // key
+    "...yyyy.....|..yyooyy....|.yyo..oyy...|.yy....yy...|.yyo..oyy...|..yyooyy....|...yyyy.....|....yy......|....yy......|....yyyy....|....yyoo....|....yy......|....yyyy....|....yyoo....",
+    // chequered flag
+    "nn..........|nwwkkwwkkww.|nwwkkwwkkww.|nkkwwkkwwkk.|nkkwwkkwwkk.|nwwkkwwkkww.|nwwkkwwkkww.|nkkwwkkwwkk.|nkkwwkkwwkk.|nn..........|nn..........|nn..........|nn..........",
+    // trophy
+    "..yyyyyyyy..|yyywyyyyyyyy|y.ywyyyyyy.y|y.ywyyyyyy.y|yyyyyyyyyyyy|..yyyyyyyy..|...yyyyyy...|....yyyy....|.....yy.....|.....yy.....|....oooo....|...nnnnnn...|...nnnnnn...",
+    // castle rook
+    "ii.iiii.ii..|ii.iiii.ii..|iiiiiiiiii..|.iiiiiiii...|..iiiiii....|..ibbbbi....|..ibbbbi....|..iibbii....|..iiiiii....|..iiiiii....|.iiiiiiii...|yyyyyyyyyy..|yyyyyyyyyy..",
+    // ghost
+    "...wwwwww...|..wwwwwwww..|.wwwwwwwwww.|.wkkwwwkkww.|.wkrwwwkrww.|.wkkwwwkkww.|.wwwwwwwwww.|.wwwwkkwwww.|.wwwwkkwwww.|.wwwwwwwwww.|.wwwwwwwwww.|.ww.wwww.ww.|.w...ww...w.",
+    // magnifying glass
+    "...ssss.....|..s.bb.s....|.s.bwb..s...|s.bwbbb..s..|s.bbbbbb.s..|s.bbbbbb.s..|.s.bbbb.s...|..s.bb.s....|...sssssn...|.......nnn..|........nnn.|.........nn.",
+    // grin
+    "...yyyyyy...|..yyyyyyyy..|.yyyyyyyyyy.|yyykyyyykyyy|yyykyyyykyyy|yyykyyyykyyy|yyyyyyyyyyyy|yykyyyyyykyy|yykwwwwwwkyy|.yykrrrrkyy.|..yykkkkyy..|...yyyyyy...",
+    // pad
+    "..vv....vv..|.vvvvvvvvvv.|vvkvvvvvvrvv|vkkkvvvvgvyv|vvkvvkkvvbvv|vvvvvvvvvvvv|vvvvvvvvvvvv|vvv......vvv|vv........vv",
+    // saucer
+    "....mmmm....|...mwmmmm...|...mmmmmm...|.pppppppppp.|pyppyppyppyp|.pppppppppp.|...pppppp...",
+    // palm leaves are built, not drawn; this is the little plinth alien
+    ".g........g.|..g......g..|..gggggggg..|.ggkkggkkgg.|.ggkwggkwgg.|gggggggggggg|gggkkkkkkggg|.ggggggggg..|..gg....gg.."
+]

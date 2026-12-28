@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a20">
+  <title>Walk the arcade · Nearby Arcade</title>
+  <meta name="description" content="A neon arcade you can walk around. Every hall is a genre, every door is a game, and every game is free in your browser.">
+  <link rel="canonical" href="https://games.nearbycoder.com/world/">
+  <meta property="og:title" content="Walk the arcade">
+  <meta property="og:description" content="Every hall is a genre. Every door is a game. Walk in and play.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.nearbycoder.com/world/">
+  <meta property="og:image" content="https://games.nearbycoder.com/world/share.jpg">
+  <meta property="og:image:alt" content="A neon arcade hall at night with a ringed planet floating in the middle and doorways to every genre.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="preload" as="font" href="../assets/fonts/jersey-10.woff2" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="host.js">
+  <link rel="stylesheet" href="world.css">
+  <script src="../games.js" defer></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="The 3D arcade. Arrow keys or W A S D walk; M opens a list of every game."></canvas>
+  <div id="hud" hidden>
+    <header>
+      <a class="key" href="../" id="leave"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2h3v3H7v2h8v3H7v2h3v3H7v-2H5v-2H3V9H1V7h2V5h2V4h2z"/></svg><span>Website</span></a>
+      <p id="where"></p>
+      <div>
+        <button class="key" id="map-key" type="button" aria-keyshortcuts="m"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 2h5v2h1V1h5v2h5v11h-5v-2h-1v3H5v-2H0zm2 2v7h2V4zm5-1v9h2V3zm5 2v7h2V5z"/></svg><span>Map</span><kbd>M</kbd></button>
+        <button class="key" id="sound-key" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 18" aria-hidden="true"><path class="on" d="M0 6h4V4h2V2h2V0h2v18H8v-2H6v-2H4v-2H0zm12-1h2v2h1v4h-1v2h-2zm3-3h2v2h2v2h1v6h-1v2h-2v2h-2v-2h1v-2h1V6h-1V4h-1z"/><path class="off" d="M0 6h4V4h2V2h2V0h2v18H8v-2H6v-2H4v-2H0zm12-1h2v2h1v1h2V7h1V5h2v3h-2v2h2v3h-2v-2h-1v-1h-2v1h-1v2h-2v-3h2V8h-2z"/></svg></button>
+      </div>
+    </header>
+    <div id="dot" aria-hidden="true"></div>
+    <section id="card" aria-live="polite" hidden>
+      <div class="about"><h2></h2><span class="genre"></span><p></p></div>
+      <div class="acts">
+        <a class="button mint" id="play"><kbd>F</kbd><span>Play</span></a>
+        <button class="button" type="button" id="watch"><kbd>E</kbd><span>Trailer</span></button>
+        <button class="button" type="button" id="more"><kbd>G</kbd><span>About</span></button>
+      </div>
+      <p class="tip"></p>
+    </section>
+    <div id="stick" aria-hidden="true"><i></i></div>
+  </div>
+  <main id="gate">
+    <img src="../assets/wordmark.svg" alt="Nearby Arcade" width="800" height="110">
+    <h1>Walk the arcade</h1>
+    <p id="pitch">Every hall is a genre. Every door is a game.</p>
+    <button class="button gold big" id="enter" type="button" disabled>Unlocking the doors…</button>
+    <ul class="how" id="how"></ul>
+    <a class="quiet" href="../">Back to the game list</a>
+  </main>
+  <dialog id="map" aria-labelledby="map-title">
+    <div class="bar"><h2 id="map-title">Where to?</h2><button class="close" type="button" aria-label="Close map"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h3v2h2v2h2v2h1V5h2V3h2V1h2v3h-2v2h-2v2h-1v1h1v1h2v2h2v3h-3v-2h-2v-2H8v-1H7v1H6v2H4v2H1v-3h2v-2h2V8h1V7H5V6H3V4H1z"/></svg></button></div>
+    <div class="plan"><svg id="plan" role="img" aria-label="Floor plan"></svg>
+      <div class="find">
+        <input id="find" type="search" placeholder="Find a game…" aria-label="Find a game" autocomplete="off" spellcheck="false" maxlength="90">
+        <div class="halls" id="halls"></div>
+        <ul id="found"></ul>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="theatre" aria-labelledby="theatre-title">
+    <div class="bar"><h2 id="theatre-title"></h2><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h3v2h2v2h2v2h1V5h2V3h2V1h2v3h-2v2h-2v2h-1v1h1v1h2v2h2v3h-3v-2h-2v-2H8v-1H7v1H6v2H4v2H1v-3h2v-2h2V8h1V7H5V6H3V4H1z"/></svg></button></div>
+    <div class="screen">
+      <video controls playsinline preload="none" hidden></video>
+      <div class="gallery" hidden></div>
+      <p class="sorry" hidden>This video couldn’t load here. <a target="_blank" rel="noopener">Open it directly ↗</a></p>
+    </div>
+    <div class="notes">
+      <p></p>
+      <div class="acts">
+        <a class="button mint" id="theatre-play"><span>Play</span></a>
+        <button class="button" type="button" id="theatre-watch"><span>Trailer</span></button>
+        <a class="link" id="theatre-notes">Game notes ↗</a>
+        <a class="link" id="theatre-source">Source ↗</a>
+      </div>
+    </div>
+  </dialog>
+  <div id="veil" aria-hidden="true"><p></p></div>
+  <noscript><p class="plain">The 3D arcade needs JavaScript. <a href="../">The game list</a> has every game.</p></noscript>
+</body>
+</html>
