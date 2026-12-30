@@ -5,14 +5,15 @@
   const slides = globalThis.arcadeSlides;
   const $ = (selector, root = document) => root.querySelector(selector);
   const panel = $("#filter-panel");
-  const genres = [...new Set(games.map(game => game.genre))].sort();
+  const genres = [...new Set(games.flatMap(game => (game.slides ?? [game]).map(g => g.genre)))].sort();
   const filters = [
     createGameFilter("genre", "Genre", [
       ["", "All genres"], ...genres.map(genre => [genre, genre])
     ], render),
     createGameFilter("collection", "Collection", [
       ["", "All collections"], ["android", "Android"], ["vr", "VR / XR"], ["blood", "Blood lang"], ["pages", "GitHub Pages"],
-      ["blood-web-games", "Blood Web Games"], ["toybox", "Toybox Games"],
+      ["blanket-fort", "Blanket Fort Arcade"], ["blood-web-games", "Blood Web Games"],
+      ["blood-xr", "Blood XR"], ["toybox", "Toybox Games"],
       ["ferravex", "Ferravex"], ["slick", "Slick"], ["other", "Other sites"]
     ], render),
     createGameFilter("media", "Video", [
@@ -185,10 +186,10 @@
       watch.remove();
     }
     const info = $(".info", card);
-    if (entry.directory) {
+    if (entry.directory || game.slides) {
       info.textContent = "Games";
       info.classList.add("browse-games");
-      label(info, "Browse all " + entry.directory.length + " games in " + entry.title);
+      label(info, "Browse " + collection.length + " games in " + entry.title);
     } else label(info, "About " + game.title);
     info.addEventListener("click", () => openViewer(game, false));
     const heart = $(".heart", card);
@@ -215,7 +216,9 @@
     vr: game => Boolean(game.vr),
     blood: game => Boolean(game.blood),
     pages,
+    "blanket-fort": game => game.repo === "blanket-fort",
     "blood-web-games": game => game.repo === "blood-web-games",
+    "blood-xr": game => game.repo === "blood-xr",
     toybox: game => game.repo === "toybox-games",
     ferravex: game => game.repo === "ferravex",
     slick: game => game.repo === "slick",
@@ -233,12 +236,11 @@
 
   function matches(game, words, genre, collection, media) {
     if (onlyFavorites && !favorites.has(game.id)) return false;
-    if (genre && game.genre !== genre) return false;
     if (collection && !collections[collection](game)) return false;
     if (media === "video" && !(game.trailer || game.preview)) return false;
     if (media === "trailer" && !game.trailer) return false;
     if (media === "preview" && !game.preview) return false;
-    const target = slides.match(game, words, searchText.get(game));
+    const target = slides.match(game, words, searchText.get(game), genre);
     if (target && target !== (cardTargets.get(game) ?? game)) {
       cardTargets.set(game, target);
       cards.set(game, buildCard(target, 0));
@@ -246,7 +248,16 @@
     return Boolean(target);
   }
 
+  // WebKit limits rapid history changes. Filter each keystroke immediately,
+  // but coalesce bursts of typing into one update to the shareable URL.
+  let urlTimer, lastChange = -Infinity;
   function syncLocation() {
+    clearTimeout(urlTimer);
+    const wait = lastChange + 140 - performance.now();
+    if (wait > 0) {
+      urlTimer = setTimeout(syncLocation, wait);
+      return;
+    }
     const url = new URL(location.href);
     if (url.protocol === "file:") return;
     for (const [key, value] of [
@@ -256,7 +267,10 @@
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    if (url.href !== location.href) history.replaceState(null, "", url);
+    if (url.href !== location.href) {
+      history.replaceState(null, "", url);
+      lastChange = performance.now();
+    }
   }
 
   function refinements(countText) {
@@ -305,8 +319,12 @@
       case "reverse": matching.sort((a, b) => sortTitle.compare(b.title, a.title)); break;
     }
     grid.replaceChildren(...matching.map(game => cards.get(game)));
-    const countText = matching.length === 1 && (matching[0].slides || matching[0].directory) ? "1 collection" :
-      matching.length + (matching.length === 1 ? " game" : " games");
+    const sets = matching.filter(g => slides.members(g) && (cardTargets.get(g) ?? g) === g).length;
+    const singles = matching.length - sets;
+    const countText = [
+      singles || !sets ? singles + (singles === 1 ? " game" : " games") : "",
+      sets ? sets + (sets === 1 ? " collection" : " collections") : ""
+    ].filter(Boolean).join(" and ");
     $("#status").textContent = countText;
     $("#random").disabled = !matching.length;
     $("#all").setAttribute("aria-pressed", !onlyFavorites);
@@ -376,8 +394,13 @@
   });
   $("#random").addEventListener("click", () => {
     if (!matching.length) return;
-    const game = matching[Math.floor(Math.random() * matching.length)];
-    location.assign((cardTargets.get(game) ?? game).play);
+    const choices = matching.flatMap(entry => {
+      const game = cardTargets.get(entry) ?? entry;
+      if (game !== entry || !slides.members(game)) return [game];
+      const query = slides.directoryQuery(entry, normalize(search.value).split(" "), searchText.get(entry));
+      return slides.directoryResults(entry, query, entry.slides && filters[0].value).hits;
+    });
+    location.assign(choices[Math.floor(Math.random() * choices.length)].play);
   });
   search.addEventListener("input", () => {
     bringLibraryIntoView();
@@ -409,7 +432,10 @@
   const listen = $(".listen", viewer);
   const audio = $("audio", listen);
   const pick = slides.picker(viewer, $(".viewer-body", viewer), $(".viewer-screen", viewer), game => openViewer(game, false));
-  const directory = slides.directory($(".viewer-screen", viewer));
+  const directory = slides.directory($(".viewer-screen", viewer), game => {
+    openViewer(game, false);
+    pick.select.focus();
+  });
   let current;
 
   // Only one of the video and the sound preview plays at a time.
@@ -423,8 +449,8 @@
     $("#viewer-title").textContent = heading;
     video.setAttribute("aria-label", heading);
     directory.hide();
-    watchButton.hidden = !game.directory;
-    if (game.directory) {
+    watchButton.hidden = !slides.members(game);
+    if (slides.members(game)) {
       $("span", watchButton).textContent = "Games";
       $("use", watchButton).setAttribute("href", "#i-search");
     }
@@ -468,8 +494,9 @@
     if (current) stopVideo();
     current = game;
     pick.show(game);
-    if (game.directory) {
-      const query = returning ? directory.input.value : slides.directoryQuery(game, normalize(search.value).split(" "), searchText.get(game));
+    if (slides.members(game)) {
+      const terms = slides.directoryQuery(game, normalize(search.value).split(" "), searchText.get(game));
+      const query = returning ? directory.input.value : [terms, game.slides && filters[0].value].filter(Boolean).join(" ");
       directory.show(game, query, target => setPlayLink($(".play", viewer), target));
     } else {
       directory.hide();
@@ -486,24 +513,21 @@
     $(".apk", viewer)?.remove();
     if (game.apk) watchButton.after(apkLink(game));
     const repo = $(".repo", viewer);
-    repo.href = "https://github.com/nearbycoder/" + game.repo;
-    if (game.repo === "toybox-games") repo.href += "/tree/main/games/" + game.id;
-    if (game.repo === "ferravex") repo.href += "/tree/main/examples/" + game.id;
-    if (game.source) repo.href += "/tree/main/" + game.source;
+    repo.href = slides.source(game);
     const article = $(".blog-post", viewer);
     article.hidden = !game.article;
     if (game.article) article.href = "https://www.nearbycoder.com" + game.article + "/";
     watchButton.hidden = !(game.trailer || game.preview);
     $("use", watchButton).setAttribute("href", "#i-film");
     $("span", watchButton).textContent = videoLabel(game);
-    poster.hidden = startVideo || Boolean(game.directory);
+    poster.hidden = startVideo || Boolean(slides.members(game));
     if (!poster.hidden) poster.src = art(game);
     if (!viewer.open) {
       viewer.showModal();
       viewer.scrollTop = 0;
     }
     if (startVideo) playVideo();
-    else if (game.directory && matchMedia("(pointer: fine)").matches) directory.input.focus({ preventScroll: true });
+    else if (slides.members(game) && matchMedia("(pointer: fine)").matches) directory.input.focus({ preventScroll: true });
   }
 
   video.addEventListener("error", () => {
@@ -512,7 +536,7 @@
     error.hidden = false;
   });
   watchButton.addEventListener("click", () => {
-    if (current.directory && video.hasAttribute("src")) {
+    if (slides.members(current) && video.hasAttribute("src")) {
       openViewer(current, false);
       return;
     }
@@ -571,8 +595,8 @@
   for (const filter of filters) filter.value = params.get(filter.id) || "";
   search.value = (params.get("q") || "").slice(0, search.maxLength);
   onlyFavorites = params.get("favorites") === "1";
-  $("#total").textContent = games.length;
-  $("#all-count").textContent = games.length;
+  $("#total").textContent = slides.total;
+  $("#all-count").textContent = slides.total;
   updateSound();
   toggleTopLink();
   render();

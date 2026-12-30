@@ -8,7 +8,8 @@
 //
 // Per game: a sheet of six screenshots (from its article on nearbycoder.com,
 // topped up with frames of its own video) and a six-second silent montage of
-// its trailer. A shared door has one named slide per game in place of both.
+// its trailer. A shared door has one named slide per game. Keep individual
+// screenshot sheets in the theatre when a game moves behind a shared door.
 // For everybody: one atlas of all the covers. A game without any
 // of these still gets a door; the world falls back to its cover.
 // Needs ffmpeg with libx264, cwebp, and Node 22 or later.
@@ -33,6 +34,10 @@ const more = extra ? await readdir(extra) : [];
 const box = { globalThis: {} };
 vm.runInNewContext(await readFile(path.join(root, "games.js"), "utf8"), box);
 const games = box.arcadeGames ?? box.globalThis.arcadeGames;
+// Former standalone games keep their theatre screenshots and use their short
+// loops as silent thumbnail previews. Only the collection gets a door.
+const galleries = games.filter(g => g.galleries).flatMap(g => g.slides.map(s => ({ ...s, article: g.article, repo: g.repo })));
+const titles = [...games, ...galleries];
 const ffmpeg = (...a) => run("ffmpeg", ["-v", "error", "-y", ...a], { timeout: 240000, maxBuffer: 1 << 26 });
 const webp = (from, to, q) => run("cwebp", ["-quiet", "-q", String(q), "-m", "6", from, "-o", to], { timeout: 120000 });
 const SHOTS = 6, W = 512, H = 288;
@@ -46,7 +51,7 @@ async function pool(list, n, job) {
 }
 
 const shares = new Map();
-for (const g of games) if (g.article) shares.set(g.article, (shares.get(g.article) ?? 0) + 1);
+for (const g of titles) if (g.article) shares.set(g.article, (shares.get(g.article) ?? 0) + 1);
 
 // Pictures of the game itself: no code listings, charts, menus or logos.
 const dull = /-code|code-dark|settings|graphics|diagram|chart|logo|icon|avatar|og-|share/i;
@@ -148,15 +153,15 @@ async function loop(g) {
 }
 
 await Promise.all([
-  pool(games, 6, g => sheet(g).catch(e => failed.push(`${g.id} sheet: ${e.message.split("\n").slice(0, 3).join(" ")}`))),
-  pool(games, 4, g => loop(g).catch(e => failed.push(`${g.id} loop: ${e.message.split("\n").slice(0, 3).join(" ")}`)))
+  pool(titles, 6, g => sheet(g).catch(e => failed.push(`${g.id} sheet: ${e.message.split("\n").slice(0, 3).join(" ")}`))),
+  pool(titles, 4, g => loop(g).catch(e => failed.push(`${g.id} loop: ${e.message.split("\n").slice(0, 3).join(" ")}`)))
 ]);
 
 // The atlas: 16 covers a row, 256 by 144 each, in catalog order.
 const COLS = 16, rows = Math.ceil(games.length / COLS);
 await coverGrid(games, "covers", COLS, 256, 144, path.join(out, "atlas.webp"));
 await writeFile(path.join(out, "media.json"), JSON.stringify({
-  cols: COLS, rows, atlas: games.map(g => g.id), slides,
+  cols: COLS, rows, atlas: games.map(g => g.id), slides, galleries: galleries.map(g => g.id),
   sheets: games.filter(g => existsSync(path.join(out, "sheets", g.id + ".webp"))).map(g => g.id),
   loops: games.filter(g => !g.slides && existsSync(path.join(out, "loops", g.id + ".mp4"))).map(g => g.id)
 }) + "\n");

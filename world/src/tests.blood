@@ -53,8 +53,26 @@ test "one shared door cycles each screen through every game and opens the visibl
     assert(world_slide(w, 0) == 0)
 }
 
+test "shared doors of different sizes rotate independently and stay on valid tiles" {
+    let w = World {}
+    sample(mut w, 5, 3)
+    let sizes: [u32; 5] = [40, 13, 3, 11, 39]
+    for i in 0..5u32 {
+        let count = sizes[i.to_u64()]
+        world_slides(mut w, i, count, count - 1)
+    }
+    for step in 0..43u32 {
+        for i in 0..5u32 {
+            let count = sizes[i.to_u64()]
+            assert(world_slide(w, i) == (step + count - 1) % count)
+            for p in 0..7u32 { assert(w.games[i.to_u64()].slide_at(p) < count) }
+            w.games[i.to_u64()].advance(3.5)
+        }
+    }
+}
+
 test "every game has a door you can stand at, enter and leave" {
-    for size in [1u32, 13, 197, 201, 240, 640] {
+    for size in [1u32, 13, 159, 197, 201, 240, 640] {
         let w = World {}
         sample(mut w, size, std.num.min(size, 13))
         for id in 0..size {

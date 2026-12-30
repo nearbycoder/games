@@ -6,21 +6,36 @@ import "../slides.js";
 const entries = globalThis.arcadeGames;
 const groups = entries.filter(g => g.slides);
 const games = entries.flatMap(g => [g, ...(g.slides || []).map(s => ({ ...s, created: g.created }))]);
-const { match, normalize, parents } = globalThis.arcadeSlides;
+const { match, normalize, parents, members, total, source } = globalThis.arcadeSlides;
+const playable = entries.flatMap(g => members(g) ?? [g]);
+assert.equal(new Set(playable.map(g => g.play)).size, total, "Count each playable URL once");
+assert.equal(new Set(entries.map(g => g.repo)).size, entries.length, "Group games from one repo on one card and door");
+for (const [repo, count] of Object.entries({ "blood-web-games": 40, "blood-xr": 13, "toybox-games": 11, slick: 3, ferravex: 39 })) {
+  const entry = entries.find(g => g.repo === repo);
+  assert.equal(entry?.slides?.length, count, "Check all games in " + repo);
+  assert.equal(source(entry), "https://github.com/nearbycoder/" + repo);
+}
 for (const entry of groups) {
-  const text = normalize([entry.title, entry.description, entry.tags].join(" "));
+  const text = normalize([entry.title, entry.genre, entry.description, entry.repo, entry.id, entry.tags].join(" "));
   assert.ok(entry.slides.length > 1);
   assert.equal(match(entry, normalize(entry.title).split(" "), text), entry);
   for (const slide of entry.slides) {
     assert.equal(parents.get(slide.id), entry);
     assert.equal(match(entry, normalize(slide.title).split(" "), text), slide);
     assert.equal(match(entry, normalize(entry.title + " " + slide.title).split(" "), text), slide);
-    assert.ok(slide.play.startsWith(entry.play) && slide.preview && slide.source, "Incomplete slide for " + slide.id);
+    assert.equal(match(entry, normalize(slide.id).split(" "), text), slide, "Find " + slide.id + " by ID");
+    assert.equal(match(entry, normalize(slide.title).split(" "), text, slide.genre), slide);
+    const hub = new URL(entry.play);
+    hub.hash = "";
+    assert.ok(slide.play.startsWith(hub.href) && slide.preview && slide.source, "Incomplete slide for " + slide.id);
+    assert.equal(source(slide), source(entry) + "/tree/main/" + slide.source);
   }
 }
-const blood = entries.filter(g => g.repo === "blood-web-games");
-assert.equal(blood.length, 1, "Blood Web Games should have one card and door");
-assert.equal(blood[0].slides.length, 40, "One slide per Blood Web Game");
+const slick = entries.find(g => g.repo === "slick");
+assert.equal(match(slick, ["windmill", "heights"], "slick").play, "https://nearbycoder.github.io/slick/play/#3d");
+assert.equal(match(slick, ["windmill", "comet"], normalize(slick.description)), null, "Do not match across two games");
+assert.equal(match(slick, ["windmill", "heights"], "slick", "Arcade"), null, "Respect a member's genre");
+assert.equal(match(slick, [], "slick", "Arcade").id, "comet-courier");
 const apks = games.filter(game => game.apk !== undefined);
 const covers = new Set(await readdir(new URL("../assets/covers/", import.meta.url)));
 const previews = new Set(await readdir(new URL("../assets/previews/", import.meta.url)));
@@ -128,19 +143,21 @@ const media = JSON.parse(await readFile(new URL("media/media.json", world), "utf
 await readFile(new URL("media/atlas.webp", world));
 assert.deepEqual(media.atlas, entries.map(g => g.id), "Rebuild the 3D cover atlas in catalog order");
 if (!(await readFile(new URL("world.wasm", world))).subarray(0, 4).equals(Buffer.from("\0asm"))) throw new Error("world/world.wasm is not WebAssembly");
-for (const id of media.sheets) await readFile(new URL(`media/sheets/${id}.webp`, world));
-for (const id of media.loops) await readFile(new URL(`media/loops/${id}.mp4`, world));
+for (const id of [...media.sheets, ...media.galleries]) await readFile(new URL(`media/sheets/${id}.webp`, world));
+assert.ok(media.galleries.every(id => parents.has(id)), "Every theatre gallery belongs to a game behind a shared door");
+for (const id of [...media.loops, ...media.galleries]) await readFile(new URL(`media/loops/${id}.mp4`, world));
 for (const entry of groups) {
   assert.deepEqual(media.slides[entry.id], entry.slides.map(g => g.id), "Refresh the 3D slideshow for " + entry.id);
   assert.ok(media.atlas.includes(entry.id) && media.sheets.includes(entry.id));
   assert.ok(!media.loops.includes(entry.id), "A video loop would obscure the slides");
+  if (entry.galleries) assert.ok(entry.slides.every(g => media.galleries.includes(g.id)), "Keep existing screenshot galleries");
   assert.ok(entry.slides.every(g => !media.atlas.includes(g.id) && !media.sheets.includes(g.id) && !media.loops.includes(g.id)));
 }
 const bare = entries.filter(g => !media.sheets.includes(g.id) || (!g.slides && !media.loops.includes(g.id))).map(g => g.id);
 assert.equal(bare.length, 0, "Missing 3D arcade media for " + bare.join(", ") + ". Run node world/tools/media.mjs.");
 
-console.log(entries.length, "cards and doors,", games.length - entries.length, "Blood Web Games slides,", fort.directory.length, "searchable Blanket Fort games,",
-  apks.length, "Android APKs,", entries.filter(g => g.vr).length, "VR games,", entries.filter(g => g.blood).length, "entries in Blood,", games.filter(g => g.trailer).length, "trailers,",
+console.log(entries.length, "cards and doors,", total, "games,", games.length - entries.length, "slides,", fort.directory.length, "searchable Blanket Fort games,",
+  apks.length, "Android APKs,", playable.filter(g => g.vr).length, "VR games,", entries.filter(g => g.blood).length, "entries in Blood,", games.filter(g => g.trailer).length, "trailers,",
   games.filter(g => g.preview).length, "previews,", games.filter(g => g.captions).length, "captioned videos.");
 
 if (process.argv.includes("--live")) {

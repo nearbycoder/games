@@ -1892,251 +1892,229 @@ globalThis.arcadeGames = [
     "tags": "climbing only up rage anatomy heart fluid simulation daily WebGL2"
   },
   {
-    "id": "graveshift",
-    "title": "Graveshift",
+    "id": "blood-xr",
+    "title": "Blood XR",
     "genre": "Action",
-    "description": "Hold the cemetery until dawn with a gun in each hand, and shoot open coffins between hours to swap one of them.",
-    "play": "https://bloodxr.com/demos/graveshift/",
-    "preview": "assets/previews/graveshift.mp4",
+    "description": "Hunt moths as a bat, mix potions or putt through a sleeping giant. Explore 13 worlds on a screen or in a headset.",
+    "play": "https://bloodxr.com/demos/",
+    "preview": "assets/previews/blood-xr.mp4",
+    "galleries": true,
     "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/graveshift-fedee08b2e.mp3",
-      "text": "Still breathing? Good."
-    },
     "blood": true,
     "repo": "blood-xr",
-    "source": "demos/graveshift",
-    "created": "2026-12-24",
-    "article": "/games/blood-xr-games",
-    "tags": "zombies shooter dual wield graveyard undead endless horror mixed reality MR Blood XR"
-  },
-  {
-    "id": "dry-fire",
-    "title": "Dry Fire",
-    "genre": "Simulation",
-    "description": "Load twelve realistic guns by hand and chase medals across five drills on an evening range.",
-    "play": "https://bloodxr.com/demos/dry-fire/",
-    "preview": "assets/previews/dry-fire.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/dry-fire-9c81ad315c.mp3",
-      "text": "Six plates. On the buzzer. Reload now. Gold!"
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/dry-fire",
-    "created": "2026-12-24",
-    "article": "/games/blood-xr-games",
-    "tags": "shooting range firearms targets drills reload gun simulator Blood XR"
-  },
-  {
-    "id": "noctule",
-    "title": "Noctule",
-    "genre": "Adventure",
-    "description": "Fly over a mountain town at night as a bat, find moths by echo and race your own ghost through 28 gates.",
-    "play": "https://bloodxr.com/demos/noctule/",
-    "preview": "assets/previews/noctule.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/noctule-1291368340.mp3",
-      "text": "The moths are out. Shall we fly? A golden moth! Always last in line."
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/noctule",
-    "created": "2026-12-24",
-    "article": "/games/blood-xr-games",
-    "tags": "flying flight bat night echolocation wings owl racing Blood XR"
-  },
-  {
-    "id": "nine-pints",
-    "title": "Nine Pints",
-    "genre": "Sports",
-    "description": "Play nine holes of mini golf through the insides of a sleeping fairground giant, alone or taking turns with up to three friends.",
-    "play": "https://bloodxr.com/demos/nine-pints/",
-    "preview": "assets/previews/nine-pints.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/nine-pints-577aafedbe.mp3",
-      "text": "Nine holes. One pint at a time. Mind the teeth. They're his own. Hole in one. Your round, then."
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/nine-pints",
-    "created": "2026-12-24",
-    "article": "/games/blood-xr-games",
-    "tags": "minigolf putting putt putt carnival anatomy mixed reality MR Blood XR"
-  },
-  {
-    "id": "red-line",
-    "title": "Red Line",
-    "genre": "Horror",
-    "description": "Work the brake on a ghost train, search the dark by lantern and bring home five lost ghosts and thirteen brass rings.",
-    "play": "https://bloodxr.com/demos/red-line/",
-    "preview": "assets/previews/red-line.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/red-line-96a1a8698c.mp3",
-      "text": "Last train on the Red Line. Keep your lantern handy. All five ghosts made it home. So did you."
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/red-line",
-    "created": "2026-12-24",
-    "article": "/games/blood-xr-games",
-    "tags": "haunted house dark ride carnival fairground spooky seated Blood XR"
-  },
-  {
-    "id": "brickyard",
-    "title": "Brickyard",
-    "genre": "Simulation",
-    "description": "Snap bricks into a castle, stand inside it, then blow it up. Rewind the rubble and try another shot.",
-    "play": "https://bloodxr.com/demos/brickyard/",
-    "preview": "assets/previews/brickyard.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/brickyard-2bb3b0fb78.mp3",
-      "text": "One more! Right beside it. Plan complete. Stand inside! Bring every raider down!"
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/brickyard",
-    "created": "2026-12-24",
-    "article": "/games/blood-xr-games",
-    "tags": "building blocks construction toy sandbox creative destruction mixed reality MR Blood XR"
-  },
-  {
-    "id": "apothecary",
-    "title": "Apothecary",
-    "genre": "Puzzle",
-    "description": "Mix sixteen odd ingredients in a copper cauldron, discover 38 strange results and serve twelve customers against the clock.",
-    "play": "https://bloodxr.com/demos/apothecary/",
-    "preview": "assets/previews/apothecary.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/apothecary-1aa7087d99.mp3",
-      "text": "Come closer, apprentice. Mind the cat. Try a coin and a pinch of moss. Oh! Money does grow on trees!"
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/apothecary",
-    "created": "2026-12-24",
-    "article": "/games/blood-xr-games",
-    "tags": "potion alchemy witch wizard magic cat crafting experiment mixed reality MR Blood XR"
-  },
-  {
-    "id": "kerf",
-    "title": "Kerf",
-    "genre": "Arcade",
-    "description": "Slice clots of blood along their seams, on the beat, with the matching blade in a flooded cathedral.",
-    "play": "https://bloodxr.com/demos/slicer/",
-    "preview": "assets/previews/kerf.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/kerf-d1347b28df.mp3",
-      "text": "Follow the seam either way. First cut. Eight in a row. A new best."
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/slicer",
     "created": "2026-12-23",
     "article": "/games/blood-xr-games",
-    "tags": "rhythm music songs blades swords slicer Blood XR"
-  },
-  {
-    "id": "nightwatch",
-    "title": "Nightwatch",
-    "genre": "Arcade",
-    "description": "Defend five lanterns with a bow for seven nights of bats, thieves and beasts of stone, then try endless mode.",
-    "play": "https://bloodxr.com/demos/nightwatch/",
-    "preview": "assets/previews/nightwatch.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/nightwatch-85166f00e1.mp3",
-      "text": "Light the middle lantern. Gargoyle. Full draw. Dawn. Every lantern still burns."
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/nightwatch",
-    "created": "2026-12-23",
-    "article": "/games/blood-xr-games",
-    "tags": "archery arrows castle defense shooter Blood XR"
-  },
-  {
-    "id": "organ-ninja",
-    "title": "Organ Ninja",
-    "genre": "Arcade",
-    "description": "Cut hearts, brains and livers out of the air before a full house. Cross the blade trails and leave the mines alone.",
-    "play": "https://bloodxr.com/demos/viscera/",
-    "preview": "assets/previews/organ-ninja.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/organ-ninja-6a33957945.mp3",
-      "text": "Blades up! Mind the mine! What a sweep! Take a bow!"
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/viscera",
-    "created": "2026-12-23",
-    "article": "/games/blood-xr-games",
-    "tags": "slicing blades combo gore viscera Blood XR"
-  },
-  {
-    "id": "breaker-09",
-    "title": "Breaker 09",
-    "genre": "Simulation",
-    "description": "Rip nine wrecks apart with two giant hydraulic arms and feed them to a mill that eats cars.",
-    "play": "https://bloodxr.com/demos/crusher/",
-    "preview": "assets/previews/breaker-09.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/breaker-09-ec040dc32d.mp3",
-      "text": "Breaker Nine, rip a door off. Clean crush. Chain times four! Nine wrecks. Line clear!"
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/crusher",
-    "created": "2026-12-23",
-    "article": "/games/blood-xr-games",
-    "tags": "car crusher scrapyard salvage machine destruction Blood XR"
-  },
-  {
-    "id": "blood-xr-playground",
-    "title": "Blood XR Playground",
-    "genre": "Racing",
-    "description": "Race karts, fly a helicopter, take the Comet Hopper off the big jump and blow things up for medals.",
-    "play": "https://bloodxr.com/demos/playground/",
-    "preview": "assets/previews/blood-xr-playground.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/blood-xr-playground-9c062ef4ed.mp3",
-      "text": "Go! Comet’s airborne! Silver!"
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/playground",
-    "created": "2026-12-23",
-    "article": "/games/blood-xr-games",
-    "tags": "sandbox driving cars tracks aircraft physics Blood XR"
-  },
-  {
-    "id": "workbench",
-    "title": "Workbench",
-    "genre": "Puzzle",
-    "description": "Stack painted blocks on a brass ring until the tower holds, then set off a line of dominoes without knocking it down.",
-    "play": "https://bloodxr.com/demos/workbench/",
-    "preview": "assets/previews/workbench.mp4",
-    "vr": true,
-    "sound": {
-      "src": "https://www.nearbycoder.com/audio/games/workbench-b71ab364ad.mp3",
-      "text": "Start on the brass ring. One more on top. There. It held. Oh, a new best!"
-    },
-    "blood": true,
-    "repo": "blood-xr",
-    "source": "demos/workbench",
-    "created": "2026-12-23",
-    "article": "/games/blood-xr-games",
-    "tags": "blocks tower stacking dominoes physics sandbox pendulum mixed reality MR Blood XR"
+    "tags": "Blood XR collection WebXR virtual reality mixed reality MR",
+    "slides": [
+      {
+        "id": "graveshift",
+        "title": "Graveshift",
+        "genre": "Action",
+        "description": "Hold the cemetery until dawn with a gun in each hand, and shoot open coffins between hours to swap one of them.",
+        "play": "https://bloodxr.com/demos/graveshift/",
+        "preview": "assets/previews/graveshift.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/graveshift-fedee08b2e.mp3",
+          "text": "Still breathing? Good."
+        },
+        "blood": true,
+        "source": "demos/graveshift",
+        "tags": "zombies shooter dual wield graveyard undead endless horror mixed reality MR Blood XR"
+      },
+      {
+        "id": "dry-fire",
+        "title": "Dry Fire",
+        "genre": "Simulation",
+        "description": "Load twelve realistic guns by hand and chase medals across five drills on an evening range.",
+        "play": "https://bloodxr.com/demos/dry-fire/",
+        "preview": "assets/previews/dry-fire.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/dry-fire-9c81ad315c.mp3",
+          "text": "Six plates. On the buzzer. Reload now. Gold!"
+        },
+        "blood": true,
+        "source": "demos/dry-fire",
+        "tags": "shooting range firearms targets drills reload gun simulator Blood XR"
+      },
+      {
+        "id": "noctule",
+        "title": "Noctule",
+        "genre": "Adventure",
+        "description": "Fly over a mountain town at night as a bat, find moths by echo and race your own ghost through 28 gates.",
+        "play": "https://bloodxr.com/demos/noctule/",
+        "preview": "assets/previews/noctule.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/noctule-1291368340.mp3",
+          "text": "The moths are out. Shall we fly? A golden moth! Always last in line."
+        },
+        "blood": true,
+        "source": "demos/noctule",
+        "tags": "flying flight bat night echolocation wings owl racing Blood XR"
+      },
+      {
+        "id": "nine-pints",
+        "title": "Nine Pints",
+        "genre": "Sports",
+        "description": "Play nine holes of mini golf through the insides of a sleeping fairground giant, alone or taking turns with up to three friends.",
+        "play": "https://bloodxr.com/demos/nine-pints/",
+        "preview": "assets/previews/nine-pints.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/nine-pints-577aafedbe.mp3",
+          "text": "Nine holes. One pint at a time. Mind the teeth. They're his own. Hole in one. Your round, then."
+        },
+        "blood": true,
+        "source": "demos/nine-pints",
+        "tags": "minigolf putting putt putt carnival anatomy mixed reality MR Blood XR"
+      },
+      {
+        "id": "red-line",
+        "title": "Red Line",
+        "genre": "Horror",
+        "description": "Work the brake on a ghost train, search the dark by lantern and bring home five lost ghosts and thirteen brass rings.",
+        "play": "https://bloodxr.com/demos/red-line/",
+        "preview": "assets/previews/red-line.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/red-line-96a1a8698c.mp3",
+          "text": "Last train on the Red Line. Keep your lantern handy. All five ghosts made it home. So did you."
+        },
+        "blood": true,
+        "source": "demos/red-line",
+        "tags": "haunted house dark ride carnival fairground spooky seated Blood XR"
+      },
+      {
+        "id": "brickyard",
+        "title": "Brickyard",
+        "genre": "Simulation",
+        "description": "Snap bricks into a castle, stand inside it, then blow it up. Rewind the rubble and try another shot.",
+        "play": "https://bloodxr.com/demos/brickyard/",
+        "preview": "assets/previews/brickyard.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/brickyard-2bb3b0fb78.mp3",
+          "text": "One more! Right beside it. Plan complete. Stand inside! Bring every raider down!"
+        },
+        "blood": true,
+        "source": "demos/brickyard",
+        "tags": "building blocks construction toy sandbox creative destruction mixed reality MR Blood XR"
+      },
+      {
+        "id": "apothecary",
+        "title": "Apothecary",
+        "genre": "Puzzle",
+        "description": "Mix sixteen odd ingredients in a copper cauldron, discover 38 strange results and serve twelve customers against the clock.",
+        "play": "https://bloodxr.com/demos/apothecary/",
+        "preview": "assets/previews/apothecary.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/apothecary-1aa7087d99.mp3",
+          "text": "Come closer, apprentice. Mind the cat. Try a coin and a pinch of moss. Oh! Money does grow on trees!"
+        },
+        "blood": true,
+        "source": "demos/apothecary",
+        "tags": "potion alchemy witch wizard magic cat crafting experiment mixed reality MR Blood XR"
+      },
+      {
+        "id": "kerf",
+        "title": "Kerf",
+        "genre": "Arcade",
+        "description": "Slice clots of blood along their seams, on the beat, with the matching blade in a flooded cathedral.",
+        "play": "https://bloodxr.com/demos/slicer/",
+        "preview": "assets/previews/kerf.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/kerf-d1347b28df.mp3",
+          "text": "Follow the seam either way. First cut. Eight in a row. A new best."
+        },
+        "blood": true,
+        "source": "demos/slicer",
+        "tags": "rhythm music songs blades swords slicer Blood XR"
+      },
+      {
+        "id": "nightwatch",
+        "title": "Nightwatch",
+        "genre": "Arcade",
+        "description": "Defend five lanterns with a bow for seven nights of bats, thieves and beasts of stone, then try endless mode.",
+        "play": "https://bloodxr.com/demos/nightwatch/",
+        "preview": "assets/previews/nightwatch.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/nightwatch-85166f00e1.mp3",
+          "text": "Light the middle lantern. Gargoyle. Full draw. Dawn. Every lantern still burns."
+        },
+        "blood": true,
+        "source": "demos/nightwatch",
+        "tags": "archery arrows castle defense shooter Blood XR"
+      },
+      {
+        "id": "organ-ninja",
+        "title": "Organ Ninja",
+        "genre": "Arcade",
+        "description": "Cut hearts, brains and livers out of the air before a full house. Cross the blade trails and leave the mines alone.",
+        "play": "https://bloodxr.com/demos/viscera/",
+        "preview": "assets/previews/organ-ninja.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/organ-ninja-6a33957945.mp3",
+          "text": "Blades up! Mind the mine! What a sweep! Take a bow!"
+        },
+        "blood": true,
+        "source": "demos/viscera",
+        "tags": "slicing blades combo gore viscera Blood XR"
+      },
+      {
+        "id": "breaker-09",
+        "title": "Breaker 09",
+        "genre": "Simulation",
+        "description": "Rip nine wrecks apart with two giant hydraulic arms and feed them to a mill that eats cars.",
+        "play": "https://bloodxr.com/demos/crusher/",
+        "preview": "assets/previews/breaker-09.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/breaker-09-ec040dc32d.mp3",
+          "text": "Breaker Nine, rip a door off. Clean crush. Chain times four! Nine wrecks. Line clear!"
+        },
+        "blood": true,
+        "source": "demos/crusher",
+        "tags": "car crusher scrapyard salvage machine destruction Blood XR"
+      },
+      {
+        "id": "blood-xr-playground",
+        "title": "Blood XR Playground",
+        "genre": "Racing",
+        "description": "Race karts, fly a helicopter, take the Comet Hopper off the big jump and blow things up for medals.",
+        "play": "https://bloodxr.com/demos/playground/",
+        "preview": "assets/previews/blood-xr-playground.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/blood-xr-playground-9c062ef4ed.mp3",
+          "text": "Go! Comet’s airborne! Silver!"
+        },
+        "blood": true,
+        "source": "demos/playground",
+        "tags": "sandbox driving cars tracks aircraft physics Blood XR"
+      },
+      {
+        "id": "workbench",
+        "title": "Workbench",
+        "genre": "Puzzle",
+        "description": "Stack painted blocks on a brass ring until the tower holds, then set off a line of dominoes without knocking it down.",
+        "play": "https://bloodxr.com/demos/workbench/",
+        "preview": "assets/previews/workbench.mp4",
+        "vr": true,
+        "sound": {
+          "src": "https://www.nearbycoder.com/audio/games/workbench-b71ab364ad.mp3",
+          "text": "Start on the brass ring. One more on top. There. It held. Oh, a new best!"
+        },
+        "blood": true,
+        "source": "demos/workbench",
+        "tags": "blocks tower stacking dominoes physics sandbox pendulum mixed reality MR Blood XR"
+      }
+    ]
   },
   {
     "id": "outrun-survivor",
@@ -2645,40 +2623,49 @@ globalThis.arcadeGames = [
     "tags": "3D physics cabinet crane prizes collecting Unity 6"
   },
   {
-    "id": "clover-run",
-    "title": "Clover Run",
+    "id": "slick",
+    "title": "Slick",
     "genre": "Platformer",
-    "description": "Bounce Beat the beet over bugs and springs to catch all 32 notes in 2D.",
-    "play": "https://nearbycoder.github.io/slick/play/",
-    "preview": "assets/previews/clover-run.mp4",
+    "description": "Chase 32 notes through a meadow, jump between windmills on a 3D island or pilot a tiny ship through an asteroid field.",
+    "play": "https://nearbycoder.github.io/slick/#demos",
+    "preview": "assets/previews/slick.mp4",
+    "galleries": true,
     "repo": "slick",
     "created": "2026-12-14",
     "article": "/projects/slick",
-    "tags": "Slick Oil side scrolling jumping music WebAssembly"
-  },
-  {
-    "id": "windmill-heights",
-    "title": "Windmill Heights",
-    "genre": "Platformer",
-    "description": "Run, jump and spin the camera to guide Beat to the bell on a 3D island.",
-    "play": "https://nearbycoder.github.io/slick/play/#3d",
-    "preview": "assets/previews/windmill-heights.mp4",
-    "repo": "slick",
-    "created": "2026-12-14",
-    "article": "/projects/slick",
-    "tags": "Slick Oil beet notes jumping WebGL2 WebAssembly"
-  },
-  {
-    "id": "comet-courier",
-    "title": "Comet Courier",
-    "genre": "Arcade",
-    "description": "Steer a tiny ship past the rocks, collect three stars and fly into the portal.",
-    "play": "https://nearbycoder.github.io/slick/comet/",
-    "preview": "assets/previews/comet-courier.mp4",
-    "repo": "slick",
-    "created": "2026-12-14",
-    "article": "/projects/slick",
-    "tags": "Slick Oil space spaceship 2D WebAssembly"
+    "tags": "Slick collection Oil WebAssembly",
+    "slides": [
+      {
+        "id": "clover-run",
+        "title": "Clover Run",
+        "genre": "Platformer",
+        "description": "Bounce Beat the beet over bugs and springs to catch all 32 notes in 2D.",
+        "play": "https://nearbycoder.github.io/slick/play/",
+        "preview": "assets/previews/clover-run.mp4",
+        "tags": "Slick Oil side scrolling jumping music WebAssembly",
+        "source": "examples/beat"
+      },
+      {
+        "id": "windmill-heights",
+        "title": "Windmill Heights",
+        "genre": "Platformer",
+        "description": "Run, jump and spin the camera to guide Beat to the bell on a 3D island.",
+        "play": "https://nearbycoder.github.io/slick/play/#3d",
+        "preview": "assets/previews/windmill-heights.mp4",
+        "tags": "Slick Oil beet notes jumping WebGL2 WebAssembly",
+        "source": "examples/beat"
+      },
+      {
+        "id": "comet-courier",
+        "title": "Comet Courier",
+        "genre": "Arcade",
+        "description": "Steer a tiny ship past the rocks, collect three stars and fly into the portal.",
+        "play": "https://nearbycoder.github.io/slick/comet/",
+        "preview": "assets/previews/comet-courier.mp4",
+        "tags": "Slick Oil space spaceship 2D WebAssembly",
+        "source": "examples/comet"
+      }
+    ]
   },
   {
     "id": "wildlight",
@@ -2841,16 +2828,129 @@ globalThis.arcadeGames = [
     "tags": "hockey arcade local multiplayer Unreal Engine 5"
   },
   {
-    "id": "stud-logic",
-    "title": "Stud Logic",
+    "id": "toybox-games",
+    "title": "Toybox Games",
     "genre": "Puzzle",
-    "description": "Read the clues, fill the grid and watch your picture rise into a 3D model.",
-    "play": "https://nearbycoder.github.io/toybox-games/stud-logic/",
-    "preview": "assets/previews/stud-logic.mp4",
+    "description": "Build a cart for a goldfish, fix a tiny lock or teach a robot to stack bricks. Pick one of 11 games from the toybox.",
+    "play": "https://nearbycoder.github.io/toybox-games/",
+    "preview": "assets/previews/toybox-games.mp4",
+    "galleries": true,
     "repo": "toybox-games",
     "created": "2026-12-10",
     "article": "/games/toybox-games",
-    "tags": "nonogram bricks logic"
+    "tags": "Toybox Games collection toy box building bricks",
+    "slides": [
+      {
+        "id": "stud-logic",
+        "title": "Stud Logic",
+        "genre": "Puzzle",
+        "description": "Read the clues, fill the grid and watch your picture rise into a 3D model.",
+        "play": "https://nearbycoder.github.io/toybox-games/stud-logic/",
+        "preview": "assets/previews/stud-logic.mp4",
+        "tags": "nonogram bricks logic",
+        "source": "games/stud-logic"
+      },
+      {
+        "id": "gear-garden",
+        "title": "Gear Garden",
+        "genre": "Puzzle",
+        "description": "Place gears and belts to build a machine that waters your garden.",
+        "play": "https://nearbycoder.github.io/toybox-games/gear-garden/",
+        "preview": "assets/previews/gear-garden.mp4",
+        "tags": "physics cozy",
+        "source": "games/gear-garden"
+      },
+      {
+        "id": "fishbowl-express",
+        "title": "Fishbowl Express",
+        "genre": "Puzzle",
+        "description": "Build a cart that can carry a bowl of water and one very nervous goldfish.",
+        "play": "https://nearbycoder.github.io/toybox-games/fishbowl-express/",
+        "preview": "assets/previews/fishbowl-express.mp4",
+        "tags": "bricks physics",
+        "source": "games/fishbowl-express"
+      },
+      {
+        "id": "daily-brick",
+        "title": "Daily Brick",
+        "genre": "Puzzle",
+        "description": "Rebuild a skyline from clues about the towers you can see from each side.",
+        "play": "https://nearbycoder.github.io/toybox-games/daily-brick/",
+        "preview": "assets/previews/daily-brick.mp4",
+        "tags": "bricks logic",
+        "source": "games/daily-brick"
+      },
+      {
+        "id": "unbuild",
+        "title": "Unbuild",
+        "genre": "Incremental",
+        "description": "Take a sculpture apart one brick at a time to find the treasure inside.",
+        "play": "https://nearbycoder.github.io/toybox-games/unbuild/",
+        "preview": "assets/previews/unbuild.mp4",
+        "tags": "bricks cozy clicker",
+        "source": "games/unbuild"
+      },
+      {
+        "id": "tumbler-and-pin",
+        "title": "Tumbler & Pin",
+        "genre": "Puzzle",
+        "description": "Solve 24 mechanical puzzles in a little town’s locksmith shop.",
+        "play": "https://nearbycoder.github.io/toybox-games/tumbler-and-pin/",
+        "preview": "assets/previews/tumbler-and-pin.mp4",
+        "tags": "locks",
+        "source": "games/tumbler-and-pin"
+      },
+      {
+        "id": "overhang",
+        "title": "Overhang",
+        "genre": "Puzzle",
+        "description": "Fill a silhouette with bricks. Every ledge needs a stud to hold on to.",
+        "play": "https://nearbycoder.github.io/toybox-games/overhang/",
+        "preview": "assets/previews/overhang.mp4",
+        "tags": "bricks",
+        "source": "games/overhang"
+      },
+      {
+        "id": "brick-box",
+        "title": "Brick Box",
+        "genre": "Puzzle",
+        "description": "Find the missing parts of a tiny machine to unlock each secret compartment.",
+        "play": "https://nearbycoder.github.io/toybox-games/brick-box/",
+        "preview": "assets/previews/brick-box.mp4",
+        "tags": "bricks",
+        "source": "games/brick-box"
+      },
+      {
+        "id": "slot-and-slide",
+        "title": "Slot & Slide",
+        "genre": "Puzzle",
+        "description": "Slide interlocking pieces into a frame and seal it with a golden key.",
+        "play": "https://nearbycoder.github.io/toybox-games/slot-and-slide/",
+        "preview": "assets/previews/slot-and-slide.mp4",
+        "tags": "bricks",
+        "source": "games/slot-and-slide"
+      },
+      {
+        "id": "snap-harbor",
+        "title": "Snap Harbor",
+        "genre": "Simulation",
+        "description": "Unload bricks from boats and rebuild a seaside town up to the lighthouse.",
+        "play": "https://nearbycoder.github.io/toybox-games/snap-harbor/",
+        "preview": "assets/previews/snap-harbor.mp4",
+        "tags": "bricks cozy builder",
+        "source": "games/snap-harbor"
+      },
+      {
+        "id": "assembly-arm",
+        "title": "Assembly Arm",
+        "genre": "Puzzle",
+        "description": "Snap commands together to teach a robot arm how to build a model.",
+        "play": "https://nearbycoder.github.io/toybox-games/assembly-arm/",
+        "preview": "assets/previews/assembly-arm.mp4",
+        "tags": "bricks coding programming",
+        "source": "games/assembly-arm"
+      }
+    ]
   },
   {
     "id": "brassfall",
@@ -2965,18 +3065,6 @@ globalThis.arcadeGames = [
     "created": "2026-11-23",
     "article": "/games/backrooms",
     "tags": "exploration Three.js"
-  },
-  {
-    "id": "gear-garden",
-    "title": "Gear Garden",
-    "genre": "Puzzle",
-    "description": "Place gears and belts to build a machine that waters your garden.",
-    "play": "https://nearbycoder.github.io/toybox-games/gear-garden/",
-    "preview": "assets/previews/gear-garden.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "physics cozy"
   },
   {
     "id": "legal-tenderizer",
@@ -3162,18 +3250,6 @@ globalThis.arcadeGames = [
     "tags": "fps shooter Three.js"
   },
   {
-    "id": "fishbowl-express",
-    "title": "Fishbowl Express",
-    "genre": "Puzzle",
-    "description": "Build a cart that can carry a bowl of water and one very nervous goldfish.",
-    "play": "https://nearbycoder.github.io/toybox-games/fishbowl-express/",
-    "preview": "assets/previews/fishbowl-express.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks physics"
-  },
-  {
     "id": "jeste",
     "title": "Jeste",
     "genre": "Platformer",
@@ -3355,102 +3431,6 @@ globalThis.arcadeGames = [
     "tags": "roguelite pixel art Rust"
   },
   {
-    "id": "daily-brick",
-    "title": "Daily Brick",
-    "genre": "Puzzle",
-    "description": "Rebuild a skyline from clues about the towers you can see from each side.",
-    "play": "https://nearbycoder.github.io/toybox-games/daily-brick/",
-    "preview": "assets/previews/daily-brick.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks logic"
-  },
-  {
-    "id": "unbuild",
-    "title": "Unbuild",
-    "genre": "Incremental",
-    "description": "Take a sculpture apart one brick at a time to find the treasure inside.",
-    "play": "https://nearbycoder.github.io/toybox-games/unbuild/",
-    "preview": "assets/previews/unbuild.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks cozy clicker"
-  },
-  {
-    "id": "tumbler-and-pin",
-    "title": "Tumbler & Pin",
-    "genre": "Puzzle",
-    "description": "Solve 24 mechanical puzzles in a little town’s locksmith shop.",
-    "play": "https://nearbycoder.github.io/toybox-games/tumbler-and-pin/",
-    "preview": "assets/previews/tumbler-and-pin.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "locks"
-  },
-  {
-    "id": "overhang",
-    "title": "Overhang",
-    "genre": "Puzzle",
-    "description": "Fill a silhouette with bricks. Every ledge needs a stud to hold on to.",
-    "play": "https://nearbycoder.github.io/toybox-games/overhang/",
-    "preview": "assets/previews/overhang.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks"
-  },
-  {
-    "id": "brick-box",
-    "title": "Brick Box",
-    "genre": "Puzzle",
-    "description": "Find the missing parts of a tiny machine to unlock each secret compartment.",
-    "play": "https://nearbycoder.github.io/toybox-games/brick-box/",
-    "preview": "assets/previews/brick-box.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks"
-  },
-  {
-    "id": "slot-and-slide",
-    "title": "Slot & Slide",
-    "genre": "Puzzle",
-    "description": "Slide interlocking pieces into a frame and seal it with a golden key.",
-    "play": "https://nearbycoder.github.io/toybox-games/slot-and-slide/",
-    "preview": "assets/previews/slot-and-slide.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks"
-  },
-  {
-    "id": "snap-harbor",
-    "title": "Snap Harbor",
-    "genre": "Simulation",
-    "description": "Unload bricks from boats and rebuild a seaside town up to the lighthouse.",
-    "play": "https://nearbycoder.github.io/toybox-games/snap-harbor/",
-    "preview": "assets/previews/snap-harbor.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks cozy builder"
-  },
-  {
-    "id": "assembly-arm",
-    "title": "Assembly Arm",
-    "genre": "Puzzle",
-    "description": "Snap commands together to teach a robot arm how to build a model.",
-    "play": "https://nearbycoder.github.io/toybox-games/assembly-arm/",
-    "preview": "assets/previews/assembly-arm.mp4",
-    "repo": "toybox-games",
-    "created": "2026-12-10",
-    "article": "/games/toybox-games",
-    "tags": "bricks coding programming"
-  },
-  {
     "id": "flip-flop-cheer",
     "title": "Flip Flop Cheer",
     "genre": "Sports",
@@ -3536,471 +3516,408 @@ globalThis.arcadeGames = [
     "tags": "education learning math game React 19"
   },
   {
-    "id": "owned-lab",
-    "title": "Courtyard",
-    "genre": "Action",
-    "description": "Chase an S rank in a timed challenge with an ever-critical drill sergeant.",
-    "play": "https://ferravex.com/play/owned/",
-    "preview": "https://ferravex.com/media/owned-lab/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "FPS Rust"
-  },
-  {
-    "id": "owned-orbit",
-    "title": "Orbit Breaker",
+    "id": "ferravex",
+    "title": "Ferravex",
     "genre": "Arcade",
-    "description": "Keep the ball in play and clear two sectors of orbiting space debris.",
-    "play": "https://ferravex.com/play/owned-orbit/",
-    "preview": "https://ferravex.com/media/owned-orbit/loop.mp4",
+    "description": "Race across dunes, crash a picnic or run a kingdom for 30 turns. Pick from 39 games built with the Ferravex engine.",
+    "play": "https://ferravex.com/play/",
+    "preview": "assets/previews/ferravex.mp4",
+    "galleries": true,
     "repo": "ferravex",
     "created": "2026-10-15",
     "article": "/projects/ferravex",
-    "tags": "brick breaker Rust"
-  },
-  {
-    "id": "emberline",
-    "title": "Emberline",
-    "genre": "Platformer",
-    "description": "Light the lanterns, dodge the spikes and look for a well-hidden moth.",
-    "play": "https://ferravex.com/play/emberline/",
-    "preview": "https://ferravex.com/media/emberline/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "precision Rust"
-  },
-  {
-    "id": "neon-swarm",
-    "title": "Neon Swarm",
-    "genre": "Action",
-    "description": "Dash across a neon arena and outlast the Overseer’s drone swarms.",
-    "play": "https://ferravex.com/play/neon-swarm/",
-    "preview": "https://ferravex.com/media/neon-swarm/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "arcade shooter Rust"
-  },
-  {
-    "id": "pocket-rally",
-    "title": "Pocket Rally",
-    "genre": "Racing",
-    "description": "Drift through three laps of farmland without annoying the local ducks.",
-    "play": "https://ferravex.com/play/pocket-rally/",
-    "preview": "https://ferravex.com/media/pocket-rally/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "driving Rust"
-  },
-  {
-    "id": "salvage-pinball",
-    "title": "Salvage Pinball",
-    "genre": "Arcade",
-    "description": "Light the bumpers and put the scrapyard’s magnetic crane to work.",
-    "play": "https://ferravex.com/play/salvage-pinball/",
-    "preview": "https://ferravex.com/media/salvage-pinball/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "pinball Rust"
-  },
-  {
-    "id": "orchard-guard",
-    "title": "Orchard Guard",
-    "genre": "Strategy",
-    "description": "Keep a royal family of beetles away from the orchard before harvest.",
-    "play": "https://ferravex.com/play/orchard-guard/",
-    "preview": "https://ferravex.com/media/orchard-guard/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "tower defense Rust"
-  },
-  {
-    "id": "marble-run",
-    "title": "Marble Run",
-    "genre": "Platformer",
-    "description": "Roll across four floating courses and look for the hidden moonstone.",
-    "play": "https://ferravex.com/play/marble-run/",
-    "preview": "https://ferravex.com/media/marble-run/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "physics Rust"
-  },
-  {
-    "id": "dune-skimmer",
-    "title": "Dune Skimmer",
-    "genre": "Racing",
-    "description": "Skim the sand and fly through boost gates to beat Dusty to the line.",
-    "play": "https://ferravex.com/play/dune-skimmer/",
-    "preview": "https://ferravex.com/media/dune-skimmer/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "hovercraft Rust"
-  },
-  {
-    "id": "crystal-cavern",
-    "title": "Crystal Cavern",
-    "genre": "Adventure",
-    "description": "Track down humming crystals to wake two altars and find daylight again.",
-    "play": "https://ferravex.com/play/crystal-cavern/",
-    "preview": "https://ferravex.com/media/crystal-cavern/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "exploration Rust"
-  },
-  {
-    "id": "siege-foundry",
-    "title": "Siege Foundry",
-    "genre": "Puzzle",
-    "description": "Bring down the foundry towers in a chain reaction to earn three stars.",
-    "play": "https://ferravex.com/play/siege-foundry/",
-    "preview": "https://ferravex.com/media/siege-foundry/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "physics Rust"
-  },
-  {
-    "id": "sky-courier",
-    "title": "Sky Courier",
-    "genre": "Arcade",
-    "description": "Fly through golden rings and deliver parcels to islands in the sky.",
-    "play": "https://ferravex.com/play/sky-courier/",
-    "preview": "https://ferravex.com/media/sky-courier/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "flight Rust"
-  },
-  {
-    "id": "strike",
-    "title": "Strike",
-    "genre": "Action",
-    "description": "Race the clock in a two-minute dockyard match against five chatty bots.",
-    "play": "https://ferravex.com/play/strike/",
-    "preview": "https://ferravex.com/media/strike/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "FPS Rust"
-  },
-  {
-    "id": "physics-2d",
-    "title": "2D Physics Lab",
-    "genre": "Simulation",
-    "description": "Set up a domino run and see how much chaos one small push can cause.",
-    "play": "https://ferravex.com/play/physics-2d/",
-    "preview": "https://ferravex.com/media/physics-2d/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "sandbox physics Rust"
-  },
-  {
-    "id": "physics-3d",
-    "title": "3D Physics Lab",
-    "genre": "Simulation",
-    "description": "Knock over thirty crates with one perfect roll of a heavy ball.",
-    "play": "https://ferravex.com/play/physics-3d/",
-    "preview": "https://ferravex.com/media/physics-3d/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "sandbox physics Rust"
-  },
-  {
-    "id": "mini-golf-2d",
-    "title": "Copper Greens 2D",
-    "genre": "Sports",
-    "description": "Read the course from above and bank a perfect putt across twelve greens.",
-    "play": "https://ferravex.com/play/mini-golf-2d/",
-    "preview": "https://ferravex.com/media/mini-golf-2d/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "mini golf minigolf Rust"
-  },
-  {
-    "id": "mini-golf-3d",
-    "title": "Copper Greens 3D",
-    "genre": "Sports",
-    "description": "Play twelve holes of mini golf on raised greens with moving gates.",
-    "play": "https://ferravex.com/play/mini-golf-3d/",
-    "preview": "https://ferravex.com/media/mini-golf-3d/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "mini golf minigolf Rust"
-  },
-  {
-    "id": "glowtide",
-    "title": "Glowtide",
-    "genre": "Action",
-    "description": "Keep a tiny lantern lit in a sea of glowing creatures until daybreak.",
-    "play": "https://ferravex.com/play/glowtide/",
-    "preview": "https://ferravex.com/media/glowtide/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "roguelite Rust"
-  },
-  {
-    "id": "picnic-panic",
-    "title": "Picnic Panic",
-    "genre": "Adventure",
-    "description": "Crash the village picnic as a raccoon with a long list of pranks.",
-    "play": "https://ferravex.com/play/picnic-panic/",
-    "preview": "https://ferravex.com/media/picnic-panic/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "stealth Rust"
-  },
-  {
-    "id": "mosslight",
-    "title": "Mosslight",
-    "genre": "Adventure",
-    "description": "Find a key on each dungeon floor and face the creature at the bottom.",
-    "play": "https://ferravex.com/play/mosslight/",
-    "preview": "https://ferravex.com/media/mosslight/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "dungeon Rust"
-  },
-  {
-    "id": "signalbox",
-    "title": "Signalbox",
-    "genre": "Strategy",
-    "description": "Switch tracks to get every train to the right platform in one piece.",
-    "play": "https://ferravex.com/play/signalbox/",
-    "preview": "https://ferravex.com/media/signalbox/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "trains puzzle Rust"
-  },
-  {
-    "id": "saltwind",
-    "title": "Saltwind",
-    "genre": "Strategy",
-    "description": "Sail six deliveries across the map and settle your debt before day 42.",
-    "play": "https://ferravex.com/play/saltwind/",
-    "preview": "https://ferravex.com/media/saltwind/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "sailing management trading Rust"
-  },
-  {
-    "id": "hearthharvest",
-    "title": "Hearthharvest",
-    "genre": "Simulation",
-    "description": "Grow crops, fill three orders and turn a profit in two weeks on the farm.",
-    "play": "https://ferravex.com/play/hearthharvest/",
-    "preview": "https://ferravex.com/media/hearthharvest/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "farming management Rust"
-  },
-  {
-    "id": "paper-alibi",
-    "title": "Paper Alibi",
-    "genre": "Mystery",
-    "description": "Compare witness statements with the evidence in six detective cases.",
-    "play": "https://ferravex.com/play/paper-alibi/",
-    "preview": "https://ferravex.com/media/paper-alibi/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "deduction detective Rust"
-  },
-  {
-    "id": "voltage-choir",
-    "title": "Voltage Choir",
-    "genre": "Arcade",
-    "description": "Hit the notes in time to keep your accuracy up across six tracks.",
-    "play": "https://ferravex.com/play/voltage-choir/",
-    "preview": "https://ferravex.com/media/voltage-choir/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "rhythm music Rust"
-  },
-  {
-    "id": "ironclad-tactics",
-    "title": "Ironclad Tactics",
-    "genre": "Strategy",
-    "description": "Lead a squad through six missions where positioning makes the difference.",
-    "play": "https://ferravex.com/play/ironclad-tactics/",
-    "preview": "https://ferravex.com/media/ironclad-tactics/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "tactics Rust"
-  },
-  {
-    "id": "deep-pressure",
-    "title": "Deep Pressure",
-    "genre": "Adventure",
-    "description": "Bring 27 divers back to base before your submarine runs out of oxygen.",
-    "play": "https://ferravex.com/play/deep-pressure/",
-    "preview": "https://ferravex.com/media/deep-pressure/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "underwater rescue Rust"
-  },
-  {
-    "id": "starweaver",
-    "title": "Starweaver",
-    "genre": "Strategy",
-    "description": "Collect three relics and build a jump gate before your last turn.",
-    "play": "https://ferravex.com/play/starweaver/",
-    "preview": "https://ferravex.com/media/starweaver/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "crafting space Rust"
-  },
-  {
-    "id": "pantry-panic",
-    "title": "Pantry Panic",
-    "genre": "Simulation",
-    "description": "Get seven busy meal services out of the kitchen while the orders pile up.",
-    "play": "https://ferravex.com/play/pantry-panic/",
-    "preview": "https://ferravex.com/media/pantry-panic/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "cooking management Rust"
-  },
-  {
-    "id": "prism-foundry",
-    "title": "Prism Foundry",
-    "genre": "Puzzle",
-    "description": "Turn mirrors and filters until a beam of light reaches every target.",
-    "play": "https://ferravex.com/play/prism-foundry/",
-    "preview": "https://ferravex.com/media/prism-foundry/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "optics Rust"
-  },
-  {
-    "id": "mooncourt",
-    "title": "Mooncourt",
-    "genre": "Sports",
-    "description": "Win a best-of-three match against each of six rivals on the court.",
-    "play": "https://ferravex.com/play/mooncourt/",
-    "preview": "https://ferravex.com/media/mooncourt/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "racket tennis Rust"
-  },
-  {
-    "id": "wildfire-watch",
-    "title": "Wildfire Watch",
-    "genre": "Strategy",
-    "description": "Get everyone to safety as the flames spread across six maps.",
-    "play": "https://ferravex.com/play/wildfire-watch/",
-    "preview": "https://ferravex.com/media/wildfire-watch/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "firefighting Rust"
-  },
-  {
-    "id": "gilded-deck",
-    "title": "Gilded Deck",
-    "genre": "Strategy",
-    "description": "Build a winning deck of cards to take on nine opponents.",
-    "play": "https://ferravex.com/play/gilded-deck/",
-    "preview": "https://ferravex.com/media/gilded-deck/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "deck building Rust"
-  },
-  {
-    "id": "gravity-post",
-    "title": "Gravity Post",
-    "genre": "Arcade",
-    "description": "Pick up a cargo shipment and ease your lander onto a tiny delivery pad.",
-    "play": "https://ferravex.com/play/gravity-post/",
-    "preview": "https://ferravex.com/media/gravity-post/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "flight Rust"
-  },
-  {
-    "id": "velvet-heist",
-    "title": "Velvet Heist",
-    "genre": "Action",
-    "description": "Sneak past the guards, grab every record and slip back out unseen.",
-    "play": "https://ferravex.com/play/velvet-heist/",
-    "preview": "https://ferravex.com/media/velvet-heist/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "stealth Rust"
-  },
-  {
-    "id": "tin-automata",
-    "title": "Tin Automata",
-    "genre": "Puzzle",
-    "description": "Program a parcel robot to complete twelve increasingly tricky routes.",
-    "play": "https://ferravex.com/play/tin-automata/",
-    "preview": "https://ferravex.com/media/tin-automata/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "coding programming Rust"
-  },
-  {
-    "id": "fossil-frontier",
-    "title": "Fossil Frontier",
-    "genre": "Simulation",
-    "description": "Excavate six sites and piece the fossils together into a complete skeleton.",
-    "play": "https://ferravex.com/play/fossil-frontier/",
-    "preview": "https://ferravex.com/media/fossil-frontier/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "dinosaurs digging Rust"
-  },
-  {
-    "id": "stormbound",
-    "title": "Stormbound",
-    "genre": "Arcade",
-    "description": "Outmaneuver a rival ship in eight encounters on windy seas.",
-    "play": "https://ferravex.com/play/stormbound/",
-    "preview": "https://ferravex.com/media/stormbound/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "naval Rust"
-  },
-  {
-    "id": "crown-council",
-    "title": "Crown & Council",
-    "genre": "Strategy",
-    "description": "Rule a kingdom for thirty decisions without running out of resources.",
-    "play": "https://ferravex.com/play/crown-council/",
-    "preview": "https://ferravex.com/media/crown-council/loop.mp4",
-    "repo": "ferravex",
-    "created": "2026-10-15",
-    "article": "/projects/ferravex",
-    "tags": "story management Rust"
+    "tags": "Ferravex collection Rust engine WebAssembly",
+    "slides": [
+      {
+        "id": "owned-lab",
+        "title": "Courtyard",
+        "genre": "Action",
+        "description": "Chase an S rank in a timed challenge with an ever-critical drill sergeant.",
+        "play": "https://ferravex.com/play/owned/",
+        "preview": "https://ferravex.com/media/owned-lab/loop.mp4",
+        "tags": "FPS Rust",
+        "source": "examples/owned-lab"
+      },
+      {
+        "id": "owned-orbit",
+        "title": "Orbit Breaker",
+        "genre": "Arcade",
+        "description": "Keep the ball in play and clear two sectors of orbiting space debris.",
+        "play": "https://ferravex.com/play/owned-orbit/",
+        "preview": "https://ferravex.com/media/owned-orbit/loop.mp4",
+        "tags": "brick breaker Rust",
+        "source": "examples/owned-orbit"
+      },
+      {
+        "id": "emberline",
+        "title": "Emberline",
+        "genre": "Platformer",
+        "description": "Light the lanterns, dodge the spikes and look for a well-hidden moth.",
+        "play": "https://ferravex.com/play/emberline/",
+        "preview": "https://ferravex.com/media/emberline/loop.mp4",
+        "tags": "precision Rust",
+        "source": "examples/emberline"
+      },
+      {
+        "id": "neon-swarm",
+        "title": "Neon Swarm",
+        "genre": "Action",
+        "description": "Dash across a neon arena and outlast the Overseer’s drone swarms.",
+        "play": "https://ferravex.com/play/neon-swarm/",
+        "preview": "https://ferravex.com/media/neon-swarm/loop.mp4",
+        "tags": "arcade shooter Rust",
+        "source": "examples/neon-swarm"
+      },
+      {
+        "id": "pocket-rally",
+        "title": "Pocket Rally",
+        "genre": "Racing",
+        "description": "Drift through three laps of farmland without annoying the local ducks.",
+        "play": "https://ferravex.com/play/pocket-rally/",
+        "preview": "https://ferravex.com/media/pocket-rally/loop.mp4",
+        "tags": "driving Rust",
+        "source": "examples/pocket-rally"
+      },
+      {
+        "id": "salvage-pinball",
+        "title": "Salvage Pinball",
+        "genre": "Arcade",
+        "description": "Light the bumpers and put the scrapyard’s magnetic crane to work.",
+        "play": "https://ferravex.com/play/salvage-pinball/",
+        "preview": "https://ferravex.com/media/salvage-pinball/loop.mp4",
+        "tags": "pinball Rust",
+        "source": "examples/salvage-pinball"
+      },
+      {
+        "id": "orchard-guard",
+        "title": "Orchard Guard",
+        "genre": "Strategy",
+        "description": "Keep a royal family of beetles away from the orchard before harvest.",
+        "play": "https://ferravex.com/play/orchard-guard/",
+        "preview": "https://ferravex.com/media/orchard-guard/loop.mp4",
+        "tags": "tower defense Rust",
+        "source": "examples/orchard-guard"
+      },
+      {
+        "id": "marble-run",
+        "title": "Marble Run",
+        "genre": "Platformer",
+        "description": "Roll across four floating courses and look for the hidden moonstone.",
+        "play": "https://ferravex.com/play/marble-run/",
+        "preview": "https://ferravex.com/media/marble-run/loop.mp4",
+        "tags": "physics Rust",
+        "source": "examples/marble-run"
+      },
+      {
+        "id": "dune-skimmer",
+        "title": "Dune Skimmer",
+        "genre": "Racing",
+        "description": "Skim the sand and fly through boost gates to beat Dusty to the line.",
+        "play": "https://ferravex.com/play/dune-skimmer/",
+        "preview": "https://ferravex.com/media/dune-skimmer/loop.mp4",
+        "tags": "hovercraft Rust",
+        "source": "examples/dune-skimmer"
+      },
+      {
+        "id": "crystal-cavern",
+        "title": "Crystal Cavern",
+        "genre": "Adventure",
+        "description": "Track down humming crystals to wake two altars and find daylight again.",
+        "play": "https://ferravex.com/play/crystal-cavern/",
+        "preview": "https://ferravex.com/media/crystal-cavern/loop.mp4",
+        "tags": "exploration Rust",
+        "source": "examples/crystal-cavern"
+      },
+      {
+        "id": "siege-foundry",
+        "title": "Siege Foundry",
+        "genre": "Puzzle",
+        "description": "Bring down the foundry towers in a chain reaction to earn three stars.",
+        "play": "https://ferravex.com/play/siege-foundry/",
+        "preview": "https://ferravex.com/media/siege-foundry/loop.mp4",
+        "tags": "physics Rust",
+        "source": "examples/siege-foundry"
+      },
+      {
+        "id": "sky-courier",
+        "title": "Sky Courier",
+        "genre": "Arcade",
+        "description": "Fly through golden rings and deliver parcels to islands in the sky.",
+        "play": "https://ferravex.com/play/sky-courier/",
+        "preview": "https://ferravex.com/media/sky-courier/loop.mp4",
+        "tags": "flight Rust",
+        "source": "examples/sky-courier"
+      },
+      {
+        "id": "strike",
+        "title": "Strike",
+        "genre": "Action",
+        "description": "Race the clock in a two-minute dockyard match against five chatty bots.",
+        "play": "https://ferravex.com/play/strike/",
+        "preview": "https://ferravex.com/media/strike/loop.mp4",
+        "tags": "FPS Rust",
+        "source": "examples/strike"
+      },
+      {
+        "id": "physics-2d",
+        "title": "2D Physics Lab",
+        "genre": "Simulation",
+        "description": "Set up a domino run and see how much chaos one small push can cause.",
+        "play": "https://ferravex.com/play/physics-2d/",
+        "preview": "https://ferravex.com/media/physics-2d/loop.mp4",
+        "tags": "sandbox physics Rust",
+        "source": "examples/physics-2d"
+      },
+      {
+        "id": "physics-3d",
+        "title": "3D Physics Lab",
+        "genre": "Simulation",
+        "description": "Knock over thirty crates with one perfect roll of a heavy ball.",
+        "play": "https://ferravex.com/play/physics-3d/",
+        "preview": "https://ferravex.com/media/physics-3d/loop.mp4",
+        "tags": "sandbox physics Rust",
+        "source": "examples/physics-3d"
+      },
+      {
+        "id": "mini-golf-2d",
+        "title": "Copper Greens 2D",
+        "genre": "Sports",
+        "description": "Read the course from above and bank a perfect putt across twelve greens.",
+        "play": "https://ferravex.com/play/mini-golf-2d/",
+        "preview": "https://ferravex.com/media/mini-golf-2d/loop.mp4",
+        "tags": "mini golf minigolf Rust",
+        "source": "examples/mini-golf-2d"
+      },
+      {
+        "id": "mini-golf-3d",
+        "title": "Copper Greens 3D",
+        "genre": "Sports",
+        "description": "Play twelve holes of mini golf on raised greens with moving gates.",
+        "play": "https://ferravex.com/play/mini-golf-3d/",
+        "preview": "https://ferravex.com/media/mini-golf-3d/loop.mp4",
+        "tags": "mini golf minigolf Rust",
+        "source": "examples/mini-golf-3d"
+      },
+      {
+        "id": "glowtide",
+        "title": "Glowtide",
+        "genre": "Action",
+        "description": "Keep a tiny lantern lit in a sea of glowing creatures until daybreak.",
+        "play": "https://ferravex.com/play/glowtide/",
+        "preview": "https://ferravex.com/media/glowtide/loop.mp4",
+        "tags": "roguelite Rust",
+        "source": "examples/glowtide"
+      },
+      {
+        "id": "picnic-panic",
+        "title": "Picnic Panic",
+        "genre": "Adventure",
+        "description": "Crash the village picnic as a raccoon with a long list of pranks.",
+        "play": "https://ferravex.com/play/picnic-panic/",
+        "preview": "https://ferravex.com/media/picnic-panic/loop.mp4",
+        "tags": "stealth Rust",
+        "source": "examples/picnic-panic"
+      },
+      {
+        "id": "mosslight",
+        "title": "Mosslight",
+        "genre": "Adventure",
+        "description": "Find a key on each dungeon floor and face the creature at the bottom.",
+        "play": "https://ferravex.com/play/mosslight/",
+        "preview": "https://ferravex.com/media/mosslight/loop.mp4",
+        "tags": "dungeon Rust",
+        "source": "examples/mosslight"
+      },
+      {
+        "id": "signalbox",
+        "title": "Signalbox",
+        "genre": "Strategy",
+        "description": "Switch tracks to get every train to the right platform in one piece.",
+        "play": "https://ferravex.com/play/signalbox/",
+        "preview": "https://ferravex.com/media/signalbox/loop.mp4",
+        "tags": "trains puzzle Rust",
+        "source": "examples/signalbox"
+      },
+      {
+        "id": "saltwind",
+        "title": "Saltwind",
+        "genre": "Strategy",
+        "description": "Sail six deliveries across the map and settle your debt before day 42.",
+        "play": "https://ferravex.com/play/saltwind/",
+        "preview": "https://ferravex.com/media/saltwind/loop.mp4",
+        "tags": "sailing management trading Rust",
+        "source": "examples/saltwind"
+      },
+      {
+        "id": "hearthharvest",
+        "title": "Hearthharvest",
+        "genre": "Simulation",
+        "description": "Grow crops, fill three orders and turn a profit in two weeks on the farm.",
+        "play": "https://ferravex.com/play/hearthharvest/",
+        "preview": "https://ferravex.com/media/hearthharvest/loop.mp4",
+        "tags": "farming management Rust",
+        "source": "examples/hearthharvest"
+      },
+      {
+        "id": "paper-alibi",
+        "title": "Paper Alibi",
+        "genre": "Mystery",
+        "description": "Compare witness statements with the evidence in six detective cases.",
+        "play": "https://ferravex.com/play/paper-alibi/",
+        "preview": "https://ferravex.com/media/paper-alibi/loop.mp4",
+        "tags": "deduction detective Rust",
+        "source": "examples/paper-alibi"
+      },
+      {
+        "id": "voltage-choir",
+        "title": "Voltage Choir",
+        "genre": "Arcade",
+        "description": "Hit the notes in time to keep your accuracy up across six tracks.",
+        "play": "https://ferravex.com/play/voltage-choir/",
+        "preview": "https://ferravex.com/media/voltage-choir/loop.mp4",
+        "tags": "rhythm music Rust",
+        "source": "examples/voltage-choir"
+      },
+      {
+        "id": "ironclad-tactics",
+        "title": "Ironclad Tactics",
+        "genre": "Strategy",
+        "description": "Lead a squad through six missions where positioning makes the difference.",
+        "play": "https://ferravex.com/play/ironclad-tactics/",
+        "preview": "https://ferravex.com/media/ironclad-tactics/loop.mp4",
+        "tags": "tactics Rust",
+        "source": "examples/ironclad-tactics"
+      },
+      {
+        "id": "deep-pressure",
+        "title": "Deep Pressure",
+        "genre": "Adventure",
+        "description": "Bring 27 divers back to base before your submarine runs out of oxygen.",
+        "play": "https://ferravex.com/play/deep-pressure/",
+        "preview": "https://ferravex.com/media/deep-pressure/loop.mp4",
+        "tags": "underwater rescue Rust",
+        "source": "examples/deep-pressure"
+      },
+      {
+        "id": "starweaver",
+        "title": "Starweaver",
+        "genre": "Strategy",
+        "description": "Collect three relics and build a jump gate before your last turn.",
+        "play": "https://ferravex.com/play/starweaver/",
+        "preview": "https://ferravex.com/media/starweaver/loop.mp4",
+        "tags": "crafting space Rust",
+        "source": "examples/starweaver"
+      },
+      {
+        "id": "pantry-panic",
+        "title": "Pantry Panic",
+        "genre": "Simulation",
+        "description": "Get seven busy meal services out of the kitchen while the orders pile up.",
+        "play": "https://ferravex.com/play/pantry-panic/",
+        "preview": "https://ferravex.com/media/pantry-panic/loop.mp4",
+        "tags": "cooking management Rust",
+        "source": "examples/pantry-panic"
+      },
+      {
+        "id": "prism-foundry",
+        "title": "Prism Foundry",
+        "genre": "Puzzle",
+        "description": "Turn mirrors and filters until a beam of light reaches every target.",
+        "play": "https://ferravex.com/play/prism-foundry/",
+        "preview": "https://ferravex.com/media/prism-foundry/loop.mp4",
+        "tags": "optics Rust",
+        "source": "examples/prism-foundry"
+      },
+      {
+        "id": "mooncourt",
+        "title": "Mooncourt",
+        "genre": "Sports",
+        "description": "Win a best-of-three match against each of six rivals on the court.",
+        "play": "https://ferravex.com/play/mooncourt/",
+        "preview": "https://ferravex.com/media/mooncourt/loop.mp4",
+        "tags": "racket tennis Rust",
+        "source": "examples/mooncourt"
+      },
+      {
+        "id": "wildfire-watch",
+        "title": "Wildfire Watch",
+        "genre": "Strategy",
+        "description": "Get everyone to safety as the flames spread across six maps.",
+        "play": "https://ferravex.com/play/wildfire-watch/",
+        "preview": "https://ferravex.com/media/wildfire-watch/loop.mp4",
+        "tags": "firefighting Rust",
+        "source": "examples/wildfire-watch"
+      },
+      {
+        "id": "gilded-deck",
+        "title": "Gilded Deck",
+        "genre": "Strategy",
+        "description": "Build a winning deck of cards to take on nine opponents.",
+        "play": "https://ferravex.com/play/gilded-deck/",
+        "preview": "https://ferravex.com/media/gilded-deck/loop.mp4",
+        "tags": "deck building Rust",
+        "source": "examples/gilded-deck"
+      },
+      {
+        "id": "gravity-post",
+        "title": "Gravity Post",
+        "genre": "Arcade",
+        "description": "Pick up a cargo shipment and ease your lander onto a tiny delivery pad.",
+        "play": "https://ferravex.com/play/gravity-post/",
+        "preview": "https://ferravex.com/media/gravity-post/loop.mp4",
+        "tags": "flight Rust",
+        "source": "examples/gravity-post"
+      },
+      {
+        "id": "velvet-heist",
+        "title": "Velvet Heist",
+        "genre": "Action",
+        "description": "Sneak past the guards, grab every record and slip back out unseen.",
+        "play": "https://ferravex.com/play/velvet-heist/",
+        "preview": "https://ferravex.com/media/velvet-heist/loop.mp4",
+        "tags": "stealth Rust",
+        "source": "examples/velvet-heist"
+      },
+      {
+        "id": "tin-automata",
+        "title": "Tin Automata",
+        "genre": "Puzzle",
+        "description": "Program a parcel robot to complete twelve increasingly tricky routes.",
+        "play": "https://ferravex.com/play/tin-automata/",
+        "preview": "https://ferravex.com/media/tin-automata/loop.mp4",
+        "tags": "coding programming Rust",
+        "source": "examples/tin-automata"
+      },
+      {
+        "id": "fossil-frontier",
+        "title": "Fossil Frontier",
+        "genre": "Simulation",
+        "description": "Excavate six sites and piece the fossils together into a complete skeleton.",
+        "play": "https://ferravex.com/play/fossil-frontier/",
+        "preview": "https://ferravex.com/media/fossil-frontier/loop.mp4",
+        "tags": "dinosaurs digging Rust",
+        "source": "examples/fossil-frontier"
+      },
+      {
+        "id": "stormbound",
+        "title": "Stormbound",
+        "genre": "Arcade",
+        "description": "Outmaneuver a rival ship in eight encounters on windy seas.",
+        "play": "https://ferravex.com/play/stormbound/",
+        "preview": "https://ferravex.com/media/stormbound/loop.mp4",
+        "tags": "naval Rust",
+        "source": "examples/stormbound"
+      },
+      {
+        "id": "crown-council",
+        "title": "Crown & Council",
+        "genre": "Strategy",
+        "description": "Rule a kingdom for thirty decisions without running out of resources.",
+        "play": "https://ferravex.com/play/crown-council/",
+        "preview": "https://ferravex.com/media/crown-council/loop.mp4",
+        "tags": "story management Rust",
+        "source": "examples/crown-council"
+      }
+    ]
   }
 ];

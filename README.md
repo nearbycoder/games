@@ -4,7 +4,18 @@
 
 [![Nearby Arcade with Bloodcraft, Forklift Uncertified and Hold My Beer](assets/share.png)](https://games.nearbycoder.com/)
 
-The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). [Blood Web Games](https://games.nearbycoder.com/?collection=blood-web-games) shares one card and one door. [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick) have individual entries.
+The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). Each repository has one card on the shelf and one door in the 3D arcade. The game count includes every playable title inside the collections.
+
+| Collection | Games | Jump to the door |
+| --- | ---: | --- |
+| [Blanket Fort Arcade](https://games.nearbycoder.com/?collection=blanket-fort) | 150 | [Arcade hall](https://games.nearbycoder.com/world/?game=blanket-fort) |
+| [Blood Web Games](https://games.nearbycoder.com/?collection=blood-web-games) | 40 | [Arcade hall](https://games.nearbycoder.com/world/?game=blood-web-games) |
+| [Ferravex](https://games.nearbycoder.com/?collection=ferravex) | 39 | [Arcade hall](https://games.nearbycoder.com/world/?game=ferravex) |
+| [Blood XR](https://games.nearbycoder.com/?collection=blood-xr) | 13 | [Action hall](https://games.nearbycoder.com/world/?game=blood-xr) |
+| [Toybox Games](https://games.nearbycoder.com/?collection=toybox) | 11 | [Puzzle hall](https://games.nearbycoder.com/world/?game=toybox-games) |
+| [Slick](https://games.nearbycoder.com/?collection=slick) | 3 | [Platformer hall](https://games.nearbycoder.com/world/?game=slick) |
+
+Choose **Games** on a collection card to search its titles. Select a thumbnail for details or press the green triangle to play. A specific title in the main search, such as [Windmill Heights](https://games.nearbycoder.com/?q=Windmill+Heights), opens its own game directly from **Play**. Old bookmarks still open the corresponding game. Favorites from the same repository share one heart.
 
 Tap the green Android icon on a cover to download the APK from the game’s GitHub release or its official site. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
 
@@ -12,7 +23,7 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 **Filters → Collection → Blood lang** lists the games written in the [Blood](https://blood-lang.org/) programming language. Search that collection for [I Had It rage](https://games.nearbycoder.com/?collection=blood&q=I+Had+It+rage) to play the series.
 
-**Filters → Collection → Blood Web Games** finds [one card for 40 small physics games](https://games.nearbycoder.com/?collection=blood-web-games). **Play** opens the [collection](https://nearbycoder.github.io/blood-web-games/). Choose **Preview** for the 35-second film or **ⓘ** to browse by name. Search for a title like [Flutter](https://games.nearbycoder.com/?q=Flutter) to play it directly. Old favorites count as one heart for the collection.
+**Filters → Collection → Blood Web Games** finds [one card for 40 small physics games](https://games.nearbycoder.com/?collection=blood-web-games). **Play** opens the [collection](https://nearbycoder.github.io/blood-web-games/). Choose **Preview** for the 35-second film or **Games** to browse by name. Search for a title like [Flutter](https://games.nearbycoder.com/?q=Flutter) to play it directly.
 
 [I Had It.](https://games.nearbycoder.com/i-had-it/) brings the eight games together for a game night. Watch the captioned trailers in sequence, choose a challenge or [download the stream kit](https://games.nearbycoder.com/i-had-it/stream-kit.zip). The [kit guide and credits](i-had-it/) include the OBS controls and links to every source repository.
 
@@ -30,7 +41,7 @@ Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview*
 
 [games.nearbycoder.com/world](https://games.nearbycoder.com/world/) is the same catalog as a place. A round atrium opens onto one hall for every genre. Each card gets a bay with a sliding door, a screen and three changing pictures. Behind the door is a showroom with a big screen, six more pictures and a portal. Walk into the portal to play.
 
-At the [Blood Web Games door](https://games.nearbycoder.com/world/?game=blood-web-games) in the Arcade hall, the screens cycle through all 40 games. Tap a picture or choose **Slides** to pick a game, watch its preview or play it. Swipe, use the arrows or jump to a title in the menu. On a gamepad, use the D-pad to browse and A to launch. The portal opens the collection unless you searched for a specific game on the map or followed a direct link like [Ventricle](https://games.nearbycoder.com/world/?game=ventricle).
+The screens at the Blood Web Games, Ferravex, Blood XR, Toybox Games and Slick doors cycle through the games inside. Tap a picture to select that game or choose **Games** to search the collection. Swipe through the pictures, use the arrows or jump to a title in the menu. On a gamepad, use the D-pad to browse and A to launch. The portal remembers the game you pick. Choose the first option to return to the collection. You can also search the map or follow a direct link like [Ventricle](https://games.nearbycoder.com/world/?game=ventricle).
 
 At the [Blanket Fort door](https://games.nearbycoder.com/world/?game=blanket-fort), press **G** or tap **Games** to search by title or room. Pick a game to launch it. The map also recognizes titles. Search for **Pearl Diver** and choose Deep Sea or Submarine Bay to tell the two games apart.
 
@@ -63,6 +74,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step, apart from t
    To start a video with captions on, set `defaultCaptions` to a language in `captions`, such as `en`. The player leaves later changes to the viewer.
    For a short sound preview, set `sound` to an object with `src`, a direct HTTPS link to the audio, and `text`, the words spoken in it. It loads only when someone presses play in the game’s dialog.
 4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.
+   If the repository already has a card, add the title to its `slides` with its own ID, play link, genre, description, source path, tags, cover and preview. The card supplies the shared repo, article and collection page. Set `galleries` on the collection to build a six-picture gallery and a short thumbnail clip for each game. Update the collection size check in `scripts/check.mjs`.
 5. If there’s a public Android build, add `apk` with the direct HTTPS link to its `.apk` file. For a stable filename, use `https://github.com/nearbycoder/REPO/releases/latest/download/FILE.apk`. For versioned filenames, copy the specific release asset URL and update it with each release.
 6. If the game has a WebXR mode with an **Enter VR** button, set `vr` to `true`. If it’s written in Blood, set `blood` to `true` to list it in the **Blood lang** collection. If its code is in a subfolder of the repository, set `source` to that path.
 7. Run `node world/tools/media.mjs` to make the game’s pictures for the [3D arcade](#walk-the-arcade-in-3d), and commit the changes in `world/media/`. It only makes what is missing. If the article has few pictures, `world/tools/shoot.mjs` can take some. Check the six pictures and the silent loop before publishing.
