@@ -166,7 +166,8 @@
     $("h2 a", card).textContent = entry.title;
     $("h2 a", card).href = game.play;
     $(".box-art", card).href = game.play;
-    $(".genre", card).textContent = entry.slides ? entry.slides.length + " games" : game.genre;
+    const collection = entry.slides || entry.directory;
+    $(".genre", card).textContent = collection ? collection.length + " games" : game.genre;
     $(".synopsis", card).textContent = game.description;
     if (game !== entry) {
       const name = document.createElement("strong");
@@ -178,13 +179,17 @@
     const watch = $(".watch", card);
     if (game.trailer || game.preview) {
       $("span", watch).textContent = videoLabel(game);
-      watch.setAttribute("aria-label", "Watch " + game.title + " " + videoLabel(game).toLowerCase());
+      watch.setAttribute("aria-label", "Watch " + (entry.directory ? entry.title : game.title) + " " + videoLabel(game).toLowerCase());
       watch.addEventListener("click", () => openViewer(game, true));
     } else {
       watch.remove();
     }
     const info = $(".info", card);
-    label(info, "About " + game.title);
+    if (entry.directory) {
+      info.textContent = "Games";
+      info.classList.add("browse-games");
+      label(info, "Browse all " + entry.directory.length + " games in " + entry.title);
+    } else label(info, "About " + game.title);
     info.addEventListener("click", () => openViewer(game, false));
     const heart = $(".heart", card);
     if (game.apk) heart.before(apkLink(game));
@@ -219,6 +224,7 @@
 
   // Each game in a series starts its tags with the series name.
   const seriesPages = [
+    { tag: "Numbers Go Up incremental ", href: "https://nearbycoder.github.io/numbers-go-up/", text: "Numbers Go Up. Explore all eight games and their downloads →" },
     { tag: "Blood Web Games ", href: "https://www.nearbycoder.com/games/blood-web-games/#project-demos-heading", text: "Blood Web Games. Watch 18 games in 35 seconds (cartoon blood) →" },
     { tag: "I Had It rage ", href: "i-had-it/", text: "I Had It. Challenges, trailers and stream kit →" },
     { tag: "One More Upgrade incremental ", href: "one-more-upgrade/", text: "One More Upgrade. Trailer playlist, 726 upgrades and printable cards →" },
@@ -299,7 +305,7 @@
       case "reverse": matching.sort((a, b) => sortTitle.compare(b.title, a.title)); break;
     }
     grid.replaceChildren(...matching.map(game => cards.get(game)));
-    const countText = matching.length === 1 && matching[0].slides ? "1 collection" :
+    const countText = matching.length === 1 && (matching[0].slides || matching[0].directory) ? "1 collection" :
       matching.length + (matching.length === 1 ? " game" : " games");
     $("#status").textContent = countText;
     $("#random").disabled = !matching.length;
@@ -403,6 +409,7 @@
   const listen = $(".listen", viewer);
   const audio = $("audio", listen);
   const pick = slides.picker(viewer, $(".viewer-body", viewer), $(".viewer-screen", viewer), game => openViewer(game, false));
+  const directory = slides.directory($(".viewer-screen", viewer));
   let current;
 
   // Only one of the video and the sound preview plays at a time.
@@ -415,7 +422,12 @@
     const heading = game.title + " · " + videoLabel(game);
     $("#viewer-title").textContent = heading;
     video.setAttribute("aria-label", heading);
-    watchButton.hidden = true;
+    directory.hide();
+    watchButton.hidden = !game.directory;
+    if (game.directory) {
+      $("span", watchButton).textContent = "Games";
+      $("use", watchButton).setAttribute("href", "#i-search");
+    }
     poster.hidden = true;
     video.hidden = false;
     video.poster = art(game);
@@ -450,10 +462,19 @@
   }
 
   function openViewer(game, startVideo) {
+    if (game.directory) game = slides.parent(game);
     // The previous dialog's close event may still be queued on a quick switch.
+    const returning = current === game && viewer.open;
     if (current) stopVideo();
     current = game;
     pick.show(game);
+    if (game.directory) {
+      const query = returning ? directory.input.value : slides.directoryQuery(game, normalize(search.value).split(" "), searchText.get(game));
+      directory.show(game, query, target => setPlayLink($(".play", viewer), target));
+    } else {
+      directory.hide();
+      setPlayLink($(".play", viewer), game);
+    }
     $("#viewer-title").textContent = fullTitle(slides.parent(game));
     $(".summary", viewer).textContent = game.description;
     $(".vr-note", viewer).hidden = !game.vr;
@@ -462,7 +483,6 @@
       audio.src = game.sound.src;
       $("#listen-words").textContent = "“" + game.sound.text + "”";
     }
-    setPlayLink($(".play", viewer), game);
     $(".apk", viewer)?.remove();
     if (game.apk) watchButton.after(apkLink(game));
     const repo = $(".repo", viewer);
@@ -474,14 +494,16 @@
     article.hidden = !game.article;
     if (game.article) article.href = "https://www.nearbycoder.com" + game.article + "/";
     watchButton.hidden = !(game.trailer || game.preview);
+    $("use", watchButton).setAttribute("href", "#i-film");
     $("span", watchButton).textContent = videoLabel(game);
-    poster.hidden = startVideo;
-    if (!startVideo) poster.src = art(game);
+    poster.hidden = startVideo || Boolean(game.directory);
+    if (!poster.hidden) poster.src = art(game);
     if (!viewer.open) {
       viewer.showModal();
       viewer.scrollTop = 0;
     }
     if (startVideo) playVideo();
+    else if (game.directory && matchMedia("(pointer: fine)").matches) directory.input.focus({ preventScroll: true });
   }
 
   video.addEventListener("error", () => {
@@ -490,6 +512,10 @@
     error.hidden = false;
   });
   watchButton.addEventListener("click", () => {
+    if (current.directory && video.hasAttribute("src")) {
+      openViewer(current, false);
+      return;
+    }
     playVideo();
     video.focus({ preventScroll: true });
   });

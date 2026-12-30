@@ -138,7 +138,9 @@ async function loop(g) {
   const video = film(g), file = path.join(out, "loops", g.id + ".mp4");
   if (!video || !wants(g.id, file)) return;
   const d = await length(video);
-  const cuts = d > 14 ? [0.2, 0.41, 0.6].map(f => [d * f, 2]) : [[0, Math.min(d, 6)]];
+  // The standard cuts land on two intertitles in Last Warning.
+  const starts = g.id === "last-warning" ? [3.9, 9.75, 16.6] : [0.2, 0.41, 0.6].map(f => d * f);
+  const cuts = d > 14 ? starts.map(t => [t, 2]) : [[0, Math.min(d, 6)]];
   const chain = cuts.map((_, i) => `[${i}:v]${fit},fps=24,setpts=PTS-STARTPTS[v${i}]`).join(";");
   await ffmpeg(...cuts.flatMap(([s, t]) => ["-ss", s.toFixed(2), "-t", t.toFixed(2), "-i", video]), "-filter_complex",
     `${chain};${cuts.map((_, i) => `[v${i}]`).join("")}concat=n=${cuts.length}:v=1[v]`, "-map", "[v]", "-an",

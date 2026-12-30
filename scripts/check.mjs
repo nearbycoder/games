@@ -37,6 +37,28 @@ function checkURL(url, kind, id) {
   targets.set(url, { kind, id });
 }
 
+const forts = entries.filter(g => g.repo === "blanket-fort");
+assert.equal(forts.length, 1, "Blanket Fort should have one card and door");
+const [fort] = forts;
+const cabinets = fort.directory.filter(g => g.play.startsWith(fort.play + "#"));
+assert.equal(cabinets.length, 90);
+assert.equal(new Set(cabinets.map(g => g.room)).size, 15);
+assert.equal(fort.directory.length, 150);
+assert.equal(new Set(fort.directory.map(g => g.play)).size, fort.directory.length);
+assert.equal(new Set(fort.directory.map(g => g.room + "/" + g.title)).size, fort.directory.length);
+const fortText = normalize([fort.title, fort.description, fort.tags].join(" "));
+for (const g of fort.directory) {
+  assert.ok(g.title && g.room);
+  assert.match(g.play, /^https:\/\/blanketfort\.online\/sites\/(?:arcade\/#)?[a-z0-9-]+\/?$/);
+  const byTitle = match(fort, normalize(g.title).split(" "), fortText);
+  assert.equal(globalThis.arcadeSlides.parent(byTitle), fort, g.title);
+  assert.equal(byTitle.play, g.title === "Pearl Diver" ? fort.play : g.play);
+  assert.equal(match(fort, normalize("Blanket Fort " + g.room + " " + g.title).split(" "), fortText).play, g.play);
+  checkURL(g.play.split("#")[0], "game", g.title);
+}
+assert.equal(match(fort, ["pinball", "crumbs"], fortText), null, "Match one game at a time");
+await readFile(new URL("../assets/blanket-fort.webp", import.meta.url));
+
 for (const game of games) {
   assert.match(game.id, /^[a-z0-9-]+$/);
   for (const field of ["title", "description", "genre", "repo", "created"]) {
@@ -56,8 +78,7 @@ for (const game of games) {
   if (game.doorFocus !== undefined) {
     assert.ok(Number.isFinite(game.doorFocus) && game.doorFocus >= 0 && game.doorFocus <= 1, game.id + " has an invalid door focus");
   }
-  assert.ok(!(game.trailer && game.preview), game.id + " needs one video at most");
-  assert.ok(!game.captions || game.trailer || game.preview, game.id + " has captions without video");
+  assert.notEqual(Boolean(game.trailer), Boolean(game.preview), game.id + " needs exactly one trailer or gameplay preview");
   if (game.defaultCaptions !== undefined) {
     assert.ok(game.captions?.[game.defaultCaptions], game.id + " needs a track for its default captions");
   }
@@ -99,12 +120,13 @@ for (const [, file] of html.matchAll(/(?:src|href)="((?:assets\/|[a-z-]+\.(?:js|
   await readFile(new URL("../" + file, import.meta.url));
 }
 
-// The 3D arcade makes a door for each entry. Pictures are extra, so
-// a game without them is worth a word but is not an error.
+// Every door should display a sheet and either a slideshow or a film.
 const world = new URL("../world/", import.meta.url);
 const page = await readFile(new URL("index.html", world), "utf8");
 for (const [, file] of page.matchAll(/(?:src|href)="((?!https?:|#)[^"]+\.[a-z0-9]+)"/g)) await readFile(new URL(file, world));
 const media = JSON.parse(await readFile(new URL("media/media.json", world), "utf8"));
+await readFile(new URL("media/atlas.webp", world));
+assert.deepEqual(media.atlas, entries.map(g => g.id), "Rebuild the 3D cover atlas in catalog order");
 if (!(await readFile(new URL("world.wasm", world))).subarray(0, 4).equals(Buffer.from("\0asm"))) throw new Error("world/world.wasm is not WebAssembly");
 for (const id of media.sheets) await readFile(new URL(`media/sheets/${id}.webp`, world));
 for (const id of media.loops) await readFile(new URL(`media/loops/${id}.mp4`, world));
@@ -114,10 +136,11 @@ for (const entry of groups) {
   assert.ok(!media.loops.includes(entry.id), "A video loop would obscure the slides");
   assert.ok(entry.slides.every(g => !media.atlas.includes(g.id) && !media.sheets.includes(g.id) && !media.loops.includes(g.id)));
 }
-const bare = entries.filter(g => !media.atlas.includes(g.id) || !media.sheets.includes(g.id) || (!g.slides && (g.trailer || g.preview) && !media.loops.includes(g.id))).map(g => g.id);
-if (bare.length) console.warn("The 3D arcade has no pictures yet for " + bare.join(", ") + ". Run node world/tools/media.mjs.");
+const bare = entries.filter(g => !media.sheets.includes(g.id) || (!g.slides && !media.loops.includes(g.id))).map(g => g.id);
+assert.equal(bare.length, 0, "Missing 3D arcade media for " + bare.join(", ") + ". Run node world/tools/media.mjs.");
 
-console.log(entries.length, "cards and doors,", games.length - entries.length, "games inside collections,", apks.length, "Android APKs,", entries.filter(g => g.vr).length, "VR games,", entries.filter(g => g.blood).length, "entries in Blood,", games.filter(g => g.trailer).length, "trailers,",
+console.log(entries.length, "cards and doors,", games.length - entries.length, "Blood Web Games slides,", fort.directory.length, "searchable Blanket Fort games,",
+  apks.length, "Android APKs,", entries.filter(g => g.vr).length, "VR games,", entries.filter(g => g.blood).length, "entries in Blood,", games.filter(g => g.trailer).length, "trailers,",
   games.filter(g => g.preview).length, "previews,", games.filter(g => g.captions).length, "captioned videos.");
 
 if (process.argv.includes("--live")) {
@@ -134,8 +157,10 @@ if (process.argv.includes("--live")) {
           const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(20000) });
           const type = response.headers.get("content-type") || "";
           if (!response.ok || !types[kind].test(type)) throw new Error(response.status + " " + type);
-          if (kind === "apk" && !/^attachment\b/i.test(response.headers.get("content-disposition") || "")) {
-            throw new Error("Expected a downloadable APK attachment");
+          // GitHub Pages serves APKs with their Android MIME type and no disposition.
+          if (kind === "apk" && !/^application\/vnd\.android\.package-archive\b/i.test(type) &&
+              !/^attachment\b/i.test(response.headers.get("content-disposition") || "")) {
+            throw new Error("Expected the Android package type or a downloadable attachment");
           }
           break;
         } catch (error) {

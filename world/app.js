@@ -10,11 +10,12 @@ const index = new Map(games.map((g, i) => [g.id, i]));
 // picked a game. The automatic slideshow never changes where Play takes you.
 const selected = new Map();
 const target = i => selected.get(i) ?? games[i];
-function visit(id) {
+function visit(id, choice) {
   const entry = slides.parents.get(id);
   const i = index.get(entry?.id ?? id);
   if (i === undefined) return false;
   if (entry) selected.set(i, entry.slides.find(g => g.id === id));
+  else if (choice?.collection === games[i]) selected.set(i, choice);
   else selected.delete(i);
   if (games[i].slides) setSlides(i);
   wasm.world_visit(at, i);
@@ -184,7 +185,7 @@ addEventListener("keydown", e => {
   else if (key === "n") toggleSound();
   else if (key === "e" || ((key === "enter" || key === " ") && e.target === canvas)) { e.preventDefault(); act(s, true); }
   else if (key === "f" && s.near !== NOBODY) leave(s.near);
-  else if (key === "g" && s.near !== NOBODY) browse(s.near);
+  else if (key === "g" && s.near !== NOBODY) { e.preventDefault(); browse(s.near); }
 });
 addEventListener("keyup", e => keys.delete(e.code));
 addEventListener("blur", () => keys.clear());
@@ -289,11 +290,16 @@ addEventListener("pagehide", () => { if (wasm && walking && !leaving) remember(r
 // ---- Trailer and details ----
 const video = $("video", theatre), gallery = $(".gallery", theatre), sorry = $(".sorry", theatre);
 const pick = slides.picker(theatre, $(".notes", theatre), $(".screen", theatre), g => showGame(index.get(slides.parent(g).id), false, g));
+const directory = slides.directory($(".screen", theatre), (entry, game) => {
+  theatre.close();
+  leave(index.get(entry.id), game);
+});
 function browse(i) {
   showGame(i, false, selected.get(i) ?? onScreen(i));
 }
-function showGame(i, playing, g = target(i)) {
+function showGame(i, playing, g = target(i), query) {
   if (theatre.open) stop();
+  if (g.directory) g = games[i];
   pick.show(g);
   const name = g.trailer ? "Trailer" : "Preview";
   freeMouse();
@@ -301,9 +307,17 @@ function showGame(i, playing, g = target(i)) {
   theatre.style.setProperty("--hue", hue(g.genre));
   $(".notes p", theatre).textContent = g.description;
   const go = $("#theatre-play");
-  go.href = g.play;
-  go.setAttribute("aria-label", "Play " + g.title);
-  go.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); theatre.close(); leave(i, g); };
+  function setPlayLink(game) {
+    go.href = game.play;
+    go.setAttribute("aria-label", "Play " + game.title);
+    go.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); theatre.close(); leave(i, game); };
+  }
+  if (g.directory) {
+    directory.show(g, query ?? slides.directoryQuery(g, plainText($("#find").value).split(" "), haystack[i]), setPlayLink);
+  } else {
+    directory.hide();
+    setPlayLink(g);
+  }
   const notes = $("#theatre-notes");
   notes.hidden = !g.article;
   if (g.article) notes.href = "https://www.nearbycoder.com" + g.article + "/";
@@ -314,7 +328,13 @@ function showGame(i, playing, g = target(i)) {
   again.onclick = () => { stop(); start(); };
   const start = () => {
     $("#theatre-title").textContent = g.title + " · " + name;
-    again.hidden = true; gallery.hidden = true; video.hidden = false;
+    directory.hide();
+    again.hidden = !g.directory;
+    if (g.directory) {
+      again.firstElementChild.textContent = "Games";
+      again.onclick = () => showGame(i, false, g, directory.input.value);
+    }
+    gallery.hidden = true; video.hidden = false;
     video.setAttribute("aria-label", g.title + " " + name.toLowerCase());
     video.poster = "../assets/covers/" + g.id + ".webp";
     $("a", sorry).href = film(g);
@@ -337,7 +357,7 @@ function showGame(i, playing, g = target(i)) {
   else {
     $("#theatre-title").textContent = fullTitle(games[i]);
     again.hidden = !film(g);
-    gallery.hidden = false;
+    gallery.hidden = Boolean(g.directory);
     const have = !games[i].slides && media.sheets.includes(g.id);
     gallery.replaceChildren(...Array.from({ length: have ? 6 : 1 }, (_, n) => {
       const tile = document.createElement("i");
@@ -350,6 +370,7 @@ function showGame(i, playing, g = target(i)) {
     gallery.setAttribute("aria-label", have ? "Six screenshots of " + g.title : g.title);
   }
   if (!theatre.open) theatre.showModal();
+  if (!playing && g.directory && !coarse) directory.input.focus({ preventScroll: true });
 }
 function stop() {
   video.onplaying = null;
@@ -419,9 +440,10 @@ function find() {
     b.type = "button"; img.loading = "lazy"; img.alt = ""; img.src = "../assets/covers/" + g.id + ".webp";
     const entry = slides.parent(g);
     name.textContent = g === entry ? fullTitle(g) : entry.title + " · " + g.title;
-    kind.textContent = entry.slides ? entry.slides.length + " games" : g.genre;
+    const collection = entry.slides || entry.directory;
+    kind.textContent = collection ? collection.length + " games" : g.genre;
     b.append(img, name, kind); li.append(b);
-    b.onclick = () => go(() => visit(g.id));
+    b.onclick = () => go(() => visit(g.id, g));
     return li;
   }));
   if (!hits.length) { const li = document.createElement("li"); li.textContent = "No game by that name."; list.append(li); }
@@ -546,7 +568,7 @@ function tell(s) {
     $("#where").textContent = genre ?? "The Atrium";
     hud.style.setProperty("--hue", genre ? hue(genre) : "#ff8fd8");
   }
-  const key = s.near + "/" + s.room + "/" + s.aim + "/" + selected.get(s.near)?.id;
+  const key = s.near + "/" + s.room + "/" + s.aim + "/" + selected.get(s.near)?.play;
   if (key === seen.key) return;
   seen.key = key;
   card.hidden = s.near === NOBODY && s.aim !== 4;
@@ -561,14 +583,16 @@ function tell(s) {
   }
   const entry = games[s.near];
   $("h2", card).textContent = g === entry ? fullTitle(g) : entry.title + " · " + g.title;
-  $(".genre", card).textContent = entry.slides ? entry.slides.length + " games" : g.genre;
-  $("#more span").textContent = entry.slides ? "Slides" : "About";
+  const collection = entry.slides || entry.directory;
+  $(".genre", card).textContent = collection ? collection.length + " games" : g.genre;
+  $("#more span").textContent = entry.directory ? "Games" : entry.slides ? "Slides" : "About";
   $(".about p", card).textContent = g.description;
   $("#play").href = g.play;
   $("#watch").hidden = !film(g);
   $("#watch span").textContent = g.trailer ? "Trailer" : "Preview";
   $(".tip", card).textContent = s.room === NOBODY ? "Step up to the door to go inside." : "Walk into the portal to play.";
   if (entry.slides) $(".tip", card).textContent = coarse ? "Tap a slide to pick a game." : "Click a slide to pick a game.";
+  if (entry.directory) $(".tip", card).textContent = coarse ? "Tap Games to search the list." : "Press G to search the games.";
   if (!coarse) $(".tip", card).textContent += " Esc frees the mouse.";
 }
 

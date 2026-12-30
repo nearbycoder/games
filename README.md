@@ -6,7 +6,7 @@
 
 The arcade brings together browser games from [Josh Hamilton’s public repositories](https://github.com/nearbycoder). [Blood Web Games](https://games.nearbycoder.com/?collection=blood-web-games) shares one card and one door. [Toybox Games](https://github.com/nearbycoder/toybox-games), [Ferravex](https://github.com/nearbycoder/ferravex) and the [Slick demos](https://games.nearbycoder.com/?collection=slick) have individual entries.
 
-Tap the green Android icon on a cover to download the APK directly from the game’s GitHub release. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
+Tap the green Android icon on a cover to download the APK from the game’s GitHub release or its official site. **Play** still opens the browser version. Choose **Filters → Collection → Android** to see every available download.
 
 A purple **VR** badge marks games that support WebXR. They play on an ordinary screen too. For VR, open the game in your headset’s browser and choose **Enter VR** or **Enter XR**. Choose **Filters → Collection → VR / XR** to see them all. [Thirteen of them](https://bloodxr.com/demos/), including Graveshift, Nine Pints and Kerf, come from the Blood XR engine’s demos.
 
@@ -20,7 +20,9 @@ A purple **VR** badge marks games that support WebXR. They play on an ordinary s
 
 [Eight Ways Home](https://games.nearbycoder.com/eight-ways-home/) puts eight action adventures on an illustrated island map. Pick a pin, play a game and collect stamps in the [passport](https://games.nearbycoder.com/eight-ways-home/#passport). [Watch the tour](https://games.nearbycoder.com/eight-ways-home/#tour), [meet the cast](https://games.nearbycoder.com/eight-ways-home/#cast) or [read the film transcripts](https://games.nearbycoder.com/eight-ways-home/transcripts.html). The [collection guide](eight-ways-home/) includes the games, press kit, credits and Blender projects. You can also find [all eight on the Blood shelf](https://games.nearbycoder.com/?collection=blood&q=Eight+Ways+Home).
 
-[Blanket Fort Arcade](https://blanketfort.online/sites/arcade/) has one shared entry. Search for any of its 18 games by name. On a first visit, choose **Come inside**, pick a nickname, then open **Play → The Arcade**. Returning players with an active profile go straight to the cabinets.
+[Numbers Go Up](https://nearbycoder.github.io/numbers-go-up/) collects eight incremental games. [Find all eight in the arcade](https://games.nearbycoder.com/?q=Numbers+Go+Up), with their trailers, game notes and Android downloads.
+
+[Blanket Fort Arcade](https://games.nearbycoder.com/?q=Blanket+Fort) shares one card and [one door](https://games.nearbycoder.com/world/?game=blanket-fort). Choose **Games** to search 90 cabinets in 15 rooms and 60 more games, or **Preview** to watch the highlights. Search the whole arcade for [Moon Pinball](https://games.nearbycoder.com/?q=Moon+Pinball) to play it directly. A first visit requires a local nickname. Choose **Come inside**, pick a name, then return here to open the game.
 
 Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview** open the game’s video. The **i** button shows the game’s source and any accompanying blog post. Press **/** to search and **Esc** to dismiss the player. Filters are part of the URL, so you can bookmark a selection. Hearts and optional sound effects are saved in this browser.
 
@@ -29,6 +31,8 @@ Select a cover, a title or **Play** to launch a game. **Trailer** and **Preview*
 [games.nearbycoder.com/world](https://games.nearbycoder.com/world/) is the same catalog as a place. A round atrium opens onto one hall for every genre. Each card gets a bay with a sliding door, a screen and three changing pictures. Behind the door is a showroom with a big screen, six more pictures and a portal. Walk into the portal to play.
 
 At the [Blood Web Games door](https://games.nearbycoder.com/world/?game=blood-web-games) in the Arcade hall, the screens cycle through all 40 games. Tap a picture or choose **Slides** to pick a game, watch its preview or play it. Swipe, use the arrows or jump to a title in the menu. On a gamepad, use the D-pad to browse and A to launch. The portal opens the collection unless you searched for a specific game on the map or followed a direct link like [Ventricle](https://games.nearbycoder.com/world/?game=ventricle).
+
+At the [Blanket Fort door](https://games.nearbycoder.com/world/?game=blanket-fort), press **G** or tap **Games** to search by title or room. Pick a game to launch it. The map also recognizes titles. Search for **Pearl Diver** and choose Deep Sea or Submarine Bay to tell the two games apart.
 
 - **Keyboard and mouse:** W A S D or the arrow keys walk, the mouse looks, Shift runs. E plays the trailer, F plays the game, G shows its details, M opens the map and N turns on the sound.
 - **Touch:** the left thumb walks, the right thumb looks, and a tap watches a screen or enters a portal.
@@ -54,17 +58,34 @@ The site is plain HTML, CSS and JavaScript. There is no build step, apart from t
 
 1. Confirm the game starts at a public URL in a clean browser. Use the actual player address, including any necessary launch parameters. If the browser version is a limited demo, set `demo` to `true` so both the card and the trailer show **Play demo**.
 2. Add a WebP cover to `assets/covers/` using a short, unique lowercase ID as the filename. Landscape artwork at about 800 pixels wide works well. Tall doors show the middle of a cover. If the subject is off to one side, set `doorFocus` in the catalog to its horizontal position from 0 (left) to 1 (right).
-3. Add a matching entry in `games.js`. The array order sets the featured lineup. The repository name is case-sensitive. Use its creation date for `created`. Use `trailer` for a full trailer or `preview` for a gameplay clip. Both are optional. The player supports WebVTT caption tracks by language. With external captions, both the video and the tracks must allow CORS. For a video host without CORS, keep all its caption tracks in the arcade, for example `"captions": { "en": "assets/captions/tenfall.en.vtt" }`.
+3. Add a matching entry in `games.js`. The array order sets the featured lineup. The repository name is case-sensitive. Use its creation date for `created`. Use `trailer` for a full trailer or `preview` for a gameplay clip. Each game needs exactly one of these. The player supports WebVTT caption tracks by language. With external captions, both the video and the tracks must allow CORS. For a video host without CORS, keep all its caption tracks in the arcade, for example `"captions": { "en": "assets/captions/tenfall.en.vtt" }`.
    For a locally recorded clip, put the silent H.264 video in `assets/previews/` and use a relative path such as `"preview": "assets/previews/clot.mp4"`. The filename must match the game ID.
    To start a video with captions on, set `defaultCaptions` to a language in `captions`, such as `en`. The player leaves later changes to the viewer.
    For a short sound preview, set `sound` to an object with `src`, a direct HTTPS link to the audio, and `text`, the words spoken in it. It loads only when someone presses play in the game’s dialog.
 4. Set `article` to the write-up on the blog if there is one. Use a path such as `/games/tidywick` or `/projects/slick` without a trailing slash.
 5. If there’s a public Android build, add `apk` with the direct HTTPS link to its `.apk` file. For a stable filename, use `https://github.com/nearbycoder/REPO/releases/latest/download/FILE.apk`. For versioned filenames, copy the specific release asset URL and update it with each release.
 6. If the game has a WebXR mode with an **Enter VR** button, set `vr` to `true`. If it’s written in Blood, set `blood` to `true` to list it in the **Blood lang** collection. If its code is in a subfolder of the repository, set `source` to that path.
-7. Run `node world/tools/media.mjs` to make the game’s pictures for the [3D arcade](#walk-the-arcade-in-3d), and commit the changes in `world/media/`. It only makes what is missing. If the article has few pictures, `world/tools/shoot.mjs` can take some. Without them the game’s door shows its cover.
+7. Run `node world/tools/media.mjs` to make the game’s pictures for the [3D arcade](#walk-the-arcade-in-3d), and commit the changes in `world/media/`. It only makes what is missing. If the article has few pictures, `world/tools/shoot.mjs` can take some. Check the six pictures and the silent loop before publishing.
 8. Run `node scripts/check.mjs` with Node 22 or newer. Add `--live` to check the URLs, content types and APK download headers. Then try the game, video and any download in a browser.
+9. Check the main site for a [Buy Me a Coffee](https://buymeacoffee.com/nearbycoder) link. With Google Chrome installed and Playwright on `NODE_PATH`, run `node scripts/check-support.mjs sky-relay` with the repository name. Omit the name to check every site and collection. The script checks the click target without following the donation link.
+
+## Media and credits
 
 Covers and videos come from the linked games and Josh’s blog. The site serves local covers and only requests a video when its player opens. The skyline is an original generated pixel-art illustration of Tulsa. Jersey 10, Press Start 2P and Space Grotesk are bundled with their SIL Open Font Licenses in `assets/fonts/`.
+
+The Blanket Fort highlights and thumbnails are from the games running in Chrome. The card’s `directory` in `games.js` holds the title, room and play link for each game. Its images share `assets/blanket-fort.webp`, a sheet of 104 × 104 tiles arranged left to right in ten columns in directory order. The Game Box is a shelf for a family’s own games, so it has no entry.
+
+The new films hosted on `media.nerb.dev` use the English WebVTT tracks from [Josh’s game notes](https://www.nearbycoder.com/games/). The arcade serves copies of those tracks in `assets/captions/` so browsers can display them alongside the CDN videos. The local silent previews in `assets/previews/` were recorded from the games.
+
+The following original media is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arcade crops and resizes images, converts them to WebP and uses short silent excerpts on the 3D screens.
+
+- [Afterglow Circuit](https://github.com/nearbycoder/afterglow-circuit) by Afterglow Circuit contributors
+- [Deliver or Die](https://github.com/nearbycoder/deliver-or-die) by nearbycoder and contributors
+- [Everything Is Huge](https://github.com/nearbycoder/everything-is-huge) by nearbycoder and contributors, 2026
+- [Last Warning](https://github.com/nearbycoder/last-warning) by the Last Warning authors, 2026
+- [One Bot Too Many](https://github.com/nearbycoder/one-bot-too-many) by One Bot Too Many contributors
+- [Sky Relay](https://github.com/nearbycoder/sky-relay) by Sky Relay contributors, 2026
+- [UPRIFT](https://github.com/nearbycoder/uprift) by nearbycoder and contributors
 
 The [Blood Web Games](https://github.com/nearbycoder/blood-web-games) card uses the [poster from Josh’s article](https://www.nearbycoder.com/images/games/blood-web-games-poster.webp). Its slides pair game screenshots with the collection’s Bagel Fat One and Figtree lettering. The individual silent clips were recorded in Chrome using the games’ [play scripts](https://github.com/nearbycoder/blood-web-games/blob/main/tools/plays.mjs) and additional runs. [Watch 18 of the games in 35 seconds](https://www.nearbycoder.com/games/blood-web-games/#project-demos-heading).
 
