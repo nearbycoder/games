@@ -2784,7 +2784,7 @@ globalThis.arcadeGames = [
     "genre": "Platformer",
     "description": "Find magnetic boots and an air dash deep in an overgrown research station.",
     "play": "https://nearbycoder.github.io/dusk-station/play/",
-    "preview": "https://nearbycoder.github.io/dusk-station/assets/media/gameplay.mp4",
+    "preview": "assets/previews/dusk-station.mp4",
     "repo": "dusk-station",
     "created": "2026-11-17",
     "article": "/games/dusk-station",
