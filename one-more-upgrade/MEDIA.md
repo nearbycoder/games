@@ -42,4 +42,4 @@ For the exact source files and revisions, see the [art manifest](src/pictures.js
 - The PDF embeds subsets of the two typefaces. The QR codes encode each game’s direct Play URL.
 - [Source license](LICENSE.txt) for the music box, guide, tools and site.
 
-- [Blood](https://blood-lang.org/) 0.0.24 by Anomaly. See its [MIT license](src/blood-notices/LICENSE), [third-party notices](src/blood-notices/THIRD-PARTY-NOTICES.md) and [Unicode terms](src/blood-notices/UNICODE-LICENSE.txt).
+- [Blood](https://blood-lang.org/) 0.0.28 by Anomaly. See its [MIT license](src/blood-notices/LICENSE), [third-party notices](src/blood-notices/THIRD-PARTY-NOTICES.md) and [Unicode terms](src/blood-notices/UNICODE-LICENSE.txt).

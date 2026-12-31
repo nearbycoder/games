@@ -50,7 +50,7 @@ sh build.sh
 npm run site
 ```
 
-[Blood](https://blood-lang.org/) 0.0.24 compiles [the music box](src/lib.blood) into a freestanding WebAssembly module. Point `BLOOD` to the compiler if it is outside its usual installation folder. The script runs the Blood tests and builds with a fresh temporary cache. The site also has a JavaScript fallback for the selector. The games require WebAssembly.
+[Blood](https://blood-lang.org/) 0.0.28 compiles [the music box](src/lib.blood) into a freestanding WebAssembly module. Point `BLOOD` to the compiler if it is outside its usual installation folder. The script runs the Blood tests and builds with a fresh temporary cache. The site also has a JavaScript fallback for the selector. The games require WebAssembly.
 
 The [lineup](src/lineup.json) sets the order, artwork, links and positions of the toys. [Each combo](src/pairings.json) refers to two stable upgrade IDs. `npm run guide` updates the book from the published games. For a local copy, use `node catalog.mjs /path/to/workshops` with a `<slug>/upgrades.json` below it per game. The compiler checks the names, IDs, pair membership and counts before writing the book. Rebuild the cards with `npm run cards` using [uv](https://docs.astral.sh/uv/) and FFmpeg. The script checks all PDF links and form fields.
 

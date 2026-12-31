@@ -7,5 +7,5 @@ Package {
         symbols: ["world_*", "host_*"]
         common: Link { ld_flags: ["--allow-undefined"] }
     }
-    toolchain: "0.0.24"
+    toolchain: "0.0.28"
 }

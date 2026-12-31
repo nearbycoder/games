@@ -5,7 +5,7 @@ cache=$(mktemp -d "${TMPDIR:-/tmp}/musicbox.XXXXXXXX")
 trap 'rm -rf "$cache"' EXIT
 export BLOOD_DB="$cache/store" TMPDIR="$cache/tmp" XDG_CACHE_HOME="$cache/xdg"
 mkdir -p "$TMPDIR" "$XDG_CACHE_HOME"
-compiler=${BLOOD:-"$HOME/.blood/toolchains/v0.0.24/blood"}
+compiler=${BLOOD:-"$HOME/.blood/toolchains/v0.0.28/blood"}
 if [ ! -x "$compiler" ]; then compiler=blood; fi
 "$compiler" check
 "$compiler" lint

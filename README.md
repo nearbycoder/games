@@ -55,7 +55,7 @@ The world is written in [Blood](https://blood-lang.org/) and compiled to WebAsse
 
 ```sh
 node world/tools/media.mjs   # pictures and clips for games that have none yet (needs ffmpeg and cwebp)
-world/tools/build.sh         # rebuild world.wasm (needs Blood 0.0.24)
+world/tools/build.sh         # rebuild world.wasm (needs Blood 0.0.28)
 world/tools/build.sh check   # the same, after its checks and tests
 ```
 
